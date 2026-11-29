@@ -228,7 +228,9 @@ Every genome is cut into 5 kb windows and each window searched against all repre
 a window is called shared when it aligns to another species' representative at >= 99% ANI over >= 500 bp, and a
 genome pair when it has a run of called windows of >= 1 kb.
 
-- **Cost and validation.** 10,296 complete genomes: 39 min at 48 threads (minimap2: about 12 days estimated).
+- **Cost and validation.** 10,296 complete genomes: 39 min at 48 threads. minimap2, timed on 2.78 Gbp of the windows
+  against its 2.08 TB index of all representatives with every partner kept, would need 3–5 days (110–190×); the
+  RefSeq parts of the index, where the complete genomes' relatives are, cost four times the rest (`hgt_mm2time.py`).
   Against BLAST, cross-genus calls are 98% precise at the genome-pair level and recover 76% of BLAST's pairs.
   All representatives (655 Gbp, 141 M windows): 8.0 h at 48 threads, 112 GB peak.
 - **Contamination control.** 80% of representatives are MAGs. A block counts only if its contig extends beyond it
@@ -358,7 +360,8 @@ bench_real/                    real genomes: select_datasets.py, select_tune.py,
                                gut catalogue: uhgg_download.sh, uhgg_screen.py, uhgg_run.sh, uhgg_summary.py;
                                HGT atlas: hgt_atlas.py (windows, search), hgt_analyze.py (pairs, blocks, controls),
                                hgt_flanks.py (flank placement), hgt_ecology.py, hgt_annotate.py, hgt_validate.py,
-                               hgt_provenance.py (MAG source samples), hgt_magcheck.py (content of shared DNA)
+                               hgt_provenance.py (MAG source samples), hgt_magcheck.py (content of shared DNA),
+                               hgt_mm2time.py (minimap2 cost against the whole GTDB index)
 results/, results_real/,       committed summaries: evaluations (JSON), predictions, truth, timings, tuning tables
 results_viral/, results_uhgg/  (the full UHGG flagged-contig lists, 54-57 MB, are not committed; `uhgg_summary.py stats` rewrites them)
 results_hgt/                   atlas pairs, blocks, summaries, ecology, annotation, validation (intermediate full-run tables not committed)
@@ -431,6 +434,7 @@ $P bench_real/hgt_annotate.py $T
 for s in fetch parse resolve resolve_samples sources; do $P bench_real/hgt_provenance.py $s; done   # NCBI E-utilities
 HGT_ECO_KNOWN=1 HGT_ECO_XSTUDY=1 HGT_ECO_XSAMPLE=1 $P bench_real/hgt_ecology.py $T all mag   # and: subsets
 $P bench_real/hgt_magcheck.py $T && $P bench_real/hgt_ecology.py ${T}_mobile all isolate      # and: mag
+$P bench_real/hgt_mm2time.py all part000 part016 part032 part048   # minimap2 cost (index from uhgg_compare.py)
 $P scripts/hgt_report.py && report_hgt/build.sh
 ```
 

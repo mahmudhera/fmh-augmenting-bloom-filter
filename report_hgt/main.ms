@@ -40,8 +40,8 @@ Horizontal gene transfer is recorded in genomes as stretches of nearly identical
 Finding them needs local alignment of every genome against every other, which limited the landmark study of
 Smillie et al. (2011) to 2,235 genomes. aif makes the search a database query: every genome is cut into 5 kb
 windows, and each window is searched against all 199,923 GTDB R232 species representatives. For the 10,296
-complete isolate genomes (44.5 Gbp, 8.9 million windows) this took 39 minutes on 48 threads, against an
-estimated 12 days for minimap2. Against BLAST, the standard of the earlier study (\(>= 99% identity over
+complete isolate genomes (44.5 Gbp, 8.9 million windows) this took 39 minutes on 48 threads; minimap2, timed on
+a sample against the same collection, would need 3 to 5 days. Against BLAST, the standard of the earlier study (\(>= 99% identity over
 \(>= 500 bp), aif's calls of shared DNA between genera are 98% precise at the level of genome pairs and recover 76%
 of BLAST's pairs; MUMmer confirms 86% of sampled windows outright and places most of the rest at 98\(en99%.
 .sp 0.3v
@@ -93,8 +93,9 @@ human-associated bacteria exchanging 25 times more than others [1].
 That study is 15 years old and its scale has not been repeated, because the search is all against all. Every
 genome must be aligned locally against every other, and the cost grows with the square of the collection. GTDB R232
 has 199,923 species representatives (655 Gbp). Whole-genome sketches (Mash, skani) give one identity per genome
-pair and miss a 5 kb island in a 5 Mbp genome. Aligners find islands but cannot hold or scan the collection: our
-earlier benchmark projected 236 h for minimap2 to map a 706 Gbp catalogue against GTDB.
+pair and miss a 5 kb island in a 5 Mbp genome. Aligners find islands, but at this scale they pay for every
+candidate they align: minimap2's index of GTDB is 2.1 TB and is read from disk on every run, and finding every
+partner of every window costs it 110\(en190 times aif's search (Section 3).
 .LP
 aif answers the local question directly. A 5 kb window of a genome is a short contig, and aif's database search
 returns its identity (ANI) and aligned fraction (AF) against every reference that shares sequence with it, in
@@ -180,7 +181,7 @@ than missed homology: BLAST itself merges such stretches into a single lower-ide
 \f[B]minimap2\f[R] recovers 87% of BLAST's windows but its extra calls are mostly not confirmed: BLAST confirms 16
 of 60 sampled minimap2-only calls (and 14 of 60 aif-only calls). Its assembly preset cuts alignments at divergent
 stretches and reports the identical pieces, which inflates "\(>= 99%" calls. Its index of the 2,000 genomes took
-51 GB, so GTDB would have to be searched in about 80 parts.
+51 GB; its index of all of GTDB is 2.08 TB and is searched in 27 parts (see Cost below).
 .IP \(bu 0.2i
 \f[B]Design.\f[R] Smaller windows raise recall but lose precision (1 kb: 53% and 47% between genera), because a 1 kb
 window's identity is less certain. More candidates raise recall at a cost in time; 128 is the compromise used here.
@@ -199,11 +200,23 @@ minimap2, both on 48 threads.
 .vs \n(VSp
 .LP
 \f[B]Cost.\f[R] The complete-genome search (44.5 Gbp, 8.9 million windows, against all 199,923 representatives)
-took 2,346 s on 48 threads, with a peak of 94.5 GB, almost all of it the memory-mapped database. minimap2 took
-390 s to map 1.3 Gbp of windows against 8.6 Gbp; by linear scaling, the same search against all representatives
-would take about 12 days, in line with the 236 h projected for minimap2 at GTDB scale in the gut-catalogue report.
-BLAST took 316 s for 0.26 Gbp against 8.6 Gbp on 48 processes, which scales to about 48 days. aif's search costs
-the same per window whatever the size of the collection behind the screen.
+took 2,346 s on 48 threads, with a peak of 94.5 GB, almost all of it the memory-mapped database. minimap2 was
+timed against the same collection. Four of the 64 window parts (2.78 Gbp, 556,339 windows) were mapped to its index
+of all representatives (2.08 TB in 27 parts of 25 Gbp, built with asm20 seeds for the gut-catalogue report) with
+the options of the validation run: asm5 scoring, base-level alignment, and every secondary alignment kept. The
+atlas needs the last, because a 1 kb island scores far below a window's own 5 kb hit and the default filter
+drops it. On the same windows, minimap2's mapping took 188 times the CPU time of aif's search, and every run also
+reads the whole index from disk (3.0 h). The cost is uneven: per base of reference, the RefSeq parts of the index,
+which hold the complete genomes and their closest relatives, cost four times the others. (minimap2 2.31 then
+aborted on an internal assertion while merging the parts' alignments; the merge took about a second in the
+gut-catalogue runs and is not counted.) Projected to the complete-genome
+search, minimap2 would take 5.2 days, or 3.0 days with asm5's sparser seeds (one per 19 bases instead of 10,
+which cut mapping time 1.76-fold at the validation scale): 110 to 190 times aif. Two shortcuts give other
+figures. Scaling the 2,000-genome run linearly to the whole collection gives 12 days, but an aligner's cost does
+not grow in proportion to its reference. The gut-catalogue report's 236 h for 706 Gbp kept only the best hits of
+each contig, and the relatives of those contigs lie mostly in the cheaper parts. BLAST took 316 s for 0.26 Gbp
+against 8.6 Gbp on 48 processes; it scans its whole database, so its cost does grow with it, to about 48 days.
+aif's search costs the same per window whatever the size of the collection behind the screen.
 .H1 "How much DNA moves between genera"
 .LP
 Table 2 counts exchanging genome pairs by their lowest common taxon. Most sharing is between species of one genus
@@ -651,6 +664,7 @@ HGT_PARTNERS=complete /usr/bin/python3 -I bench_real/hgt_analyze.py complete
 /usr/bin/python3 -I bench_real/hgt_annotate.py complete_complete
 /usr/bin/python3 -I bench_real/hgt_validate.py precision complete 400   # also: recall, variants,
 /usr/bin/python3 -I bench_real/hgt_validate.py blast_truth complete     #   blast, adjudicate
+/usr/bin/python3 -I bench_real/hgt_mm2time.py all part000 part016 part032 part048
 # full atlas (Section 7); P="/usr/bin/python3 -I", T=all_flankcontig_reciprocal
 HGT_GZ=1 $P bench_real/hgt_atlas.py windows all 128
 HGT_NCAND=128 HGT_DELETE=1 $P bench_real/hgt_atlas.py search all

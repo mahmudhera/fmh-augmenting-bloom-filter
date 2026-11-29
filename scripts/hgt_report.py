@@ -488,6 +488,8 @@ def main():
     # ---- timing
     N["time"] = {"c128_s": sum(v["aif_s"] for v in ST.values()), "c32_s": sum(v["aif_s"] for v in ST32.values()),
                  "bytes": sum(v["bytes"] for v in ST.values()), "peak_gb": max(v["kb"] for v in ST.values()) / 1e6}
+    if os.path.exists(os.path.join(RES, "mm2_cost.json")):   # minimap2 against the full index (hgt_mm2time.py)
+        N["mm2_cost"] = json.load(open(os.path.join(RES, "mm2_cost.json")))
     N["summary"] = {k: S[k] for k in S if k not in ("ecology",)}
     N["summary_c32"] = {k: S32[k] for k in ("cross_genus_pairs", "genomes_with_cross_genus", "genomes_with_cross_family",
                                             "genomes_with_cross_phylum", "genus_pairs", "genera_involved")}
