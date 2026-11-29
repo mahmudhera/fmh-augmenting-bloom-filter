@@ -400,8 +400,13 @@ sequenced human-associated isolates were selected for mobile elements (for examp
 \f[B]Habitats.\f[R] Labels come from free text. Half the complete genomes have none, and the classes are broad.
 .IP \(bu 0.2i
 \f[B]Sensitivity.\f[R] About a quarter of BLAST's exchanging pairs are missed (Section 3), mostly short or mosaic
-shared stretches, and widely shared elements can exceed 128 candidates per window. Counts are lower bounds; the
-comparisons between habitats assume that misses do not depend on habitat.
+shared stretches, and widely shared elements can exceed 128 candidates per window, so counts are lower bounds. The
+misses do not depend on habitat. minimap2 aligned the windows of the 4,014 habitat-labelled complete genomes to each
+other with the validation options (8,300 s on 48 threads). aif finds 62% of the pairs between genera that it joins
+by an alignment of \(>= 1 kb at \(>= 99%: 61% of same-habitat and 63% of different-habitat pairs (ratio over strata
+0.99); 92% of aif's pairs are among them. Rerun on the alignment pairs, the analysis gives the same odds ratio (2.03,
+95% CI 1.57\(en2.52, against 2.00) and the same habitat pairs between orders (gut 16.6 against 14.2, engineered
+systems 21.6 against 20.4, food with engineered systems 19.3 against 20.4, soil 0.13 against 0.16).
 .IP \(bu 0.2i
 \f[B]Scope.\f[R] One genome per species, so exchange within species is not measured; \(>= 99% identity means recent
 but is not dated; the direction of transfer is not inferred.
@@ -782,6 +787,7 @@ HGT_PARTNERS=complete /usr/bin/python3 -I bench_real/hgt_analyze.py complete
 /usr/bin/python3 -I bench_real/hgt_validate.py precision complete 400   # also: recall, variants,
 /usr/bin/python3 -I bench_real/hgt_validate.py blast_truth complete     #   blast, adjudicate
 /usr/bin/python3 -I bench_real/hgt_mm2time.py all part000 part016 part032 part048
+/usr/bin/python3 -I bench_real/hgt_recall_habitat.py prepare   # then: map, pairs, compare
 # full atlas (Section 7); P="/usr/bin/python3 -I", T=all_flankcontig_reciprocal
 HGT_GZ=1 $P bench_real/hgt_atlas.py windows all 128
 HGT_NCAND=128 HGT_DELETE=1 $P bench_real/hgt_atlas.py search all

@@ -1,0 +1,1123 @@
+{
+ "genomes": 4014,
+ "habitats": {
+  "extreme": 244,
+  "soil": 851,
+  "food": 84,
+  "gut": 343,
+  "host_other": 425,
+  "freshwater": 412,
+  "marine": 750,
+  "sediment": 249,
+  "plant": 407,
+  "subsurface": 85,
+  "engineered": 164
+ },
+ "exchanging_pairs": 12128,
+ "strata": {
+  "same genus": {
+   "same_pairs": 13779.0,
+   "same_exchanging": 4231,
+   "diff_pairs": 17926.0,
+   "diff_exchanging": 3711,
+   "rate_same": 0.3070614703534364,
+   "rate_diff": 0.20701773959611738,
+   "ratio": 1.4832616323243601,
+   "ratio_ci": [
+    1.3034941655114367,
+    1.6949722645548744
+   ]
+  },
+  "same family": {
+   "same_pairs": 18575.0,
+   "same_exchanging": 615,
+   "diff_pairs": 55607.0,
+   "diff_exchanging": 1083,
+   "rate_same": 0.033109017496635265,
+   "rate_diff": 0.019475965256172786,
+   "ratio": 1.6999936619902096,
+   "ratio_ci": [
+    1.315273009538886,
+    2.2054973355028658
+   ]
+  },
+  "same order": {
+   "same_pairs": 31559.0,
+   "same_exchanging": 186,
+   "diff_pairs": 156173.0,
+   "diff_exchanging": 366,
+   "rate_same": 0.005893722868278463,
+   "rate_diff": 0.0023435549038566205,
+   "ratio": 2.514864430348777,
+   "ratio_ci": [
+    1.5654370391841805,
+    3.7819748833203364
+   ]
+  },
+  "same class": {
+   "same_pairs": 107386.0,
+   "same_exchanging": 312,
+   "diff_pairs": 679401.0,
+   "diff_exchanging": 800,
+   "rate_same": 0.002905406663810925,
+   "rate_diff": 0.0011775078341068087,
+   "ratio": 2.467420240999758,
+   "ratio_ci": [
+    1.6878983641736325,
+    3.7121989700393954
+   ]
+  },
+  "same phylum": {
+   "same_pairs": 93828.0,
+   "same_exchanging": 55,
+   "diff_pairs": 574101.0,
+   "diff_exchanging": 257,
+   "rate_same": 0.0005861789657671484,
+   "rate_diff": 0.00044765642282455526,
+   "ratio": 1.309439417999555,
+   "ratio_ci": [
+    0.5545824167302946,
+    3.19131750001864
+   ]
+  },
+  "same domain": {
+   "same_pairs": 688409.0,
+   "same_exchanging": 144,
+   "diff_pairs": 4672834.0,
+   "diff_exchanging": 368,
+   "rate_same": 0.00020917797414037295,
+   "rate_diff": 7.875306505645183e-05,
+   "ratio": 2.656124863082216,
+   "ratio_ci": [
+    1.5835769692843986,
+    4.101925750398183
+   ]
+  },
+  "different domain": {
+   "same_pairs": 85998.0,
+   "same_exchanging": 0,
+   "diff_pairs": 858515.0,
+   "diff_exchanging": 0,
+   "rate_same": 0.0,
+   "rate_diff": 0.0,
+   "ratio": null,
+   "ratio_ci": null
+  }
+ },
+ "mh_odds_cross_genus": 2.0332101334378185,
+ "mh_odds_cross_family": 2.3532484450642115,
+ "mh_odds_same_genus": 1.6974090942393547,
+ "mh_ci": {
+  "cross_genus": [
+   1.5892539210282137,
+   2.5004636084025114
+  ],
+  "cross_family": [
+   1.7528399754234276,
+   3.1273885648362274
+  ],
+  "same_genus": [
+   1.4099506686626961,
+   2.030448998958215
+  ]
+ },
+ "habitat_pairs_cross_genus": {
+  "gut|gut": {
+   "observed": 347,
+   "expected": 39.88477337387569,
+   "ratio": 8.700061969696012
+  },
+  "gut|host_other": {
+   "observed": 242,
+   "expected": 82.17895012806726,
+   "ratio": 2.9447930354776792
+  },
+  "gut|food": {
+   "observed": 68,
+   "expected": 16.217996657417,
+   "ratio": 4.192872981565294
+  },
+  "gut|engineered": {
+   "observed": 110,
+   "expected": 23.164832406365644,
+   "ratio": 4.74857741555567
+  },
+  "gut|marine": {
+   "observed": 64,
+   "expected": 98.92017677247875,
+   "ratio": 0.6469863084373891
+  },
+  "gut|plant": {
+   "observed": 28,
+   "expected": 69.69047810510675,
+   "ratio": 0.40177655199567686
+  },
+  "gut|extreme": {
+   "observed": 0,
+   "expected": 15.746398271802436,
+   "ratio": 0.0
+  },
+  "gut|subsurface": {
+   "observed": 4,
+   "expected": 12.268446315527628,
+   "ratio": 0.32603965466575646
+  },
+  "gut|freshwater": {
+   "observed": 17,
+   "expected": 63.87531908010702,
+   "ratio": 0.2661434846013065
+  },
+  "gut|soil": {
+   "observed": 61,
+   "expected": 140.48366043001457,
+   "ratio": 0.43421419838635733
+  },
+  "gut|sediment": {
+   "observed": 37,
+   "expected": 28.112224693134966,
+   "ratio": 1.316153396036118
+  },
+  "host_other|host_other": {
+   "observed": 214,
+   "expected": 69.99914542014054,
+   "ratio": 3.0571801800658376
+  },
+  "host_other|food": {
+   "observed": 75,
+   "expected": 20.579711144694862,
+   "ratio": 3.6443660201389108
+  },
+  "host_other|engineered": {
+   "observed": 215,
+   "expected": 34.065764161153595,
+   "ratio": 6.311321800471224
+  },
+  "host_other|marine": {
+   "observed": 122,
+   "expected": 118.3938942283308,
+   "ratio": 1.0304585451401285
+  },
+  "host_other|plant": {
+   "observed": 64,
+   "expected": 98.3558399230515,
+   "ratio": 0.6506985253755169
+  },
+  "host_other|extreme": {
+   "observed": 2,
+   "expected": 19.421376190870685,
+   "ratio": 0.1029793141507722
+  },
+  "host_other|subsurface": {
+   "observed": 8,
+   "expected": 16.176404296524368,
+   "ratio": 0.49454748121737196
+  },
+  "host_other|freshwater": {
+   "observed": 35,
+   "expected": 90.93116093005489,
+   "ratio": 0.3849065561466034
+  },
+  "host_other|soil": {
+   "observed": 93,
+   "expected": 190.06938251311217,
+   "ratio": 0.4892950078037123
+  },
+  "host_other|sediment": {
+   "observed": 50,
+   "expected": 33.924720020201654,
+   "ratio": 1.473851515067059
+  },
+  "food|food": {
+   "observed": 37,
+   "expected": 7.609480956085786,
+   "ratio": 4.862355292499779
+  },
+  "food|engineered": {
+   "observed": 89,
+   "expected": 5.39932523547261,
+   "ratio": 16.483541205350214
+  },
+  "food|marine": {
+   "observed": 38,
+   "expected": 17.459982917733214,
+   "ratio": 2.1764053366515803
+  },
+  "food|plant": {
+   "observed": 16,
+   "expected": 14.617424613464113,
+   "ratio": 1.094584061358004
+  },
+  "food|extreme": {
+   "observed": 0,
+   "expected": 5.514040469663922,
+   "ratio": 0.0
+  },
+  "food|subsurface": {
+   "observed": 2,
+   "expected": 2.00858244884611,
+   "ratio": 0.9957271115004313
+  },
+  "food|freshwater": {
+   "observed": 4,
+   "expected": 11.757075984706441,
+   "ratio": 0.34022064714076733
+  },
+  "food|soil": {
+   "observed": 33,
+   "expected": 34.88060766426948,
+   "ratio": 0.9460844351574782
+  },
+  "food|sediment": {
+   "observed": 17,
+   "expected": 7.70015113706204,
+   "ratio": 2.2077488736781183
+  },
+  "engineered|engineered": {
+   "observed": 128,
+   "expected": 6.976245737226802,
+   "ratio": 18.34797752564298
+  },
+  "engineered|marine": {
+   "observed": 108,
+   "expected": 63.56087746204104,
+   "ratio": 1.6991584180771935
+  },
+  "engineered|plant": {
+   "observed": 87,
+   "expected": 43.786981569934774,
+   "ratio": 1.9868919226836215
+  },
+  "engineered|extreme": {
+   "observed": 16,
+   "expected": 8.4135471588611,
+   "ratio": 1.9016949329331199
+  },
+  "engineered|subsurface": {
+   "observed": 15,
+   "expected": 8.133283620006072,
+   "ratio": 1.8442735678248487
+  },
+  "engineered|freshwater": {
+   "observed": 79,
+   "expected": 43.1810126126876,
+   "ratio": 1.8295078142004464
+  },
+  "engineered|soil": {
+   "observed": 171,
+   "expected": 76.77913700006198,
+   "ratio": 2.2271675181743964
+  },
+  "engineered|sediment": {
+   "observed": 78,
+   "expected": 17.56850350380023,
+   "ratio": 4.4397634655181575
+  },
+  "marine|marine": {
+   "observed": 254,
+   "expected": 250.88998270636108,
+   "ratio": 1.0123959404839167
+  },
+  "marine|plant": {
+   "observed": 37,
+   "expected": 176.98921339247536,
+   "ratio": 0.20905228793775205
+  },
+  "marine|extreme": {
+   "observed": 13,
+   "expected": 45.77713117334126,
+   "ratio": 0.28398459376525265
+  },
+  "marine|subsurface": {
+   "observed": 16,
+   "expected": 28.939925141917662,
+   "ratio": 0.5528694328522987
+  },
+  "marine|freshwater": {
+   "observed": 33,
+   "expected": 188.2818744994715,
+   "ratio": 0.1752691282032707
+  },
+  "marine|soil": {
+   "observed": 87,
+   "expected": 299.47384012660547,
+   "ratio": 0.2905095148318127
+  },
+  "marine|sediment": {
+   "observed": 136,
+   "expected": 112.4027697637868,
+   "ratio": 1.209934597570883
+  },
+  "plant|plant": {
+   "observed": 41,
+   "expected": 77.43304683013456,
+   "ratio": 0.5294896904927685
+  },
+  "plant|extreme": {
+   "observed": 8,
+   "expected": 25.66045335192655,
+   "ratio": 0.3117637825911354
+  },
+  "plant|subsurface": {
+   "observed": 13,
+   "expected": 21.841324686145143,
+   "ratio": 0.5952019937804615
+  },
+  "plant|freshwater": {
+   "observed": 51,
+   "expected": 118.92001665224358,
+   "ratio": 0.4288596775859754
+  },
+  "plant|soil": {
+   "observed": 128,
+   "expected": 246.90088420218757,
+   "ratio": 0.5184266569704974
+  },
+  "plant|sediment": {
+   "observed": 25,
+   "expected": 48.23841774647067,
+   "ratio": 0.5182591214204805
+  },
+  "extreme|extreme": {
+   "observed": 78,
+   "expected": 19.661837343453232,
+   "ratio": 3.9670758453289476
+  },
+  "extreme|subsurface": {
+   "observed": 7,
+   "expected": 5.224093765860139,
+   "ratio": 1.3399453213771826
+  },
+  "extreme|freshwater": {
+   "observed": 2,
+   "expected": 26.32529813955899,
+   "ratio": 0.07597254889184342
+  },
+  "extreme|soil": {
+   "observed": 26,
+   "expected": 53.02262128064167,
+   "ratio": 0.4903567453292334
+  },
+  "extreme|sediment": {
+   "observed": 18,
+   "expected": 32.42057899290358,
+   "ratio": 0.555202916145944
+  },
+  "subsurface|subsurface": {
+   "observed": 1,
+   "expected": 2.366351211348176,
+   "ratio": 0.42259153890781587
+  },
+  "subsurface|freshwater": {
+   "observed": 8,
+   "expected": 22.484741086560227,
+   "ratio": 0.35579684770227704
+  },
+  "subsurface|soil": {
+   "observed": 32,
+   "expected": 42.0627626102333,
+   "ratio": 0.7607679100044379
+  },
+  "subsurface|sediment": {
+   "observed": 7,
+   "expected": 9.169490426075097,
+   "ratio": 0.7634012005829942
+  },
+  "freshwater|freshwater": {
+   "observed": 24,
+   "expected": 51.75461999450595,
+   "ratio": 0.4637267166206174
+  },
+  "freshwater|soil": {
+   "observed": 111,
+   "expected": 228.18355324850833,
+   "ratio": 0.4864504843568327
+  },
+  "freshwater|sediment": {
+   "observed": 24,
+   "expected": 49.0983124373568,
+   "ratio": 0.488815171206158
+  },
+  "soil|soil": {
+   "observed": 171,
+   "expected": 233.9915065962278,
+   "ratio": 0.7307957561685134
+  },
+  "soil|sediment": {
+   "observed": 44,
+   "expected": 91.93029964591125,
+   "ratio": 0.4786234807182745
+  },
+  "sediment|sediment": {
+   "observed": 17,
+   "expected": 18.748137793832033,
+   "ratio": 0.9067567236247243
+  }
+ },
+ "habitat_pairs_cross_family": {
+  "gut|gut": {
+   "observed": 261,
+   "expected": 19.535874719215542,
+   "ratio": 13.360036535414494
+  },
+  "gut|host_other": {
+   "observed": 211,
+   "expected": 42.25940091127612,
+   "ratio": 4.992971870164365
+  },
+  "gut|food": {
+   "observed": 61,
+   "expected": 8.20661923432245,
+   "ratio": 7.433024276900822
+  },
+  "gut|engineered": {
+   "observed": 96,
+   "expected": 14.924558485468395,
+   "ratio": 6.432351087201164
+  },
+  "gut|marine": {
+   "observed": 55,
+   "expected": 64.90615719899733,
+   "ratio": 0.8473772346647205
+  },
+  "gut|plant": {
+   "observed": 21,
+   "expected": 42.978256811531494,
+   "ratio": 0.488619166014325
+  },
+  "gut|extreme": {
+   "observed": 0,
+   "expected": 12.312950804761913,
+   "ratio": 0.0
+  },
+  "gut|subsurface": {
+   "observed": 2,
+   "expected": 8.354316203101437,
+   "ratio": 0.23939721113949752
+  },
+  "gut|freshwater": {
+   "observed": 13,
+   "expected": 39.360504165437696,
+   "ratio": 0.33028032225804793
+  },
+  "gut|soil": {
+   "observed": 30,
+   "expected": 94.47546437167159,
+   "ratio": 0.3175427630816227
+  },
+  "gut|sediment": {
+   "observed": 31,
+   "expected": 19.41415777663231,
+   "ratio": 1.5967728477674623
+  },
+  "host_other|host_other": {
+   "observed": 134,
+   "expected": 24.837866403667554,
+   "ratio": 5.394988354563885
+  },
+  "host_other|food": {
+   "observed": 52,
+   "expected": 10.439596292035185,
+   "ratio": 4.981035525260016
+  },
+  "host_other|engineered": {
+   "observed": 165,
+   "expected": 20.743987989036366,
+   "ratio": 7.95411181722656
+  },
+  "host_other|marine": {
+   "observed": 109,
+   "expected": 95.3897961991593,
+   "ratio": 1.1426798708367578
+  },
+  "host_other|plant": {
+   "observed": 43,
+   "expected": 63.12866891121577,
+   "ratio": 0.6811485295290362
+  },
+  "host_other|extreme": {
+   "observed": 1,
+   "expected": 16.972183664381777,
+   "ratio": 0.05891993745616973
+  },
+  "host_other|subsurface": {
+   "observed": 6,
+   "expected": 13.132080875748441,
+   "ratio": 0.45689636370428155
+  },
+  "host_other|freshwater": {
+   "observed": 23,
+   "expected": 58.03873419580668,
+   "ratio": 0.39628707136176233
+  },
+  "host_other|soil": {
+   "observed": 60,
+   "expected": 126.11570102703737,
+   "ratio": 0.4757536096725726
+  },
+  "host_other|sediment": {
+   "observed": 39,
+   "expected": 27.19516298480223,
+   "ratio": 1.4340785536676062
+  },
+  "food|food": {
+   "observed": 13,
+   "expected": 1.635282363435278,
+   "ratio": 7.949697428822371
+  },
+  "food|engineered": {
+   "observed": 64,
+   "expected": 2.9501327089837037,
+   "ratio": 21.69393932859633
+  },
+  "food|marine": {
+   "observed": 36,
+   "expected": 14.598776695199444,
+   "ratio": 2.4659600425176706
+  },
+  "food|plant": {
+   "observed": 10,
+   "expected": 8.917901818176844,
+   "ratio": 1.1213399972197022
+  },
+  "food|extreme": {
+   "observed": 0,
+   "expected": 3.72864778680285,
+   "ratio": 0.0
+  },
+  "food|subsurface": {
+   "observed": 2,
+   "expected": 1.6423480523617877,
+   "ratio": 1.2177686679287554
+  },
+  "food|freshwater": {
+   "observed": 4,
+   "expected": 7.247814977993224,
+   "ratio": 0.5518904679748765
+  },
+  "food|soil": {
+   "observed": 18,
+   "expected": 20.299900754237402,
+   "ratio": 0.8867038424433026
+  },
+  "food|sediment": {
+   "observed": 15,
+   "expected": 5.136510361671783,
+   "ratio": 2.920270561883563
+  },
+  "engineered|engineered": {
+   "observed": 99,
+   "expected": 4.343936012495736,
+   "ratio": 22.790390953093528
+  },
+  "engineered|marine": {
+   "observed": 85,
+   "expected": 39.16051079627306,
+   "ratio": 2.170553914431819
+  },
+  "engineered|plant": {
+   "observed": 55,
+   "expected": 25.15480664879487,
+   "ratio": 2.18646085290562
+  },
+  "engineered|extreme": {
+   "observed": 12,
+   "expected": 6.696823425340838,
+   "ratio": 1.7918943412173443
+  },
+  "engineered|subsurface": {
+   "observed": 9,
+   "expected": 5.340746346813114,
+   "ratio": 1.685157731815967
+  },
+  "engineered|freshwater": {
+   "observed": 52,
+   "expected": 24.0910446959423,
+   "ratio": 2.1584784162041117
+  },
+  "engineered|soil": {
+   "observed": 76,
+   "expected": 45.397427151311604,
+   "ratio": 1.6741036831600322
+  },
+  "engineered|sediment": {
+   "observed": 54,
+   "expected": 10.930505067521887,
+   "ratio": 4.94030236173182
+  },
+  "marine|marine": {
+   "observed": 104,
+   "expected": 82.92573261873875,
+   "ratio": 1.2541342321104691
+  },
+  "marine|plant": {
+   "observed": 19,
+   "expected": 119.71930964223944,
+   "ratio": 0.15870455699066618
+  },
+  "marine|extreme": {
+   "observed": 8,
+   "expected": 30.486845120120805,
+   "ratio": 0.26240826062779893
+  },
+  "marine|subsurface": {
+   "observed": 13,
+   "expected": 22.233257756298514,
+   "ratio": 0.5847096337610352
+  },
+  "marine|freshwater": {
+   "observed": 19,
+   "expected": 101.50721218246738,
+   "ratio": 0.18717881805133188
+  },
+  "marine|soil": {
+   "observed": 29,
+   "expected": 201.7350355648519,
+   "ratio": 0.14375291787468097
+  },
+  "marine|sediment": {
+   "observed": 60,
+   "expected": 46.96126104199445,
+   "ratio": 1.2776488251954274
+  },
+  "plant|plant": {
+   "observed": 5,
+   "expected": 37.353270064881535,
+   "ratio": 0.13385708912004615
+  },
+  "plant|extreme": {
+   "observed": 1,
+   "expected": 18.930896316527125,
+   "ratio": 0.05282370064680857
+  },
+  "plant|subsurface": {
+   "observed": 1,
+   "expected": 14.997319401844374,
+   "ratio": 0.06667858256569636
+  },
+  "plant|freshwater": {
+   "observed": 10,
+   "expected": 67.85320799246088,
+   "ratio": 0.14737696707149192
+  },
+  "plant|soil": {
+   "observed": 33,
+   "expected": 134.7187106290836,
+   "ratio": 0.24495483846232588
+  },
+  "plant|sediment": {
+   "observed": 12,
+   "expected": 33.383035039075345,
+   "ratio": 0.35946402075047457
+  },
+  "extreme|extreme": {
+   "observed": 51,
+   "expected": 7.598991909250866,
+   "ratio": 6.71141654170122
+  },
+  "extreme|subsurface": {
+   "observed": 7,
+   "expected": 3.8964940786044706,
+   "ratio": 1.7964867541918734
+  },
+  "extreme|freshwater": {
+   "observed": 0,
+   "expected": 18.840382661410644,
+   "ratio": 0.0
+  },
+  "extreme|soil": {
+   "observed": 14,
+   "expected": 38.991265965336076,
+   "ratio": 0.35905476914871776
+  },
+  "extreme|sediment": {
+   "observed": 9,
+   "expected": 14.749769362535034,
+   "ratio": 0.61017903255222
+  },
+  "subsurface|subsurface": {
+   "observed": 0,
+   "expected": 1.6109927685992613,
+   "ratio": 0.0
+  },
+  "subsurface|freshwater": {
+   "observed": 4,
+   "expected": 15.526287553358102,
+   "ratio": 0.2576275871648957
+  },
+  "subsurface|soil": {
+   "observed": 4,
+   "expected": 27.230269552618246,
+   "ratio": 0.146895350862048
+  },
+  "subsurface|sediment": {
+   "observed": 5,
+   "expected": 6.354063503101869,
+   "ratio": 0.7868980216453842
+  },
+  "freshwater|freshwater": {
+   "observed": 2,
+   "expected": 32.11530048303417,
+   "ratio": 0.06227561224459219
+  },
+  "freshwater|soil": {
+   "observed": 10,
+   "expected": 127.01130121971427,
+   "ratio": 0.07873315133352743
+  },
+  "freshwater|sediment": {
+   "observed": 9,
+   "expected": 28.886751681378264,
+   "ratio": 0.31156151094004164
+  },
+  "soil|soil": {
+   "observed": 21,
+   "expected": 133.43727511150107,
+   "ratio": 0.15737731441572275
+  },
+  "soil|sediment": {
+   "observed": 14,
+   "expected": 60.20524505045684,
+   "ratio": 0.23253787918755042
+  },
+  "sediment|sediment": {
+   "observed": 7,
+   "expected": 8.745360839853978,
+   "ratio": 0.8004243767849926
+  }
+ },
+ "habitat_pairs_cross_order": {
+  "gut|gut": {
+   "observed": 203,
+   "expected": 12.237896750622014,
+   "ratio": 16.587817672974086
+  },
+  "gut|host_other": {
+   "observed": 171,
+   "expected": 31.594708690450688,
+   "ratio": 5.412298675559041
+  },
+  "gut|food": {
+   "observed": 51,
+   "expected": 6.448282882501769,
+   "ratio": 7.909082298233991
+  },
+  "gut|engineered": {
+   "observed": 79,
+   "expected": 11.760729196908105,
+   "ratio": 6.717270560125566
+  },
+  "gut|marine": {
+   "observed": 42,
+   "expected": 48.54892454819725,
+   "ratio": 0.8651067019683255
+  },
+  "gut|plant": {
+   "observed": 17,
+   "expected": 32.00188624071778,
+   "ratio": 0.5312186873025614
+  },
+  "gut|extreme": {
+   "observed": 0,
+   "expected": 10.384073468985381,
+   "ratio": 0.0
+  },
+  "gut|subsurface": {
+   "observed": 1,
+   "expected": 5.975563513096535,
+   "ratio": 0.1673482338206795
+  },
+  "gut|freshwater": {
+   "observed": 13,
+   "expected": 29.9013602794726,
+   "ratio": 0.4347628294664759
+  },
+  "gut|soil": {
+   "observed": 28,
+   "expected": 72.89614917767162,
+   "ratio": 0.38410808137141644
+  },
+  "gut|sediment": {
+   "observed": 25,
+   "expected": 14.621368055114402,
+   "ratio": 1.7098263244426886
+  },
+  "host_other|host_other": {
+   "observed": 120,
+   "expected": 19.81866882413929,
+   "ratio": 6.054897080364907
+  },
+  "host_other|food": {
+   "observed": 42,
+   "expected": 7.290468812436609,
+   "ratio": 5.7609463918634916
+  },
+  "host_other|engineered": {
+   "observed": 146,
+   "expected": 16.501045922686465,
+   "ratio": 8.84792398518641
+  },
+  "host_other|marine": {
+   "observed": 97,
+   "expected": 72.96071644717243,
+   "ratio": 1.3294825588813033
+  },
+  "host_other|plant": {
+   "observed": 29,
+   "expected": 49.89410048388318,
+   "ratio": 0.5812310417214075
+  },
+  "host_other|extreme": {
+   "observed": 1,
+   "expected": 14.184720685241299,
+   "ratio": 0.07049839205085404
+  },
+  "host_other|subsurface": {
+   "observed": 4,
+   "expected": 9.750664814554826,
+   "ratio": 0.4102284383757297
+  },
+  "host_other|freshwater": {
+   "observed": 20,
+   "expected": 44.37487294679213,
+   "ratio": 0.4507055157990217
+  },
+  "host_other|soil": {
+   "observed": 46,
+   "expected": 97.8294205847047,
+   "ratio": 0.47020619896415844
+  },
+  "host_other|sediment": {
+   "observed": 37,
+   "expected": 21.440874957188395,
+   "ratio": 1.725675844566929
+  },
+  "food|food": {
+   "observed": 8,
+   "expected": 1.2118702653379905,
+   "ratio": 6.601366688181594
+  },
+  "food|engineered": {
+   "observed": 53,
+   "expected": 2.73842665993506,
+   "ratio": 19.354179089556798
+  },
+  "food|marine": {
+   "observed": 27,
+   "expected": 10.846875048170702,
+   "ratio": 2.4891961860069074
+  },
+  "food|plant": {
+   "observed": 9,
+   "expected": 8.12106377245209,
+   "ratio": 1.1082291990526412
+  },
+  "food|extreme": {
+   "observed": 0,
+   "expected": 3.1052910868262877,
+   "ratio": 0.0
+  },
+  "food|subsurface": {
+   "observed": 2,
+   "expected": 1.4982703245370161,
+   "ratio": 1.334872597585502
+  },
+  "food|freshwater": {
+   "observed": 4,
+   "expected": 6.409811867175676,
+   "ratio": 0.6240432766028281
+  },
+  "food|soil": {
+   "observed": 17,
+   "expected": 17.562423925566744,
+   "ratio": 0.967975723171789
+  },
+  "food|sediment": {
+   "observed": 13,
+   "expected": 4.019172880581718,
+   "ratio": 3.234496346949484
+  },
+  "engineered|engineered": {
+   "observed": 77,
+   "expected": 3.532396157809268,
+   "ratio": 21.798234558083678
+  },
+  "engineered|marine": {
+   "observed": 65,
+   "expected": 31.765500888532234,
+   "ratio": 2.0462450829310193
+  },
+  "engineered|plant": {
+   "observed": 38,
+   "expected": 20.426704886708492,
+   "ratio": 1.8603098351279517
+  },
+  "engineered|extreme": {
+   "observed": 11,
+   "expected": 5.702981139529149,
+   "ratio": 1.9288157773757224
+  },
+  "engineered|subsurface": {
+   "observed": 7,
+   "expected": 3.9793588369586415,
+   "ratio": 1.759077350599019
+  },
+  "engineered|freshwater": {
+   "observed": 38,
+   "expected": 18.222082558427118,
+   "ratio": 2.0853818370187462
+  },
+  "engineered|soil": {
+   "observed": 52,
+   "expected": 36.008851948362725,
+   "ratio": 1.4440893609873717
+  },
+  "engineered|sediment": {
+   "observed": 45,
+   "expected": 8.998687369953013,
+   "ratio": 5.000729345288386
+  },
+  "marine|marine": {
+   "observed": 67,
+   "expected": 63.819261692098635,
+   "ratio": 1.0498397854122334
+  },
+  "marine|plant": {
+   "observed": 11,
+   "expected": 91.90348708668154,
+   "ratio": 0.11969077941106869
+  },
+  "marine|extreme": {
+   "observed": 3,
+   "expected": 25.0824601457957,
+   "ratio": 0.11960549254586805
+  },
+  "marine|subsurface": {
+   "observed": 8,
+   "expected": 18.878304951235975,
+   "ratio": 0.42376685940102027
+  },
+  "marine|freshwater": {
+   "observed": 15,
+   "expected": 88.4755287188064,
+   "ratio": 0.1695384047680926
+  },
+  "marine|soil": {
+   "observed": 20,
+   "expected": 165.98023616996986,
+   "ratio": 0.12049627390287158
+  },
+  "marine|sediment": {
+   "observed": 39,
+   "expected": 37.211021338587464,
+   "ratio": 1.0480765804607837
+  },
+  "plant|plant": {
+   "observed": 4,
+   "expected": 26.412183835575927,
+   "ratio": 0.1514452581771067
+  },
+  "plant|extreme": {
+   "observed": 1,
+   "expected": 15.226040458175857,
+   "ratio": 0.06567695670761432
+  },
+  "plant|subsurface": {
+   "observed": 1,
+   "expected": 11.77468287743724,
+   "ratio": 0.08492797728898581
+  },
+  "plant|freshwater": {
+   "observed": 8,
+   "expected": 56.56515907165889,
+   "ratio": 0.14142981530141718
+  },
+  "plant|soil": {
+   "observed": 31,
+   "expected": 104.95636856699511,
+   "ratio": 0.2953608287258173
+  },
+  "plant|sediment": {
+   "observed": 10,
+   "expected": 26.176208286044425,
+   "ratio": 0.38202630001730986
+  },
+  "extreme|extreme": {
+   "observed": 12,
+   "expected": 2.609197947646026,
+   "ratio": 4.5991144561592945
+  },
+  "extreme|subsurface": {
+   "observed": 7,
+   "expected": 3.2202108663657474,
+   "ratio": 2.173770690954792
+  },
+  "extreme|freshwater": {
+   "observed": 0,
+   "expected": 14.50334901770579,
+   "ratio": 0.0
+  },
+  "extreme|soil": {
+   "observed": 7,
+   "expected": 28.92052682656378,
+   "ratio": 0.24204261706499874
+  },
+  "extreme|sediment": {
+   "observed": 0,
+   "expected": 7.272429324608627,
+   "ratio": 0.0
+  },
+  "subsurface|subsurface": {
+   "observed": 0,
+   "expected": 1.1758192233326046,
+   "ratio": 0.0
+  },
+  "subsurface|freshwater": {
+   "observed": 2,
+   "expected": 10.318906819119935,
+   "ratio": 0.19381898054299646
+  },
+  "subsurface|soil": {
+   "observed": 2,
+   "expected": 19.84114036846211,
+   "ratio": 0.10080065776758679
+  },
+  "subsurface|sediment": {
+   "observed": 5,
+   "expected": 5.172038062580274,
+   "ratio": 0.9667368916278922
+  },
+  "freshwater|freshwater": {
+   "observed": 1,
+   "expected": 22.81199577206321,
+   "ratio": 0.04383658536464633
+  },
+  "freshwater|soil": {
+   "observed": 8,
+   "expected": 96.05223190814246,
+   "ratio": 0.08328801779068114
+  },
+  "freshwater|sediment": {
+   "observed": 9,
+   "expected": 23.208913060365333,
+   "ratio": 0.3877820549627381
+  },
+  "soil|soil": {
+   "observed": 14,
+   "expected": 102.24297685654187,
+   "ratio": 0.13692872048946245
+  },
+  "soil|sediment": {
+   "observed": 8,
+   "expected": 46.15031568306076,
+   "ratio": 0.17334659322680124
+  },
+  "sediment|sediment": {
+   "observed": 5,
+   "expected": 5.472738164977026,
+   "ratio": 0.9136194441016143
+  }
+ },
+ "xstudy": false,
+ "xsample": false,
+ "known_source_only": false
+}

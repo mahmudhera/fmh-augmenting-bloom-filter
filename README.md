@@ -244,7 +244,10 @@ genome pair when it has a run of called windows of >= 1 kb.
   odds ratio 4.8, 95% CI 4.1-5.6, 14,881 isolates; 4.6 without same-BioProject pairs). Between orders, gut genomes
   share 28x the expected exchange, soil 0.16x. Restricted to pairs whose shared DNA carries a mobile-element gene,
   the odds ratio is 3.5 (3.0-4.3). In MAGs, the same-habitat excess grows with taxonomic distance (43x between phyla,
-  80x between domains).
+  80x between domains). Not a recall artifact (`hgt_recall_habitat.py`): minimap2 alignment of the 4,014
+  habitat-labelled complete genomes to each other gives the same odds ratio as aif (2.03, 1.57-2.52, against 2.00)
+  and the same habitat pairs (gut 16.6x vs 14.2x between orders); aif's recall of the alignment pairs is 61% in
+  same-habitat and 63% in different-habitat pairs.
 - **What MAGs share.** 59,700 of 71,605 habitat-labelled MAGs (83%) were traced to their source samples through their
   BioSample records (`hgt_provenance.py`). MAG pairs from one sample exchange at rates that barely fall with distance
   (7x other pairs within families, 382x between domains), but they are nearly all from one project as well: leaving
@@ -372,6 +375,7 @@ bench_real/                    real genomes: select_datasets.py, select_tune.py,
                                hgt_flanks.py (flank placement), hgt_ecology.py, hgt_annotate.py, hgt_validate.py,
                                hgt_provenance.py (MAG source samples), hgt_magcheck.py (content of shared DNA),
                                hgt_mm2time.py (minimap2 cost against the whole GTDB index),
+                               hgt_recall_habitat.py (habitat effect recomputed from alignment),
                                hgt_amr.py (resistance genes of gut pathogen isolates and their partners)
 results/, results_real/,       committed summaries: evaluations (JSON), predictions, truth, timings, tuning tables
 results_viral/, results_uhgg/  (the full UHGG flagged-contig lists, 54-57 MB, are not committed; `uhgg_summary.py stats` rewrites them)
@@ -446,6 +450,7 @@ for s in fetch parse resolve resolve_samples sources; do $P bench_real/hgt_prove
 HGT_ECO_KNOWN=1 HGT_ECO_XSTUDY=1 HGT_ECO_XSAMPLE=1 $P bench_real/hgt_ecology.py $T all mag   # and: subsets
 $P bench_real/hgt_magcheck.py $T && $P bench_real/hgt_ecology.py ${T}_mobile all isolate      # and: mag
 $P bench_real/hgt_mm2time.py all part000 part016 part032 part048   # minimap2 cost (index from uhgg_compare.py)
+for s in prepare map pairs compare; do $P bench_real/hgt_recall_habitat.py $s; done   # recall by habitat
 for s in select proteins diamond validate windows search analyze; do $P bench_real/hgt_amr.py $s; done   # Section 8
 $P scripts/hgt_report.py && report_hgt/build.sh
 ```

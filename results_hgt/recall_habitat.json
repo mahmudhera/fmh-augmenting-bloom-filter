@@ -1,0 +1,597 @@
+{
+ "universe": 4014,
+ "aif_pairs": 7192,
+ "truths": {
+  "complete_complete_mm2": {
+   "pairs": 11687,
+   "recall": {
+    "same class|different habitat": {
+     "truth": 789,
+     "aif": 605,
+     "both": 578,
+     "recall": 0.7325728770595691,
+     "aif_confirmed": 0.9553719008264463
+    },
+    "between genera|different habitat": {
+     "truth": 2804,
+     "aif": 1931,
+     "both": 1756,
+     "recall": 0.6262482168330956,
+     "aif_confirmed": 0.9093733816675298
+    },
+    "same class|all": {
+     "truth": 1096,
+     "aif": 822,
+     "both": 782,
+     "recall": 0.7135036496350365,
+     "aif_confirmed": 0.9513381995133819
+    },
+    "between genera|all": {
+     "truth": 4075,
+     "aif": 2755,
+     "both": 2528,
+     "recall": 0.6203680981595092,
+     "aif_confirmed": 0.9176043557168784
+    },
+    "same family|same habitat": {
+     "truth": 585,
+     "aif": 351,
+     "both": 318,
+     "recall": 0.5435897435897435,
+     "aif_confirmed": 0.905982905982906
+    },
+    "between genera|same habitat": {
+     "truth": 1271,
+     "aif": 824,
+     "both": 772,
+     "recall": 0.6073957513768686,
+     "aif_confirmed": 0.9368932038834952
+    },
+    "same family|all": {
+     "truth": 1621,
+     "aif": 924,
+     "both": 823,
+     "recall": 0.5077112893275756,
+     "aif_confirmed": 0.8906926406926406
+    },
+    "same phylum|same habitat": {
+     "truth": 55,
+     "aif": 40,
+     "both": 38,
+     "recall": 0.6909090909090909,
+     "aif_confirmed": 0.95
+    },
+    "same phylum|all": {
+     "truth": 309,
+     "aif": 236,
+     "both": 190,
+     "recall": 0.6148867313915858,
+     "aif_confirmed": 0.8050847457627118
+    },
+    "same order|same habitat": {
+     "truth": 184,
+     "aif": 126,
+     "both": 123,
+     "recall": 0.6684782608695652,
+     "aif_confirmed": 0.9761904761904762
+    },
+    "same order|all": {
+     "truth": 547,
+     "aif": 409,
+     "both": 393,
+     "recall": 0.7184643510054844,
+     "aif_confirmed": 0.960880195599022
+    },
+    "same domain|different habitat": {
+     "truth": 362,
+     "aif": 274,
+     "both": 251,
+     "recall": 0.6933701657458563,
+     "aif_confirmed": 0.916058394160584
+    },
+    "same domain|all": {
+     "truth": 502,
+     "aif": 364,
+     "both": 340,
+     "recall": 0.6772908366533864,
+     "aif_confirmed": 0.9340659340659341
+    },
+    "same class|same habitat": {
+     "truth": 307,
+     "aif": 217,
+     "both": 204,
+     "recall": 0.6644951140065146,
+     "aif_confirmed": 0.9400921658986175
+    },
+    "same family|different habitat": {
+     "truth": 1036,
+     "aif": 573,
+     "both": 505,
+     "recall": 0.4874517374517375,
+     "aif_confirmed": 0.881326352530541
+    },
+    "same phylum|different habitat": {
+     "truth": 254,
+     "aif": 196,
+     "both": 152,
+     "recall": 0.5984251968503937,
+     "aif_confirmed": 0.7755102040816326
+    },
+    "same order|different habitat": {
+     "truth": 363,
+     "aif": 283,
+     "both": 270,
+     "recall": 0.743801652892562,
+     "aif_confirmed": 0.9540636042402827
+    },
+    "same domain|same habitat": {
+     "truth": 140,
+     "aif": 90,
+     "both": 89,
+     "recall": 0.6357142857142857,
+     "aif_confirmed": 0.9888888888888889
+    }
+   },
+   "mh_recall_ratio_same_vs_different": 0.9908019162770931,
+   "ecology": {
+    "genomes": 4014,
+    "exchanging_pairs": 11687,
+    "mh_odds_cross_genus": 2.0284651107944778,
+    "mh_ci": {
+     "cross_genus": [
+      1.5749097057984232,
+      2.5238926838130817
+     ],
+     "cross_family": [
+      1.7459426093741284,
+      3.162672357484007
+     ],
+     "same_genus": [
+      1.4300218682739818,
+      2.0574983634543944
+     ]
+    }
+   },
+   "strata": {
+    "same genus": {
+     "same_pairs": 13779.0,
+     "same_exchanging": 4086,
+     "diff_pairs": 17926.0,
+     "diff_exchanging": 3526,
+     "rate_same": 0.29653821032005223,
+     "rate_diff": 0.19669753430770948,
+     "ratio": 1.507584786783113,
+     "ratio_ci": [
+      1.3127540164931801,
+      1.733373208762414
+     ]
+    },
+    "same family": {
+     "same_pairs": 18575.0,
+     "same_exchanging": 585,
+     "diff_pairs": 55607.0,
+     "diff_exchanging": 1036,
+     "rate_same": 0.03149394347240915,
+     "rate_diff": 0.01863074792741921,
+     "ratio": 1.6904282960137602,
+     "ratio_ci": [
+      1.2690525173512988,
+      2.221267808978075
+     ]
+    },
+    "same order": {
+     "same_pairs": 31559.0,
+     "same_exchanging": 184,
+     "diff_pairs": 156173.0,
+     "diff_exchanging": 363,
+     "rate_same": 0.005830349504103425,
+     "rate_diff": 0.0023243454374315665,
+     "ratio": 2.5083833969816642,
+     "ratio_ci": [
+      1.5293115690491612,
+      3.7259510788551125
+     ]
+    },
+    "same class": {
+     "same_pairs": 107386.0,
+     "same_exchanging": 307,
+     "diff_pairs": 679401.0,
+     "diff_exchanging": 789,
+     "rate_same": 0.002858845659583186,
+     "rate_diff": 0.0011613171013878402,
+     "ratio": 2.4617269961552295,
+     "ratio_ci": [
+      1.6784800644971214,
+      3.721883523581348
+     ]
+    },
+    "same phylum": {
+     "same_pairs": 93828.0,
+     "same_exchanging": 55,
+     "diff_pairs": 574101.0,
+     "diff_exchanging": 254,
+     "rate_same": 0.0005861789657671484,
+     "rate_diff": 0.0004424308614686266,
+     "ratio": 1.3249052378971875,
+     "ratio_ci": [
+      0.5603593169045685,
+      3.3402456500195092
+     ]
+    },
+    "same domain": {
+     "same_pairs": 688409.0,
+     "same_exchanging": 140,
+     "diff_pairs": 4672834.0,
+     "diff_exchanging": 362,
+     "rate_same": 0.0002033674748586959,
+     "rate_diff": 7.746904769140097e-05,
+     "ratio": 2.6251448923034792,
+     "ratio_ci": [
+      1.516452308819977,
+      3.936463790785631
+     ]
+    },
+    "different domain": {
+     "same_pairs": 85998.0,
+     "same_exchanging": 0,
+     "diff_pairs": 858515.0,
+     "diff_exchanging": 0,
+     "rate_same": 0.0,
+     "rate_diff": 0.0,
+     "ratio": null,
+     "ratio_ci": null
+    }
+   }
+  },
+  "complete_complete_mm2u": {
+   "pairs": 12128,
+   "recall": {
+    "same class|different habitat": {
+     "truth": 800,
+     "aif": 605,
+     "both": 580,
+     "recall": 0.725,
+     "aif_confirmed": 0.9586776859504132
+    },
+    "between genera|different habitat": {
+     "truth": 2874,
+     "aif": 1931,
+     "both": 1763,
+     "recall": 0.6134307585247043,
+     "aif_confirmed": 0.9129984464008286
+    },
+    "same class|all": {
+     "truth": 1112,
+     "aif": 822,
+     "both": 785,
+     "recall": 0.7059352517985612,
+     "aif_confirmed": 0.9549878345498783
+    },
+    "between genera|all": {
+     "truth": 4186,
+     "aif": 2755,
+     "both": 2540,
+     "recall": 0.6067845198279981,
+     "aif_confirmed": 0.9219600725952813
+    },
+    "same family|same habitat": {
+     "truth": 615,
+     "aif": 351,
+     "both": 321,
+     "recall": 0.5219512195121951,
+     "aif_confirmed": 0.9145299145299145
+    },
+    "between genera|same habitat": {
+     "truth": 1312,
+     "aif": 824,
+     "both": 777,
+     "recall": 0.5922256097560976,
+     "aif_confirmed": 0.9429611650485437
+    },
+    "same family|all": {
+     "truth": 1698,
+     "aif": 924,
+     "both": 828,
+     "recall": 0.4876325088339223,
+     "aif_confirmed": 0.8961038961038961
+    },
+    "same phylum|same habitat": {
+     "truth": 55,
+     "aif": 40,
+     "both": 38,
+     "recall": 0.6909090909090909,
+     "aif_confirmed": 0.95
+    },
+    "same phylum|all": {
+     "truth": 312,
+     "aif": 236,
+     "both": 192,
+     "recall": 0.6153846153846154,
+     "aif_confirmed": 0.8135593220338984
+    },
+    "same order|same habitat": {
+     "truth": 186,
+     "aif": 126,
+     "both": 123,
+     "recall": 0.6612903225806451,
+     "aif_confirmed": 0.9761904761904762
+    },
+    "same order|all": {
+     "truth": 552,
+     "aif": 409,
+     "both": 394,
+     "recall": 0.7137681159420289,
+     "aif_confirmed": 0.9633251833740831
+    },
+    "same domain|different habitat": {
+     "truth": 368,
+     "aif": 274,
+     "both": 251,
+     "recall": 0.6820652173913043,
+     "aif_confirmed": 0.916058394160584
+    },
+    "same domain|all": {
+     "truth": 512,
+     "aif": 364,
+     "both": 341,
+     "recall": 0.666015625,
+     "aif_confirmed": 0.9368131868131868
+    },
+    "same class|same habitat": {
+     "truth": 312,
+     "aif": 217,
+     "both": 205,
+     "recall": 0.657051282051282,
+     "aif_confirmed": 0.9447004608294931
+    },
+    "same family|different habitat": {
+     "truth": 1083,
+     "aif": 573,
+     "both": 507,
+     "recall": 0.46814404432132967,
+     "aif_confirmed": 0.8848167539267016
+    },
+    "same phylum|different habitat": {
+     "truth": 257,
+     "aif": 196,
+     "both": 154,
+     "recall": 0.5992217898832685,
+     "aif_confirmed": 0.7857142857142857
+    },
+    "same order|different habitat": {
+     "truth": 366,
+     "aif": 283,
+     "both": 271,
+     "recall": 0.7404371584699454,
+     "aif_confirmed": 0.9575971731448764
+    },
+    "same domain|same habitat": {
+     "truth": 144,
+     "aif": 90,
+     "both": 90,
+     "recall": 0.625,
+     "aif_confirmed": 1.0
+    }
+   },
+   "mh_recall_ratio_same_vs_different": 0.989430624973141,
+   "ecology": {
+    "genomes": 4014,
+    "exchanging_pairs": 12128,
+    "mh_odds_cross_genus": 2.0332101334378185,
+    "mh_ci": {
+     "cross_genus": [
+      1.5892539210282137,
+      2.5004636084025114
+     ],
+     "cross_family": [
+      1.7528399754234276,
+      3.1273885648362274
+     ],
+     "same_genus": [
+      1.4099506686626961,
+      2.030448998958215
+     ]
+    }
+   },
+   "strata": {
+    "same genus": {
+     "same_pairs": 13779.0,
+     "same_exchanging": 4231,
+     "diff_pairs": 17926.0,
+     "diff_exchanging": 3711,
+     "rate_same": 0.3070614703534364,
+     "rate_diff": 0.20701773959611738,
+     "ratio": 1.4832616323243601,
+     "ratio_ci": [
+      1.3034941655114367,
+      1.6949722645548744
+     ]
+    },
+    "same family": {
+     "same_pairs": 18575.0,
+     "same_exchanging": 615,
+     "diff_pairs": 55607.0,
+     "diff_exchanging": 1083,
+     "rate_same": 0.033109017496635265,
+     "rate_diff": 0.019475965256172786,
+     "ratio": 1.6999936619902096,
+     "ratio_ci": [
+      1.315273009538886,
+      2.2054973355028658
+     ]
+    },
+    "same order": {
+     "same_pairs": 31559.0,
+     "same_exchanging": 186,
+     "diff_pairs": 156173.0,
+     "diff_exchanging": 366,
+     "rate_same": 0.005893722868278463,
+     "rate_diff": 0.0023435549038566205,
+     "ratio": 2.514864430348777,
+     "ratio_ci": [
+      1.5654370391841805,
+      3.7819748833203364
+     ]
+    },
+    "same class": {
+     "same_pairs": 107386.0,
+     "same_exchanging": 312,
+     "diff_pairs": 679401.0,
+     "diff_exchanging": 800,
+     "rate_same": 0.002905406663810925,
+     "rate_diff": 0.0011775078341068087,
+     "ratio": 2.467420240999758,
+     "ratio_ci": [
+      1.6878983641736325,
+      3.7121989700393954
+     ]
+    },
+    "same phylum": {
+     "same_pairs": 93828.0,
+     "same_exchanging": 55,
+     "diff_pairs": 574101.0,
+     "diff_exchanging": 257,
+     "rate_same": 0.0005861789657671484,
+     "rate_diff": 0.00044765642282455526,
+     "ratio": 1.309439417999555,
+     "ratio_ci": [
+      0.5545824167302946,
+      3.19131750001864
+     ]
+    },
+    "same domain": {
+     "same_pairs": 688409.0,
+     "same_exchanging": 144,
+     "diff_pairs": 4672834.0,
+     "diff_exchanging": 368,
+     "rate_same": 0.00020917797414037295,
+     "rate_diff": 7.875306505645183e-05,
+     "ratio": 2.656124863082216,
+     "ratio_ci": [
+      1.5835769692843986,
+      4.101925750398183
+     ]
+    },
+    "different domain": {
+     "same_pairs": 85998.0,
+     "same_exchanging": 0,
+     "diff_pairs": 858515.0,
+     "diff_exchanging": 0,
+     "rate_same": 0.0,
+     "rate_diff": 0.0,
+     "ratio": null,
+     "ratio_ci": null
+    }
+   }
+  }
+ },
+ "aif_ecology": {
+  "genomes": 4014,
+  "exchanging_pairs": 7192,
+  "mh_odds_cross_genus": 1.9956033452126694,
+  "mh_ci": {
+   "cross_genus": [
+    1.5355026140584132,
+    2.511812192288737
+   ],
+   "cross_family": [
+    1.4878921176620628,
+    2.84099614145748
+   ],
+   "same_genus": [
+    1.5902242613636364,
+    2.4157631296614293
+   ]
+  }
+ },
+ "aif_strata": {
+  "same genus": {
+   "same_pairs": 13779.0,
+   "same_exchanging": 2554,
+   "diff_pairs": 17926.0,
+   "diff_exchanging": 1883,
+   "rate_same": 0.18535452500181435,
+   "rate_diff": 0.10504295436795716,
+   "ratio": 1.7645593282966139,
+   "ratio_ci": [
+    1.4970106189439016,
+    2.118224850547704
+   ]
+  },
+  "same family": {
+   "same_pairs": 18575.0,
+   "same_exchanging": 351,
+   "diff_pairs": 55607.0,
+   "diff_exchanging": 573,
+   "rate_same": 0.01889636608344549,
+   "rate_diff": 0.010304458071825489,
+   "ratio": 1.8338049368274931,
+   "ratio_ci": [
+    1.3129963478177427,
+    2.521597803927901
+   ]
+  },
+  "same order": {
+   "same_pairs": 31559.0,
+   "same_exchanging": 126,
+   "diff_pairs": 156173.0,
+   "diff_exchanging": 283,
+   "rate_same": 0.003992521943027345,
+   "rate_diff": 0.0018120929994301191,
+   "ratio": 2.2032654749413765,
+   "ratio_ci": [
+    1.2466258378644417,
+    3.3877351154069717
+   ]
+  },
+  "same class": {
+   "same_pairs": 107386.0,
+   "same_exchanging": 217,
+   "diff_pairs": 679401.0,
+   "diff_exchanging": 605,
+   "rate_same": 0.0020207475834838804,
+   "rate_diff": 0.0008904902995432742,
+   "ratio": 2.2692527751512923,
+   "ratio_ci": [
+    1.493756817919038,
+    3.533082107744488
+   ]
+  },
+  "same phylum": {
+   "same_pairs": 93828.0,
+   "same_exchanging": 40,
+   "diff_pairs": 574101.0,
+   "diff_exchanging": 196,
+   "rate_same": 0.00042631197510338065,
+   "rate_diff": 0.0003414033419206725,
+   "ratio": 1.2487047511164588,
+   "ratio_ci": [
+    0.4809860677806744,
+    2.7214617379835158
+   ]
+  },
+  "same domain": {
+   "same_pairs": 688409.0,
+   "same_exchanging": 90,
+   "diff_pairs": 4672834.0,
+   "diff_exchanging": 274,
+   "rate_same": 0.0001307362338377331,
+   "rate_diff": 5.8636793003988585e-05,
+   "ratio": 2.2295938631712033,
+   "ratio_ci": [
+    1.1780739559393894,
+    3.726126612202361
+   ]
+  },
+  "different domain": {
+   "same_pairs": 85998.0,
+   "same_exchanging": 0,
+   "diff_pairs": 858515.0,
+   "diff_exchanging": 0,
+   "rate_same": 0.0,
+   "rate_diff": 0.0,
+   "ratio": null,
+   "ratio_ci": null
+  }
+ }
+}

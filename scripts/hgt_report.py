@@ -573,6 +573,8 @@ def main():
         full_atlas(G, N, A)
     if os.path.exists(os.path.join(RES, "amr", "routes.json")):
         amr_routes(N)
+    if os.path.exists(os.path.join(RES, "recall_habitat.json")):   # habitat effect from alignment (hgt_recall_habitat.py)
+        N["recall_habitat"] = json.load(open(os.path.join(RES, "recall_habitat.json")))
     json.dump(N, open(os.path.join(GEN, "numbers.json"), "w"), indent=1, default=float)
     print("tables and figures written")
 
