@@ -1,0 +1,23 @@
+.TS
+center box tab(@);
+c c s c s c s
+c c s c s c s
+c c c c c c c
+l n l n l n l.
+habitat@resistance genes@resistance genes@random windows
+@complete-genome partners@isolate partners@isolate partners
+@n@obs./exp. (95% CI)@n@obs./exp. (95% CI)@n@obs./exp. (95% CI)
+_
+engineered@29@3.79 (2.61\(en5.10)@79@2.80 (2.28\(en3.37)@26@1.68 (1.06\(en2.31)
+gut@45@3.11 (2.44\(en3.72)@303@2.35 (2.17\(en2.53)@103@1.65 (1.39\(en1.92)
+other host sites@40@1.96 (1.48\(en2.50)@148@1.58 (1.36\(en1.83)@110@2.22 (1.90\(en2.59)
+food@9@1.73 (0.62\(en2.99)@41@1.04 (0.75\(en1.38)@23@1.13 (0.74\(en1.62)
+soil@20@0.52 (0.32\(en0.73)@83@0.53 (0.43\(en0.64)@35@0.44 (0.33\(en0.58)
+freshwater@9@0.51 (0.22\(en0.89)@32@0.57 (0.39\(en0.76)@11@0.34 (0.16\(en0.54)
+marine@10@0.32 (0.13\(en0.52)@62@0.53 (0.42\(en0.65)@81@1.19 (0.98\(en1.40)
+plant@8@0.36 (0.13\(en0.63)@22@0.24 (0.15\(en0.34)@13@0.26 (0.13\(en0.40)
+sediment@5@0.48 (0.09\(en0.92)@12@0.29 (0.14\(en0.48)@9@0.39 (0.17\(en0.65)
+extreme@\(em@\(em@10@0.27 (0.11\(en0.44)@11@0.57 (0.26\(en0.95)
+subsurface@\(em@\(em@12@0.73 (0.37\(en1.17)@8@0.90 (0.34\(en1.55)
+partners with a known habitat@177@@804@@430@
+.TE

@@ -53,7 +53,7 @@ genes (1.9), and few housekeeping genes (ribosome 0.21). Resistance genes make u
 across phyla. At a fixed taxonomic distance, genomes from the same habitat are twice as likely to share DNA
 (Mantel\(enHaenszel odds ratio 2.0, 95% CI 1.5\(en2.5), and the effect is concentrated in one connected group of
 habitats: gut, other host sites, food and engineered systems such as wastewater. Between orders, gut genomes share
-DNA 14 times more often than expected from taxonomic distance, engineered-system genomes 20 times, and food with
+DNA 14 times more often than expected, engineered-system genomes 20 times, and food with
 engineered systems 20 times, while soil, plant and freshwater genomes exchange 5 to 17 times less than expected.
 Recent exchange between distant lineages is, in the sequenced record, mainly a feature of human-associated and
 human-made habitats.
@@ -68,7 +68,11 @@ Among metagenome-assembled genomes the same-habitat excess grows with taxonomic 
 their source samples shows why: MAGs from one sample share DNA at rates that barely fall with distance, and MAGs from
 other studies of the same habitat share DNA with three times the housekeeping genes of isolate transfers, as
 fragments of co-occurring organisms would. MAG pairs from different habitats look like transfer. Transfer ecology
-from MAGs needs a check of what is shared, not only of where the genomes came from.
+from MAGs needs a check of what is shared.
+.sp 0.3v
+Applied to pathogen strains, the search maps where resistance genes are shared: 70% of the resistance genes of
+5,941 gut isolates of priority pathogens have a copy at \(>= 99% in a complete genome of another genus (0.8% of
+random windows), 42% in another phylum, with partners from engineered systems and hosts enriched over soil and water.
 .ps \n(PS
 .vs \n(VSp
 .in 0
@@ -110,6 +114,9 @@ cannot pose as transfer. Extent, what moves, and ecology against phylogeny.
 .IP (3) 0.3i
 \f[B]The full atlas\f[R] (Section 7): all 199,923 representatives, 80% of them metagenome-assembled, with a test
 against contamination calibrated on the complete genomes, and the ecology retested on 14,881 isolates.
+.IP (4) 0.3i
+\f[B]Resistance genes of pathogens\f[R] (Section 8): the resistance genes of 5,941 gut isolates of priority
+pathogens, searched against all representatives to find which genera and habitats carry them.
 .H1 "Data and method"
 .H2 "Genomes and habitats"
 .LP
@@ -647,6 +654,116 @@ annotated shared genes.
 .so gen/tab_full_content.tbl
 .ps \n(PS
 .vs \n(VSp
+.H1 "Where pathogens' resistance genes are shared"
+.LP
+The atlas holds one genome per species, and the representatives of pathogens are reference strains (\f[I]E. coli\f[R]
+ATCC 11775, \f[I]S. aureus\f[R] DSM 20231, \f[I]Salmonella\f[R] LT2) with few acquired resistance genes. To ask where
+the resistance genes of pathogens are shared, the queries here are pathogen strains: the 10,158 isolate genomes of
+the human gut catalogue (UHGG v3), 5,941 of them of priority pathogens (WHO lists of 2024 and 2017, CDC threats of
+2019), mostly \f[I]E. coli\f[R] (3,736), \f[I]Campylobacter\f[R] (553), \f[I]Salmonella\f[R] (460),
+\f[I]K. pneumoniae\f[R] (337), \f[I]C. difficile\f[R] (222), \f[I]E. faecium\f[R] (207) and \f[I]A. baumannii\f[R]
+(119).
+.LP
+Resistance genes were called on the catalogue's Prokka proteins against NCBI's Reference Gene Catalog (the
+AMRFinderPlus database, version 2026-10-29.1: 8,480 proteins of core resistance genes, point-mutation entries left
+out) with DIAMOND at \(>= 90% identity over \(>= 90% of the reference: 39,127 genes, 29,775 of them in pathogens. On
+the 896 isolates that are species representatives, where MGnify ran AMRFinderPlus, 92% of these calls are
+AMRFinderPlus calls of the same gene (99.9% of the same family). AMRFinderPlus also reports 970 genes below the
+threshold, mostly divergent homologues it names by family only (\f[I]bla\f[R], \f[I]catA\f[R], \f[I]aac(6')\f[R]) and
+regulators (\f[I]vanR\f[R], \f[I]blaR1\f[R]): chromosomal relatives, not recently moved genes. A 5 kb window centred
+on each gene and ten random 5 kb windows of every genome were searched with aif against all 199,923 representatives
+with the atlas's settings. A \f[I]partner\f[R] is a representative of another genus that shares \(>= 1 kb of a window
+at \(>= 99% identity.
+.IP \(bu 0.2i
+\f[B]Relatives.\f[R] GTDB R232 splits some species complexes across genera: \f[I]E. coli\f[R] and \f[I]Shigella\f[R]
+lie in five (\f[I]Escherichia\f[R], ECMA0423, G047199095, G047199115, and \f[I]Enterobacter\f[R] for \(lqE.
+flexneri\(rq). A representative that matches \(>= 5% (and \(>= 3) of a species' random windows at \(>= 95% is
+therefore a relative of the species, not a partner, whatever its genus; a catalogue species' own genus is that of
+most of its isolates. Genera are otherwise GTDB's, which splits some classical genera (\f[I]Enterococcus\f[R],
+\f[I]Pseudomonas\f[R], \f[I]Haemophilus\f[R]).
+.IP \(bu 0.2i
+\f[B]Contamination.\f[R] Draft assemblies carry foreign contigs: draft \f[I]Streptomyces\f[R] genomes appear as
+partners of \f[I]blaKPC\f[R] and \f[I]catA1\f[R], which no complete genome supports. Complete genomes (closed
+assemblies of isolates) are the main partner set; all isolate genomes give an upper bound. MAGs are left out
+(Section 7.5).
+.br
+.ne 2.6i
+.TC 18
+Resistance genes of gut isolates with a partner in another genus (\(>= 1 kb at \(>= 99%), against random 5 kb
+windows of the same genomes. Isolate genome: any isolate representative; complete genome: closed assemblies only.
+.TCE
+.ps 8.5
+.vs 10.5p
+.so gen/tab_amr_groups.tbl
+.ps \n(PS
+.vs \n(VSp
+.LP
+\f[B]Extent.\f[R] 70% of the pathogens' resistance genes (20,758 of 29,775) have a complete-genome partner in another
+genus, against 0.76% of their random windows: 92 times as often (Table 18). The share is highest for
+\f[I]Salmonella\f[R] (86%), \f[I]E. coli\f[R] and \f[I]E. faecium\f[R] (74%) and \f[I]K. pneumoniae\f[R] (68%), and
+lowest for \f[I]Campylobacter\f[R] (31%) and \f[I]C. difficile\f[R] (26%). Their intrinsic chromosomal
+\(*b-lactamases (the \f[I]blaOXA\f[R] of \f[I]Campylobacter\f[R], 467 copies; \f[I]blaCDD\f[R] and \f[I]blaAHM\f[R] of
+\f[I]C. difficile\f[R], 398) are shared with no other genus, while nearly all their \f[I]tet(O)\f[R],
+\f[I]erm(B)\f[R] and \f[I]tet(M)\f[R] are. The partners are 468 complete genomes in 235 genera, and 42% of the shared genes have a partner in
+another phylum.
+.br
+.ne 2.6i
+.TC 19
+Gene families of the pathogens with the most copies shared with a complete genome of another genus. Copies: genes
+in the 5,941 pathogen genomes; other phylum: share of the shared copies with a complete-genome partner in another
+phylum. MLS: lincosamide, macrolide, streptogramin.
+.TCE
+.ps 7
+.vs 8.8p
+.so gen/tab_amr_families.tbl
+.ps \n(PS
+.vs \n(VSp
+.LP
+\f[B]What is shared.\f[R] The families shared most are those of the Gram-negative resistance islands and plasmids
+(Table 19). \f[I]blaTEM\f[R] is shared with complete genomes of 93 genera. The \f[I]sul2\f[R]\(en\f[I]aph(3'')-Ib\f[R]\(en
+\f[I]aph(6)-Id\f[R] cluster is shared with 52\(en63 genera, and 88\(en98% of its copies also with another phylum,
+mostly \f[I]Corynebacterium\f[R] (Actinomycetota). Gram-positive genes cross phyla the other way: every
+\f[I]tet(O)\f[R] of \f[I]Campylobacter\f[R] (182 copies) is shared with gut Bacillota (\f[I]Sellimonas\f[R],
+\f[I]Massilistercora\f[R], \f[I]Megasphaera\f[R], \f[I]Blautia\f[R]), and \f[I]erm(B)\f[R] and \f[I]tet(M)\f[R] with
+\f[I]Streptococcus\f[R] and gut Clostridia. Among the genes of last-resort drugs, the carbapenemase \f[I]blaKPC\f[R]
+(185 copies in \f[I]K. pneumoniae\f[R]) is shared with complete genomes of three genera (\f[I]Enterobacter\f[R],
+\f[I]Achromobacter\f[R], \f[I]Telluria\f[R]) and \f[I]blaNDM\f[R] (52 copies) with 28, foremost
+\f[I]Acinetobacter\f[R]; the colistin gene \f[I]mcr-1\f[R] (304 copies in \f[I]E. coli\f[R]) has a complete-genome
+partner for only 15% of its copies, and \f[I]vanA\f[R] of \f[I]E. faecium\f[R] only among the enterococci that GTDB
+places in other genera.
+.LP
+\f[B]Bridges.\f[R] The genera whose complete genomes share resistance genes with the most pathogens are
+\f[I]Acinetobacter\f[R] (11 of the 15 pathogen groups; 76 gene families, 18 genomes), \f[I]Providencia\f[R] (10; 99
+families), \f[I]Aeromonas\f[R] (10; 79), \f[I]Proteus\f[R] (9; 91), \f[I]Citrobacter\f[R] (9; 69) and
+\f[I]Enterobacter\f[R] (8; 97). Behind them come \f[I]Comamonas\f[R] (8; 73), \f[I]Denitrificimonas\f[R] (8; 54)
+and \f[I]Thauera\f[R] (8; 47), genera of engineered systems: 5 of their 8 partner genomes with a recorded source
+come from bioreactors, activated sludge or a wastewater plant.
+.br
+.ne 2.6i
+.TC 20
+Habitats of the partners against isolate representatives of the same phyla (observed over expected, 95% bootstrap
+interval over partners). Partners of the pathogens' resistance genes, and of their random windows; \(em: fewer than
+five partners.
+.TCE
+.ps 7.5
+.vs 9.3p
+.so gen/tab_amr_habitats.tbl
+.ps \n(PS
+.vs \n(VSp
+.LP
+\f[B]Habitats.\f[R] Against isolate representatives of the same phyla, complete-genome partners from engineered
+systems (wastewater, sludge, bioreactors) are 3.8 times as frequent as expected (2.6\(en5.1), from the gut 3.1
+times and from other host sites 2.0 times, while soil (0.52), freshwater (0.51), plant (0.36) and marine (0.32)
+genomes are depleted (Table 20). Partners of random windows of the same genomes follow the same pattern, less
+strongly toward engineered systems and the gut (1.7 each, isolate partners) and without the marine deficit (1.19).
+Resistance genes thus move along the ecology of transfer in general (Section 6), with engineered systems the most
+enriched habitat outside hosts. Only 38% of the partners have a habitat label.
+.LP
+\f[B]Caveats.\f[R] The queries are gut isolates, which are sequenced more often when pathogenic or resistant. A
+partner is a species representative, so multiresistant strains chosen as representatives weigh on the bridges:
+single complete genomes of \f[I]Proteus\f[R], \f[I]Aquipseudomonas\f[R], \f[I]Providencia\f[R] and
+\f[I]Enterobacter\f[R] carry 61\(en74 of the families. Sharing gives no direction. What the search adds is reach: for each resistance gene of 5,941 pathogen
+genomes, every genus among the 199,923 representatives that carries it nearly identically.
 .H1 "Reproduction"
 .LP
 .EQ
@@ -679,6 +796,8 @@ $P bench_real/hgt_provenance.py fetch    # then: parse, resolve, resolve_samples
 HGT_ECO_KNOWN=1 HGT_ECO_XSTUDY=1 HGT_ECO_XSAMPLE=1 $P bench_real/hgt_ecology.py $T all mag
 $P bench_real/hgt_magcheck.py $T
 $P bench_real/hgt_ecology.py ${T}_mobile all isolate   # and: mag
+for s in select proteins diamond validate windows search analyze; do
+  $P bench_real/hgt_amr.py $s; done   # Section 8
 /usr/bin/python3 -I scripts/hgt_report.py; report_hgt/build.sh
 .ps \n(PS
 .vs \n(VSp

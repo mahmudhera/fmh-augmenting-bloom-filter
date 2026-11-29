@@ -1,0 +1,24 @@
+.TS
+center box tab(@);
+c c c c c c c
+c c c c c c c
+l l n n n n l.
+gene family@class@copies@with complete-@partner@other@main partner genera
+@@@genome partner (%)@genera@phylum (%)@
+_
+\f[I]blaTEM\f[R]@beta-lactam@1,709@98.4@93@26@\f[I]Proteus, Acinetobacter\f[R]
+\f[I]sul2\f[R]@sulfonamide@1,675@99.4@62@88@\f[I]Acinetobacter, Aquipseudomonas\f[R]
+\f[I]aph(3'')-Ib\f[R]@aminoglycoside@1,444@100.0@52@98@\f[I]Aquipseudomonas, Acinetobacter\f[R]
+\f[I]aph(6)-Id\f[R]@aminoglycoside@1,385@99.4@63@90@\f[I]Aquipseudomonas, Acinetobacter\f[R]
+\f[I]aadA1\f[R]@aminoglycoside@1,303@89.9@51@23@\f[I]Proteus, Providencia\f[R]
+\f[I]tet(A)\f[R]@tetracycline@1,105@99.8@57@38@\f[I]Aquipseudomonas, Providencia\f[R]
+\f[I]dfrA1\f[R]@trimethoprim@1,102@99.2@55@5@\f[I]Proteus, Providencia\f[R]
+\f[I]sat2\f[R]@streptothricin@964@99.7@34@1@\f[I]Proteus, Providencia\f[R]
+\f[I]sul1\f[R]@sulfonamide@898@87.3@56@77@\f[I]Providencia, Aquipseudomonas\f[R]
+\f[I]tet(B)\f[R]@tetracycline@632@99.5@43@3@\f[I]Proteus, Gilliamella\f[R]
+\f[I]catA1\f[R]@phenicol@471@98.9@38@3@\f[I]Providencia, Aquipseudomonas\f[R]
+\f[I]mph(A)\f[R]@macrolide@391@100.0@58@15@\f[I]Providencia, Aeromonas\f[R]
+\f[I]blaOXA\f[R]@beta-lactam@1,067@36.4@52@55@\f[I]Aquipseudomonas, Aeromonas\f[R]
+\f[I]mrx(A)\f[R]@macrolide@379@100.0@43@9@\f[I]Providencia, Aeromonas\f[R]
+\f[I]blaCTX-M\f[R]@beta-lactam@412@91.5@28@12@\f[I]Haemophilus\_D, Proteus\f[R]
+.TE

@@ -1,0 +1,26 @@
+.TS
+center box tab(@);
+c c c c s c
+c c c c c c
+l n n n n n.
+isolates@genomes@resistance@genes with a partner (%)@random windows
+@@genes@isolate genome@complete genome@with a partner (%)
+_
+\f[B]priority pathogens\f[R]@5,941@29,775@73.1@69.7@0.76
+\h'0.8m'\f[I]Escherichia coli\f[R]@3,736@19,660@76.8@74.2@0.78
+\h'0.8m'\f[I]Klebsiella pneumoniae\f[R]@337@3,447@70.0@67.8@1.90
+\h'0.8m'\f[I]Enterococcus faecium\f[R]@207@2,697@82.1@73.9@1.98
+\h'0.8m'\f[I]Acinetobacter baumannii\f[R]@119@771@52.5@50.2@0.08
+\h'0.8m'\f[I]Campylobacter\f[R]@553@744@32.4@31.0@0.00
+\h'0.8m'\f[I]Clostridioides difficile\f[R]@222@664@38.6@25.5@0.32
+\h'0.8m'\f[I]Salmonella enterica\f[R]@460@542@87.8@85.8@0.22
+\h'0.8m'\f[I]Enterobacter cloacae\f[R] complex@63@462@43.5@41.1@2.38
+\h'0.8m'other Enterobacterales@47@309@64.7@61.5@2.77
+\h'0.8m'\f[I]Enterococcus faecalis\f[R]@45@170@69.4@61.8@0.22
+\h'0.8m'\f[I]K. variicola, K. quasipneumoniae\f[R]@23@143@33.6@32.2@0.87
+\h'0.8m'\f[I]Staphylococcus aureus\f[R]@12@85@57.6@31.8@0.83
+\h'0.8m'\f[I]Pseudomonas aeruginosa\f[R]@9@52@11.5@11.5@0.00
+\h'0.8m'\f[I]Streptococcus agalactiae\f[R]@12@17@100.0@94.1@0.83
+\h'0.8m'\f[I]Neisseria gonorrhoeae\f[R]@31@12@100.0@100.0@0.32
+other gut isolates@4,210@9,140@64.5@57.5@1.42
+.TE

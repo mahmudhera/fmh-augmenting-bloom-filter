@@ -11,7 +11,7 @@ Seven detailed reports:
 3. **Real genomes**: [`aif_real_genomes_report.pdf`](aif_real_genomes_report.pdf). 240 real assemblies and MAGs from the skani paper's data sets, with MUMmer ground truth; the v1.2/v1.3 speed work; v1.4 calibrated confidence intervals; an analysis of the AF model; the database mode (v1.5) against 2,005 genomes and (v1.6) all 199,923 GTDB species representatives; a Pareto sweep of sketch sizes; identity maps; contamination screening; comparisons with Kraken2, CheckM2 and GUNC; a v1.7 addendum (AF near the local identity, refitted intervals).
 4. **Viral clustering**: [`aif_viral_clustering_report.pdf`](aif_viral_clustering_report.pdf) (8 pages). vOTU clustering (95% ANI over 85% AF) of 2 x 10,000 phage genomes/contigs (INPHARED, Gut Phage Database) against BLAST/CheckV truth, vs skani and vclust.
 5. **Human gut catalogue**: [`aif_uhgg_contamination_report.pdf`](aif_uhgg_contamination_report.pdf). All 286,621 UHGG v3.0 genomes (276,463 MAGs, 10,158 isolates) screened contig by contig against GTDB R232: cross-genus shared sequence (mostly transferred DNA) and core-anchored contamination, checked against isolates, CheckM2, Kraken2 and recurrence in other strains. Also: a seven-tool benchmark on the screen's contigs against MUMmer (minimap2, LexicMap, sourmash, skani, Kraken2, CAT), with each tool's cost projected to the whole catalogue, and the v1.7 AF fix and interval tables that it led to.
-6. **Recent-HGT atlas** (biological application): [`aif_hgt_atlas_report.pdf`](aif_hgt_atlas_report.pdf) (17 pages). DNA shared at >= 99% identity over >= 1 kb between species, the criterion of Smillie et al. (2011, 2,235 genomes), across all 199,923 GTDB R232 representatives: validation against BLAST and MUMmer on the 10,296 complete genomes, a contamination control calibrated on complete genomes, what moves, habitat versus phylogeny in isolates and MAGs, and what MAGs share (sample provenance and gene content).
+6. **Recent-HGT atlas** (biological application): [`aif_hgt_atlas_report.pdf`](aif_hgt_atlas_report.pdf) (20 pages). DNA shared at >= 99% identity over >= 1 kb between species, the criterion of Smillie et al. (2011, 2,235 genomes), across all 199,923 GTDB R232 representatives: validation against BLAST and MUMmer on the 10,296 complete genomes, a contamination control calibrated on complete genomes, what moves, habitat versus phylogeny in isolates and MAGs, what MAGs share (sample provenance and gene content), and where the resistance genes of 5,941 gut pathogen isolates are shared.
 
 ## Real genomes (skani paper data; 35,362 contigs >= 500 bp; MUMmer truth; no aif tuning on these data)
 
@@ -253,6 +253,16 @@ genome pair when it has a run of called windows of >= 1 kb.
   ribosomal genes, while MAG pairs from one study or from other studies of the same habitat carry 3% and 1.8-2.1%
   (background 4.0%), as fragments of co-occurring organisms would. With all controls and the mobile-gene filter, MAGs
   give an odds ratio of 2.7 (2.1-3.6), still rising with distance: MAG-based transfer ecology is an upper bound.
+- **Resistance genes of pathogens.** The 10,158 isolates of the gut catalogue (UHGG v3), 5,941 of priority pathogens,
+  queried against all representatives (`hgt_amr.py`): resistance genes called against NCBI's AMRFinderPlus database
+  with DIAMOND (>= 90%/90%; 92% precision against MGnify's AMRFinderPlus calls), 5 kb windows around them searched with
+  aif. 70% of the pathogens' resistance genes have a >= 99% copy over >= 1 kb in a complete genome of another genus,
+  against 0.76% of random windows of the same genomes; 42% of those also in another phylum (e.g. the sul2-strAB cluster
+  in Corynebacterium, Campylobacter tet(O) in gut Bacillota). Partners from engineered systems (3.8x, phylum-matched),
+  gut (3.1x) and other host sites (2.0x) are enriched and soil, water and plant genomes depleted, as for random windows
+  (the ecology of transfer in general). Genome-wide relatives are excluded by background-window matches, since R232
+  splits E. coli/Shigella across five genera; draft partners carry contamination (draft Streptomyces as blaKPC partners),
+  so complete genomes are the main partner set.
 
 The main atlas (`results_hgt/all_flankcontig_reciprocal/`: pairs, blocks, ecology, annotation) is committed; the
 intermediate one-direction, reciprocal-only and sensitivity block/pair tables (180 MB) are not (`hgt_analyze.py`
@@ -361,7 +371,8 @@ bench_real/                    real genomes: select_datasets.py, select_tune.py,
                                HGT atlas: hgt_atlas.py (windows, search), hgt_analyze.py (pairs, blocks, controls),
                                hgt_flanks.py (flank placement), hgt_ecology.py, hgt_annotate.py, hgt_validate.py,
                                hgt_provenance.py (MAG source samples), hgt_magcheck.py (content of shared DNA),
-                               hgt_mm2time.py (minimap2 cost against the whole GTDB index)
+                               hgt_mm2time.py (minimap2 cost against the whole GTDB index),
+                               hgt_amr.py (resistance genes of gut pathogen isolates and their partners)
 results/, results_real/,       committed summaries: evaluations (JSON), predictions, truth, timings, tuning tables
 results_viral/, results_uhgg/  (the full UHGG flagged-contig lists, 54-57 MB, are not committed; `uhgg_summary.py stats` rewrites them)
 results_hgt/                   atlas pairs, blocks, summaries, ecology, annotation, validation (intermediate full-run tables not committed)
@@ -435,6 +446,7 @@ for s in fetch parse resolve resolve_samples sources; do $P bench_real/hgt_prove
 HGT_ECO_KNOWN=1 HGT_ECO_XSTUDY=1 HGT_ECO_XSAMPLE=1 $P bench_real/hgt_ecology.py $T all mag   # and: subsets
 $P bench_real/hgt_magcheck.py $T && $P bench_real/hgt_ecology.py ${T}_mobile all isolate      # and: mag
 $P bench_real/hgt_mm2time.py all part000 part016 part032 part048   # minimap2 cost (index from uhgg_compare.py)
+for s in select proteins diamond validate windows search analyze; do $P bench_real/hgt_amr.py $s; done   # Section 8
 $P scripts/hgt_report.py && report_hgt/build.sh
 ```
 

@@ -28,9 +28,11 @@
 \h'0.45i'7.4\h'|1.05i'Ecology: isolates and MAGs12
 \h'0.45i'7.5\h'|1.05i'What MAGs share13
 .sp 0.25v
-\f[B]8.	Reproduction\f[]15
+\f[B]8.	Where pathogens' resistance genes are shared\f[]15
 .sp 0.25v
-\f[B]	References\f[]15
+\f[B]9.	Reproduction\f[]17
+.sp 0.25v
+\f[B]	References\f[]18
 .lc
 .ps \n(PS
 .vs \n(VSp

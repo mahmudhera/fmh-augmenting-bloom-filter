@@ -5120,5 +5120,3449 @@
     "background": 850
    }
   ]
+ },
+ "amr": {
+  "validation": {
+   "species_rep_isolates": 896,
+   "both": 1126,
+   "mgnify_only": 970,
+   "mine_only": 94,
+   "recall_vs_amrfinderplus": 0.5372137404580153,
+   "precision_vs_amrfinderplus": 0.9229508196721311,
+   "same_gene_family": 0.9991119005328597,
+   "top_missed": [
+    [
+     "vanR",
+     190
+    ],
+    [
+     "bla",
+     125
+    ],
+    [
+     "blaR1",
+     104
+    ],
+    [
+     "catA",
+     50
+    ],
+    [
+     "lsa",
+     36
+    ],
+    [
+     "vat",
+     35
+    ],
+    [
+     "vanG",
+     34
+    ],
+    [
+     "vanT",
+     30
+    ],
+    [
+     "aac(6')",
+     28
+    ],
+    [
+     "arr",
+     24
+    ],
+    [
+     "erm",
+     24
+    ],
+    [
+     "ampC",
+     23
+    ],
+    [
+     "tet",
+     17
+    ],
+    [
+     "vanS",
+     16
+    ],
+    [
+     "aph(3')",
+     14
+    ]
+   ],
+   "top_extra": [
+    [
+     "mrmA",
+     50
+    ],
+    [
+     "aadA1",
+     5
+    ],
+    [
+     "tet(X2)",
+     4
+    ],
+    [
+     "blaMUN-1",
+     4
+    ],
+    [
+     "aadA2",
+     4
+    ],
+    [
+     "blaEC-15",
+     3
+    ],
+    [
+     "tet(O)",
+     2
+    ],
+    [
+     "blaCARB-2",
+     2
+    ],
+    [
+     "catB11",
+     2
+    ],
+    [
+     "aac(6')-Ib-cr5",
+     2
+    ],
+    [
+     "blaCSR-1",
+     2
+    ],
+    [
+     "aph(3')-IIIa",
+     1
+    ],
+    [
+     "sat4",
+     1
+    ],
+    [
+     "dfrS1",
+     1
+    ],
+    [
+     "sul1",
+     1
+    ]
+   ]
+  },
+  "groups": {
+   "other isolates": {
+    "bg": {
+     "windows": 42100,
+     "shared": 2194,
+     "shared_isolate": 1197,
+     "shared_family": 1500,
+     "shared_complete": 597,
+     "xphylum_complete": 59
+    },
+    "amr": {
+     "windows": 9140,
+     "shared": 6072,
+     "shared_isolate": 5898,
+     "shared_family": 5939,
+     "shared_complete": 5258,
+     "xphylum_complete": 2292
+    }
+   },
+   "all": {
+    "amr": {
+     "windows": 29775,
+     "shared": 22221,
+     "shared_isolate": 21760,
+     "shared_family": 21374,
+     "shared_complete": 20758,
+     "xphylum_complete": 8679
+    },
+    "bg": {
+     "windows": 59401,
+     "shared": 2776,
+     "shared_isolate": 1147,
+     "shared_family": 2463,
+     "shared_complete": 450,
+     "xphylum_complete": 43
+    }
+   },
+   "other Enterobacterales": {
+    "amr": {
+     "windows": 309,
+     "shared": 200,
+     "shared_isolate": 200,
+     "shared_family": 195,
+     "shared_complete": 190,
+     "xphylum_complete": 93
+    },
+    "bg": {
+     "windows": 470,
+     "shared": 16,
+     "shared_isolate": 15,
+     "shared_family": 8,
+     "shared_complete": 13,
+     "xphylum_complete": 0
+    }
+   },
+   "Enterobacter cloacae complex": {
+    "amr": {
+     "windows": 462,
+     "shared": 201,
+     "shared_isolate": 201,
+     "shared_family": 186,
+     "shared_complete": 190,
+     "xphylum_complete": 94
+    },
+    "bg": {
+     "windows": 630,
+     "shared": 22,
+     "shared_isolate": 21,
+     "shared_family": 10,
+     "shared_complete": 15,
+     "xphylum_complete": 0
+    }
+   },
+   "Campylobacter": {
+    "amr": {
+     "windows": 744,
+     "shared": 241,
+     "shared_isolate": 241,
+     "shared_family": 241,
+     "shared_complete": 231,
+     "xphylum_complete": 230
+    },
+    "bg": {
+     "windows": 5521,
+     "shared": 3,
+     "shared_isolate": 0,
+     "shared_family": 2,
+     "shared_complete": 0,
+     "xphylum_complete": 0
+    }
+   },
+   "Helicobacter pylori": {
+    "bg": {
+     "windows": 650,
+     "shared": 0,
+     "shared_isolate": 0,
+     "shared_family": 0,
+     "shared_complete": 0,
+     "xphylum_complete": 0
+    }
+   },
+   "Enterococcus faecalis": {
+    "amr": {
+     "windows": 170,
+     "shared": 145,
+     "shared_isolate": 118,
+     "shared_family": 144,
+     "shared_complete": 105,
+     "xphylum_complete": 43
+    },
+    "bg": {
+     "windows": 450,
+     "shared": 12,
+     "shared_isolate": 1,
+     "shared_family": 12,
+     "shared_complete": 1,
+     "xphylum_complete": 1
+    }
+   },
+   "Staphylococcus aureus": {
+    "amr": {
+     "windows": 85,
+     "shared": 53,
+     "shared_isolate": 49,
+     "shared_family": 53,
+     "shared_complete": 27,
+     "xphylum_complete": 7
+    },
+    "bg": {
+     "windows": 120,
+     "shared": 2,
+     "shared_isolate": 2,
+     "shared_family": 2,
+     "shared_complete": 1,
+     "xphylum_complete": 0
+    }
+   },
+   "Acinetobacter baumannii": {
+    "amr": {
+     "windows": 771,
+     "shared": 407,
+     "shared_isolate": 405,
+     "shared_family": 405,
+     "shared_complete": 387,
+     "xphylum_complete": 180
+    },
+    "bg": {
+     "windows": 1190,
+     "shared": 12,
+     "shared_isolate": 10,
+     "shared_family": 11,
+     "shared_complete": 1,
+     "xphylum_complete": 0
+    }
+   },
+   "Streptococcus agalactiae": {
+    "amr": {
+     "windows": 17,
+     "shared": 17,
+     "shared_isolate": 17,
+     "shared_family": 17,
+     "shared_complete": 16,
+     "xphylum_complete": 10
+    },
+    "bg": {
+     "windows": 120,
+     "shared": 1,
+     "shared_isolate": 1,
+     "shared_family": 1,
+     "shared_complete": 1,
+     "xphylum_complete": 1
+    }
+   },
+   "Enterococcus faecium": {
+    "amr": {
+     "windows": 2697,
+     "shared": 2218,
+     "shared_isolate": 2214,
+     "shared_family": 2168,
+     "shared_complete": 1992,
+     "xphylum_complete": 733
+    },
+    "bg": {
+     "windows": 2070,
+     "shared": 152,
+     "shared_isolate": 136,
+     "shared_family": 103,
+     "shared_complete": 41,
+     "xphylum_complete": 8
+    }
+   },
+   "Salmonella enterica": {
+    "amr": {
+     "windows": 542,
+     "shared": 487,
+     "shared_isolate": 476,
+     "shared_family": 471,
+     "shared_complete": 465,
+     "xphylum_complete": 195
+    },
+    "bg": {
+     "windows": 4600,
+     "shared": 22,
+     "shared_isolate": 19,
+     "shared_family": 10,
+     "shared_complete": 10,
+     "xphylum_complete": 0
+    }
+   },
+   "Clostridioides difficile": {
+    "amr": {
+     "windows": 664,
+     "shared": 263,
+     "shared_isolate": 256,
+     "shared_family": 263,
+     "shared_complete": 169,
+     "xphylum_complete": 82
+    },
+    "bg": {
+     "windows": 2220,
+     "shared": 25,
+     "shared_isolate": 16,
+     "shared_family": 25,
+     "shared_complete": 7,
+     "xphylum_complete": 0
+    }
+   },
+   "Pseudomonas aeruginosa": {
+    "amr": {
+     "windows": 52,
+     "shared": 6,
+     "shared_isolate": 6,
+     "shared_family": 6,
+     "shared_complete": 6,
+     "xphylum_complete": 5
+    },
+    "bg": {
+     "windows": 90,
+     "shared": 2,
+     "shared_isolate": 0,
+     "shared_family": 2,
+     "shared_complete": 0,
+     "xphylum_complete": 0
+    }
+   },
+   "Neisseria gonorrhoeae": {
+    "bg": {
+     "windows": 310,
+     "shared": 1,
+     "shared_isolate": 1,
+     "shared_family": 1,
+     "shared_complete": 1,
+     "xphylum_complete": 0
+    },
+    "amr": {
+     "windows": 12,
+     "shared": 12,
+     "shared_isolate": 12,
+     "shared_family": 12,
+     "shared_complete": 12,
+     "xphylum_complete": 8
+    }
+   },
+   "Escherichia coli": {
+    "amr": {
+     "windows": 19660,
+     "shared": 15498,
+     "shared_isolate": 15103,
+     "shared_family": 15102,
+     "shared_complete": 14584,
+     "xphylum_complete": 6338
+    },
+    "bg": {
+     "windows": 37360,
+     "shared": 2355,
+     "shared_isolate": 804,
+     "shared_family": 2181,
+     "shared_complete": 293,
+     "xphylum_complete": 33
+    }
+   },
+   "Klebsiella pneumoniae complex": {
+    "amr": {
+     "windows": 143,
+     "shared": 48,
+     "shared_isolate": 48,
+     "shared_family": 44,
+     "shared_complete": 46,
+     "xphylum_complete": 13
+    },
+    "bg": {
+     "windows": 230,
+     "shared": 6,
+     "shared_isolate": 5,
+     "shared_family": 2,
+     "shared_complete": 2,
+     "xphylum_complete": 0
+    }
+   },
+   "Klebsiella pneumoniae": {
+    "amr": {
+     "windows": 3447,
+     "shared": 2425,
+     "shared_isolate": 2414,
+     "shared_family": 2067,
+     "shared_complete": 2338,
+     "xphylum_complete": 648
+    },
+    "bg": {
+     "windows": 3370,
+     "shared": 145,
+     "shared_isolate": 116,
+     "shared_family": 93,
+     "shared_complete": 64,
+     "xphylum_complete": 0
+    }
+   }
+  },
+  "genomes": {
+   "other isolates": 4210,
+   "other Enterobacterales": 47,
+   "Enterobacter cloacae complex": 63,
+   "Campylobacter": 553,
+   "Helicobacter pylori": 65,
+   "Enterococcus faecalis": 45,
+   "Staphylococcus aureus": 12,
+   "Acinetobacter baumannii": 119,
+   "Streptococcus agalactiae": 12,
+   "Enterococcus faecium": 207,
+   "Salmonella enterica": 460,
+   "Clostridioides difficile": 222,
+   "Pseudomonas aeruginosa": 9,
+   "Neisseria gonorrhoeae": 31,
+   "Escherichia coli": 3736,
+   "Klebsiella pneumoniae complex": 23,
+   "Klebsiella pneumoniae": 337,
+   "all": 5941
+  },
+  "habitat_enrichment": {
+   "amr|pathogens|isolate": {
+    "partners": 1964,
+    "known_habitat": 804,
+    "habitats": {
+     "gut": {
+      "observed": 303,
+      "expected": 129.02014746482155,
+      "ratio": 2.3484704207349907,
+      "ci": [
+       2.1682153608248647,
+       2.527821886746843
+      ]
+     },
+     "host_other": {
+      "observed": 148,
+      "expected": 93.45523601130893,
+      "ratio": 1.583645885631177,
+      "ci": [
+       1.3561479678835207,
+       1.8327228059620877
+      ]
+     },
+     "soil": {
+      "observed": 83,
+      "expected": 156.22166274450282,
+      "ratio": 0.5312963550755744,
+      "ci": [
+       0.4293749305022334,
+       0.6445107879225835
+      ]
+     },
+     "engineered": {
+      "observed": 79,
+      "expected": 28.220298682581074,
+      "ratio": 2.799403397128557,
+      "ci": [
+       2.2817046892986412,
+       3.369390666238981
+      ]
+     },
+     "marine": {
+      "observed": 62,
+      "expected": 117.14883495514322,
+      "ratio": 0.5292412854446232,
+      "ci": [
+       0.42261726889557105,
+       0.651878734556028
+      ]
+     },
+     "food": {
+      "observed": 41,
+      "expected": 39.241531089101755,
+      "ratio": 1.044811424582427,
+      "ci": [
+       0.7504379198630865,
+       1.3841139093488501
+      ]
+     },
+     "freshwater": {
+      "observed": 32,
+      "expected": 55.68874106206404,
+      "ratio": 0.5746224351586008,
+      "ci": [
+       0.3914628073611342,
+       0.76388734034028
+      ]
+     },
+     "plant": {
+      "observed": 22,
+      "expected": 90.03736437191476,
+      "ratio": 0.2443430030795352,
+      "ci": [
+       0.14562792308695535,
+       0.3424475485357393
+      ]
+     },
+     "subsurface": {
+      "observed": 12,
+      "expected": 16.32986997677072,
+      "ratio": 0.7348496967256952,
+      "ci": [
+       0.3653587309216603,
+       1.1701965275862027
+      ]
+     },
+     "sediment": {
+      "observed": 12,
+      "expected": 41.46937117152899,
+      "ratio": 0.2893701944590532,
+      "ci": [
+       0.14418372732522142,
+       0.47822416224409997
+      ]
+     },
+     "extreme": {
+      "observed": 10,
+      "expected": 37.166942470262704,
+      "ratio": 0.2690562993714376,
+      "ci": [
+       0.10810860443261279,
+       0.43500557519443467
+      ]
+     }
+    }
+   },
+   "amr|pathogens|complete": {
+    "partners": 468,
+    "known_habitat": 177,
+    "habitats": {
+     "gut": {
+      "observed": 45,
+      "expected": 14.489466885598157,
+      "ratio": 3.105704326825707,
+      "ci": [
+       2.4353777384204047,
+       3.7178523478181207
+      ]
+     },
+     "host_other": {
+      "observed": 40,
+      "expected": 20.35628047116248,
+      "ratio": 1.9649955234535894,
+      "ci": [
+       1.4782231641094856,
+       2.4988063072625155
+      ]
+     },
+     "engineered": {
+      "observed": 29,
+      "expected": 7.658650592564629,
+      "ratio": 3.786567835873664,
+      "ci": [
+       2.611725244619089,
+       5.100457216005088
+      ]
+     },
+     "soil": {
+      "observed": 20,
+      "expected": 38.135927370935974,
+      "ratio": 0.5244398492126963,
+      "ci": [
+       0.3237717662413384,
+       0.7316732320446192
+      ]
+     },
+     "marine": {
+      "observed": 10,
+      "expected": 31.01180021960781,
+      "ratio": 0.32245790083728537,
+      "ci": [
+       0.12982373295318844,
+       0.5165645106377016
+      ]
+     },
+     "food": {
+      "observed": 9,
+      "expected": 5.2125621566453,
+      "ratio": 1.7265981161541137,
+      "ci": [
+       0.6212125117756894,
+       2.992077793303467
+      ]
+     },
+     "freshwater": {
+      "observed": 9,
+      "expected": 17.478922575127346,
+      "ratio": 0.5149058794280076,
+      "ci": [
+       0.22021076004589824,
+       0.8931292705992409
+      ]
+     },
+     "plant": {
+      "observed": 8,
+      "expected": 21.934806589992505,
+      "ratio": 0.3647171433756751,
+      "ci": [
+       0.13453530930820992,
+       0.6306401702571331
+      ]
+     },
+     "sediment": {
+      "observed": 5,
+      "expected": 10.476681959307548,
+      "ratio": 0.4772503374083977,
+      "ci": [
+       0.09434754373826598,
+       0.9207959112615834
+      ]
+     },
+     "subsurface": {
+      "observed": 2,
+      "expected": 4.139438228755275,
+      "ratio": 0.4831573487693758,
+      "ci": [
+       0.0,
+       1.2275152607300643
+      ]
+     },
+     "extreme": {
+      "observed": 0,
+      "expected": 6.105462950302973,
+      "ratio": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "amr|other isolates|isolate": {
+    "partners": 2325,
+    "known_habitat": 1017,
+    "habitats": {
+     "gut": {
+      "observed": 541,
+      "expected": 184.82003541369087,
+      "ratio": 2.9271718230605015,
+      "ci": [
+       2.7664892594251174,
+       3.0885365025845837
+      ]
+     },
+     "host_other": {
+      "observed": 196,
+      "expected": 121.6705846936311,
+      "ratio": 1.6109070281328213,
+      "ci": [
+       1.4039737922693871,
+       1.8399894522405427
+      ]
+     },
+     "engineered": {
+      "observed": 71,
+      "expected": 33.74764026361394,
+      "ratio": 2.1038508009862498,
+      "ci": [
+       1.6781848273528446,
+       2.5491709991459994
+      ]
+     },
+     "soil": {
+      "observed": 62,
+      "expected": 201.51281853641692,
+      "ratio": 0.3076727349173348,
+      "ci": [
+       0.2275334300571498,
+       0.38283121133766984
+      ]
+     },
+     "marine": {
+      "observed": 52,
+      "expected": 136.4695118594272,
+      "ratio": 0.38103748809157834,
+      "ci": [
+       0.2803013275455015,
+       0.4858781035575102
+      ]
+     },
+     "food": {
+      "observed": 33,
+      "expected": 52.561328651059206,
+      "ratio": 0.6278380103189227,
+      "ci": [
+       0.42424204447043645,
+       0.8176609477076806
+      ]
+     },
+     "freshwater": {
+      "observed": 21,
+      "expected": 65.3294871022869,
+      "ratio": 0.32144749532657635,
+      "ci": [
+       0.19067187706369174,
+       0.47654261940012244
+      ]
+     },
+     "sediment": {
+      "observed": 13,
+      "expected": 51.520678799288085,
+      "ratio": 0.25232586803921603,
+      "ci": [
+       0.13625855014420757,
+       0.3993464325329483
+      ]
+     },
+     "plant": {
+      "observed": 11,
+      "expected": 100.29854521487411,
+      "ratio": 0.10967257776704739,
+      "ci": [
+       0.05012142696317537,
+       0.1755957913940219
+      ]
+     },
+     "subsurface": {
+      "observed": 9,
+      "expected": 19.37489593762214,
+      "ratio": 0.4645186239438745,
+      "ci": [
+       0.2074921272863422,
+       0.7783911333196671
+      ]
+     },
+     "extreme": {
+      "observed": 8,
+      "expected": 49.6944735280881,
+      "ratio": 0.160983695611108,
+      "ci": [
+       0.07934038835920901,
+       0.283096040240884
+      ]
+     }
+    }
+   },
+   "amr|other isolates|complete": {
+    "partners": 515,
+    "known_habitat": 188,
+    "habitats": {
+     "gut": {
+      "observed": 70,
+      "expected": 18.166062747329757,
+      "ratio": 3.8533391067521965,
+      "ci": [
+       3.216746004985107,
+       4.50254274634121
+      ]
+     },
+     "host_other": {
+      "observed": 51,
+      "expected": 23.36168182676681,
+      "ratio": 2.183062006330657,
+      "ci": [
+       1.64783277020884,
+       2.739991144335621
+      ]
+     },
+     "engineered": {
+      "observed": 23,
+      "expected": 8.303256604992363,
+      "ratio": 2.7699974954611384,
+      "ci": [
+       1.77830324769586,
+       3.8578906870531746
+      ]
+     },
+     "soil": {
+      "observed": 14,
+      "expected": 41.0783873208614,
+      "ratio": 0.3408118213270312,
+      "ci": [
+       0.1902268802790004,
+       0.5195157065782348
+      ]
+     },
+     "marine": {
+      "observed": 9,
+      "expected": 32.03483213210749,
+      "ratio": 0.28094419108816204,
+      "ci": [
+       0.09468157838721239,
+       0.466450217602877
+      ]
+     },
+     "food": {
+      "observed": 7,
+      "expected": 6.359124624513768,
+      "ratio": 1.100780439656069,
+      "ci": [
+       0.35473175298570786,
+       1.9469217516171577
+      ]
+     },
+     "plant": {
+      "observed": 5,
+      "expected": 19.90944740896643,
+      "ratio": 0.251137055554249,
+      "ci": [
+       0.09487486864339793,
+       0.48951536441069765
+      ]
+     },
+     "sediment": {
+      "observed": 5,
+      "expected": 10.532515512623492,
+      "ratio": 0.4747204021686339,
+      "ci": [
+       0.09448379745847076,
+       0.9079904021071782
+      ]
+     },
+     "freshwater": {
+      "observed": 3,
+      "expected": 17.74950534615486,
+      "ratio": 0.1690187946927716,
+      "ci": [
+       0.0,
+       0.38426293199081346
+      ]
+     },
+     "subsurface": {
+      "observed": 1,
+      "expected": 3.51561507561211,
+      "ratio": 0.2844452474154578,
+      "ci": [
+       0.0,
+       0.8921855628383301
+      ]
+     },
+     "extreme": {
+      "observed": 0,
+      "expected": 6.989571400071511,
+      "ratio": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "bg|pathogens|isolate": {
+    "partners": 1059,
+    "known_habitat": 430,
+    "habitats": {
+     "host_other": {
+      "observed": 110,
+      "expected": 49.571110553678366,
+      "ratio": 2.2190344087789975,
+      "ci": [
+       1.8983135976914751,
+       2.594717590587435
+      ]
+     },
+     "gut": {
+      "observed": 103,
+      "expected": 62.47572733196625,
+      "ratio": 1.6486402703678353,
+      "ci": [
+       1.39127330142159,
+       1.9191244637723113
+      ]
+     },
+     "marine": {
+      "observed": 81,
+      "expected": 68.20407852807075,
+      "ratio": 1.187612262317463,
+      "ci": [
+       0.9764243269343494,
+       1.398695344353817
+      ]
+     },
+     "soil": {
+      "observed": 35,
+      "expected": 79.7040293919003,
+      "ratio": 0.43912459968500384,
+      "ci": [
+       0.32689046523716553,
+       0.5835964275785744
+      ]
+     },
+     "engineered": {
+      "observed": 26,
+      "expected": 15.518286057594764,
+      "ratio": 1.675442758530373,
+      "ci": [
+       1.0569420913950238,
+       2.3084046527059585
+      ]
+     },
+     "food": {
+      "observed": 23,
+      "expected": 20.275405804198666,
+      "ratio": 1.1343792682678204,
+      "ci": [
+       0.7391809198191462,
+       1.620631843645493
+      ]
+     },
+     "plant": {
+      "observed": 13,
+      "expected": 50.746183978781254,
+      "ratio": 0.2561768980586945,
+      "ci": [
+       0.13236676834475458,
+       0.4037948773280709
+      ]
+     },
+     "extreme": {
+      "observed": 11,
+      "expected": 19.28297733141085,
+      "ratio": 0.5704513266258753,
+      "ci": [
+       0.2638262264991285,
+       0.9525123445799804
+      ]
+     },
+     "freshwater": {
+      "observed": 11,
+      "expected": 32.14370485515,
+      "ratio": 0.3422131969407255,
+      "ci": [
+       0.1551617218060729,
+       0.5364006607315601
+      ]
+     },
+     "sediment": {
+      "observed": 9,
+      "expected": 23.16358395945847,
+      "ratio": 0.38854091041144767,
+      "ci": [
+       0.17024696172839807,
+       0.653068559600976
+      ]
+     },
+     "subsurface": {
+      "observed": 8,
+      "expected": 8.914912207789735,
+      "ratio": 0.8973728303246445,
+      "ci": [
+       0.33529599710123836,
+       1.5538699926165531
+      ]
+     }
+    }
+   },
+   "bg|pathogens|complete": {
+    "partners": 234,
+    "known_habitat": 76,
+    "habitats": {
+     "host_other": {
+      "observed": 22,
+      "expected": 8.547471011867009,
+      "ratio": 2.573860732543693,
+      "ci": [
+       1.5569467483028254,
+       3.6890875148954434
+      ]
+     },
+     "gut": {
+      "observed": 16,
+      "expected": 5.530468311711432,
+      "ratio": 2.8930642213640527,
+      "ci": [
+       1.8673408889964205,
+       4.221897630191356
+      ]
+     },
+     "engineered": {
+      "observed": 10,
+      "expected": 3.2869048969920036,
+      "ratio": 3.042375825705044,
+      "ci": [
+       1.4902819923521486,
+       4.900582253873904
+      ]
+     },
+     "marine": {
+      "observed": 10,
+      "expected": 13.700462999604275,
+      "ratio": 0.7299023398179201,
+      "ci": [
+       0.3577803347674277,
+       1.1497333137388808
+      ]
+     },
+     "food": {
+      "observed": 8,
+      "expected": 2.179798092250283,
+      "ratio": 3.670064685551365,
+      "ci": [
+       1.4474540311258048,
+       6.934907413873664
+      ]
+     },
+     "soil": {
+      "observed": 3,
+      "expected": 15.816702377376524,
+      "ratio": 0.18967291211669132,
+      "ci": [
+       0.0,
+       0.3930319342764363
+      ]
+     },
+     "plant": {
+      "observed": 3,
+      "expected": 9.938163123407755,
+      "ratio": 0.3018666490726017,
+      "ci": [
+       0.0,
+       0.6239674866910128
+      ]
+     },
+     "freshwater": {
+      "observed": 2,
+      "expected": 7.657162802376892,
+      "ratio": 0.2611933494974368,
+      "ci": [
+       0.0,
+       0.6466562312032585
+      ]
+     },
+     "sediment": {
+      "observed": 2,
+      "expected": 4.673457097086406,
+      "ratio": 0.4279487237075245,
+      "ci": [
+       0.0,
+       1.0540429263493354
+      ]
+     },
+     "subsurface": {
+      "observed": 0,
+      "expected": 1.8637524057448627,
+      "ratio": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "extreme": {
+      "observed": 0,
+      "expected": 2.805656881582521,
+      "ratio": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "bg|other isolates|isolate": {
+    "partners": 1266,
+    "known_habitat": 580,
+    "habitats": {
+     "gut": {
+      "observed": 369,
+      "expected": 132.50430880918248,
+      "ratio": 2.784815100099058,
+      "ci": [
+       2.5979979546846685,
+       2.9860134855223133
+      ]
+     },
+     "host_other": {
+      "observed": 116,
+      "expected": 78.93275547764833,
+      "ratio": 1.469605353291488,
+      "ci": [
+       1.225463152516401,
+       1.714043658144495
+      ]
+     },
+     "food": {
+      "observed": 42,
+      "expected": 38.86583389769784,
+      "ratio": 1.080640649845617,
+      "ci": [
+       0.7720064559541384,
+       1.3957742762870893
+      ]
+     },
+     "engineered": {
+      "observed": 14,
+      "expected": 19.11532282907737,
+      "ratio": 0.7323967335097176,
+      "ci": [
+       0.40836717915189624,
+       1.098040714237527
+      ]
+     },
+     "plant": {
+      "observed": 11,
+      "expected": 43.21191074298448,
+      "ratio": 0.25455944462686986,
+      "ci": [
+       0.11565924910856754,
+       0.4230960149499638
+      ]
+     },
+     "soil": {
+      "observed": 9,
+      "expected": 103.95236366998036,
+      "ratio": 0.08657811792113242,
+      "ci": [
+       0.02893002378172391,
+       0.142251229205984
+      ]
+     },
+     "marine": {
+      "observed": 5,
+      "expected": 64.49622594828406,
+      "ratio": 0.07752391595764413,
+      "ci": [
+       0.01587410244442586,
+       0.15486435103620336
+      ]
+     },
+     "freshwater": {
+      "observed": 5,
+      "expected": 30.61698654894276,
+      "ratio": 0.16330803790919313,
+      "ci": [
+       0.03291091998480622,
+       0.326675907407114
+      ]
+     },
+     "sediment": {
+      "observed": 5,
+      "expected": 29.717403034915,
+      "ratio": 0.16825157952481568,
+      "ci": [
+       0.03359579993894159,
+       0.30423902925480034
+      ]
+     },
+     "extreme": {
+      "observed": 4,
+      "expected": 28.859429671939033,
+      "ratio": 0.138602877654555,
+      "ci": [
+       0.0,
+       0.3099453903751507
+      ]
+     },
+     "subsurface": {
+      "observed": 0,
+      "expected": 9.727459369347963,
+      "ratio": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "bg|other isolates|complete": {
+    "partners": 264,
+    "known_habitat": 89,
+    "habitats": {
+     "gut": {
+      "observed": 44,
+      "expected": 9.950183594141235,
+      "ratio": 4.422028958933746,
+      "ci": [
+       3.498655130512468,
+       5.357404159434876
+      ]
+     },
+     "host_other": {
+      "observed": 26,
+      "expected": 12.004577497898252,
+      "ratio": 2.16584048914275,
+      "ci": [
+       1.4455913555273892,
+       2.9948101968163985
+      ]
+     },
+     "food": {
+      "observed": 7,
+      "expected": 4.529532734371767,
+      "ratio": 1.5454132711927249,
+      "ci": [
+       0.5947732559775852,
+       2.8088862276078053
+      ]
+     },
+     "engineered": {
+      "observed": 6,
+      "expected": 4.337726212641539,
+      "ratio": 1.383213164195116,
+      "ci": [
+       0.42085259327852076,
+       2.5133986465484894
+      ]
+     },
+     "soil": {
+      "observed": 2,
+      "expected": 17.8988596683083,
+      "ratio": 0.11173896198209753,
+      "ci": [
+       0.0,
+       0.2798172248773841
+      ]
+     },
+     "plant": {
+      "observed": 2,
+      "expected": 7.583811846954657,
+      "ratio": 0.26371962284416595,
+      "ci": [
+       0.0,
+       0.6493557449628362
+      ]
+     },
+     "freshwater": {
+      "observed": 1,
+      "expected": 7.440873406047407,
+      "ratio": 0.13439282533516453,
+      "ci": [
+       0.0,
+       0.4809189074720072
+      ]
+     },
+     "sediment": {
+      "observed": 1,
+      "expected": 5.376998068916924,
+      "ratio": 0.18597737755956226,
+      "ci": [
+       0.0,
+       0.561306195603057
+      ]
+     },
+     "marine": {
+      "observed": 0,
+      "expected": 14.55853267097481,
+      "ratio": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "subsurface": {
+      "observed": 0,
+      "expected": 1.2375145303966986,
+      "ratio": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "extreme": {
+      "observed": 0,
+      "expected": 4.081389769348401,
+      "ratio": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "bridges_complete": [
+   {
+    "genus": "Acinetobacter",
+    "pathogens": [
+     "Enterobacter cloacae complex",
+     "Enterococcus faecium",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Neisseria gonorrhoeae",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "Staphylococcus aureus",
+     "Streptococcus agalactiae",
+     "other Enterobacterales"
+    ],
+    "families": 76,
+    "partners": 18
+   },
+   {
+    "genus": "Providencia",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Enterococcus faecium",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Neisseria gonorrhoeae",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 99,
+    "partners": 7
+   },
+   {
+    "genus": "Aeromonas",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Enterococcus faecium",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Neisseria gonorrhoeae",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 79,
+    "partners": 3
+   },
+   {
+    "genus": "Proteus",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Neisseria gonorrhoeae",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 91,
+    "partners": 5
+   },
+   {
+    "genus": "Citrobacter",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Neisseria gonorrhoeae",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 69,
+    "partners": 6
+   },
+   {
+    "genus": "Haemophilus_D",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Neisseria gonorrhoeae",
+     "Salmonella enterica",
+     "Streptococcus agalactiae",
+     "other Enterobacterales"
+    ],
+    "families": 33,
+    "partners": 4
+   },
+   {
+    "genus": "Neisseria",
+    "pathogens": [
+     "Campylobacter",
+     "Clostridioides difficile",
+     "Enterococcus faecalis",
+     "Enterococcus faecium",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Salmonella enterica",
+     "Staphylococcus aureus"
+    ],
+    "families": 19,
+    "partners": 3
+   },
+   {
+    "genus": "Enterobacter",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Neisseria gonorrhoeae",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 97,
+    "partners": 13
+   },
+   {
+    "genus": "Aquipseudomonas",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 92,
+    "partners": 20
+   },
+   {
+    "genus": "Comamonas",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 73,
+    "partners": 5
+   },
+   {
+    "genus": "Stenotrophomonas",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 71,
+    "partners": 3
+   },
+   {
+    "genus": "Melaminivora",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 64,
+    "partners": 1
+   },
+   {
+    "genus": "Denitrificimonas",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 54,
+    "partners": 2
+   },
+   {
+    "genus": "Desulfurispirillum",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 52,
+    "partners": 1
+   },
+   {
+    "genus": "Thauera",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 47,
+    "partners": 3
+   },
+   {
+    "genus": "Paracoccus",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 46,
+    "partners": 4
+   },
+   {
+    "genus": "Pusillimonas_D",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 46,
+    "partners": 1
+   },
+   {
+    "genus": "Simplicispira",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 44,
+    "partners": 1
+   },
+   {
+    "genus": "Stutzerimonas",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 42,
+    "partners": 2
+   },
+   {
+    "genus": "Metapseudomonas",
+    "pathogens": [
+     "Acinetobacter baumannii",
+     "Enterobacter cloacae complex",
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Klebsiella pneumoniae complex",
+     "Pseudomonas aeruginosa",
+     "Salmonella enterica",
+     "other Enterobacterales"
+    ],
+    "families": 42,
+    "partners": 1
+   }
+  ],
+  "families": {
+   "blaTEM": {
+    "class": "BETA-LACTAM",
+    "copies": 1709,
+    "shared": 1706,
+    "shared_isolate": 1705,
+    "partner_genera": 303,
+    "shared_complete": 1681,
+    "partner_genera_complete": 93,
+    "xphylum_complete": 441,
+    "top_genera_complete": [
+     [
+      "Proteus",
+      3083
+     ],
+     [
+      "Acinetobacter",
+      2878
+     ],
+     [
+      "Haemophilus_D",
+      2096
+     ],
+     [
+      "Providencia",
+      1738
+     ],
+     [
+      "Aquipseudomonas",
+      1734
+     ],
+     [
+      "Corynebacterium",
+      1307
+     ],
+     [
+      "Gilliamella",
+      1067
+     ],
+     [
+      "Aeromonas",
+      1026
+     ]
+    ],
+    "top_genera": [
+     [
+      "Acinetobacter",
+      6410
+     ],
+     [
+      "Enterobacter",
+      4323
+     ],
+     [
+      "Aquipseudomonas",
+      3388
+     ],
+     [
+      "Proteus",
+      3137
+     ],
+     [
+      "Streptomyces",
+      2561
+     ],
+     [
+      "Corynebacterium",
+      2199
+     ],
+     [
+      "Haemophilus_D",
+      2096
+     ],
+     [
+      "Providencia",
+      1746
+     ]
+    ],
+    "habitats": {
+     "unknown": 27459,
+     "host_other": 6193,
+     "other": 10398,
+     "gut": 4266,
+     "food": 2202,
+     "soil": 3664,
+     "engineered": 3484,
+     "freshwater": 824,
+     "subsurface": 601,
+     "extreme": 925,
+     "marine": 932,
+     "plant": 393,
+     "sediment": 114
+    },
+    "pathogens": {
+     "other Enterobacterales": 18,
+     "Enterobacter cloacae complex": 10,
+     "Klebsiella pneumoniae": 168,
+     "Escherichia coli": 1461,
+     "Salmonella enterica": 30,
+     "Klebsiella pneumoniae complex": 1,
+     "Neisseria gonorrhoeae": 4,
+     "Acinetobacter baumannii": 15,
+     "Enterococcus faecium": 2
+    }
+   },
+   "sul2": {
+    "class": "SULFONAMIDE",
+    "copies": 1675,
+    "shared": 1674,
+    "shared_isolate": 1674,
+    "partner_genera": 176,
+    "shared_complete": 1665,
+    "partner_genera_complete": 62,
+    "xphylum_complete": 1469,
+    "top_genera_complete": [
+     [
+      "Acinetobacter",
+      10298
+     ],
+     [
+      "Aquipseudomonas",
+      9196
+     ],
+     [
+      "Corynebacterium",
+      7098
+     ],
+     [
+      "Proteus",
+      4379
+     ],
+     [
+      "Providencia",
+      3092
+     ],
+     [
+      "Citrobacter",
+      2458
+     ],
+     [
+      "Vibrio",
+      1789
+     ],
+     [
+      "Stenotrophomonas",
+      1662
+     ]
+    ],
+    "top_genera": [
+     [
+      "Acinetobacter",
+      25884
+     ],
+     [
+      "Aquipseudomonas",
+      15143
+     ],
+     [
+      "Corynebacterium",
+      11164
+     ],
+     [
+      "Proteus",
+      5475
+     ],
+     [
+      "Psychrobacter",
+      5040
+     ],
+     [
+      "Stenotrophomonas",
+      3842
+     ],
+     [
+      "Citrobacter",
+      3534
+     ],
+     [
+      "Vibrio",
+      3253
+     ]
+    ],
+    "habitats": {
+     "unknown": 55924,
+     "other": 32557,
+     "host_other": 15360,
+     "gut": 9133,
+     "engineered": 12730,
+     "soil": 4157,
+     "plant": 1609,
+     "food": 5194,
+     "subsurface": 787,
+     "freshwater": 597,
+     "marine": 965,
+     "extreme": 37,
+     "sediment": 178
+    },
+    "pathogens": {
+     "other Enterobacterales": 6,
+     "Escherichia coli": 1533,
+     "Acinetobacter baumannii": 25,
+     "Klebsiella pneumoniae": 85,
+     "Salmonella enterica": 23,
+     "Klebsiella pneumoniae complex": 2,
+     "Enterobacter cloacae complex": 1
+    }
+   },
+   "aph(3'')-Ib": {
+    "class": "AMINOGLYCOSIDE",
+    "copies": 1444,
+    "shared": 1444,
+    "shared_isolate": 1444,
+    "partner_genera": 128,
+    "shared_complete": 1444,
+    "partner_genera_complete": 52,
+    "xphylum_complete": 1418,
+    "top_genera_complete": [
+     [
+      "Aquipseudomonas",
+      11110
+     ],
+     [
+      "Acinetobacter",
+      10650
+     ],
+     [
+      "Corynebacterium",
+      8191
+     ],
+     [
+      "Proteus",
+      4251
+     ],
+     [
+      "Providencia",
+      3118
+     ],
+     [
+      "Citrobacter",
+      2537
+     ],
+     [
+      "Stenotrophomonas",
+      2187
+     ],
+     [
+      "Vibrio",
+      1823
+     ]
+    ],
+    "top_genera": [
+     [
+      "Acinetobacter",
+      27123
+     ],
+     [
+      "Aquipseudomonas",
+      18777
+     ],
+     [
+      "Corynebacterium",
+      13404
+     ],
+     [
+      "Psychrobacter",
+      5409
+     ],
+     [
+      "Proteus",
+      5383
+     ],
+     [
+      "Stenotrophomonas",
+      4501
+     ],
+     [
+      "Citrobacter",
+      3635
+     ],
+     [
+      "Neisseria",
+      3220
+     ]
+    ],
+    "habitats": {
+     "other": 37235,
+     "unknown": 58584,
+     "host_other": 17373,
+     "food": 5303,
+     "gut": 8646,
+     "engineered": 12637,
+     "soil": 4040,
+     "plant": 1800,
+     "subsurface": 923,
+     "freshwater": 437,
+     "marine": 289,
+     "extreme": 43,
+     "sediment": 28
+    },
+    "pathogens": {
+     "other Enterobacterales": 6,
+     "Escherichia coli": 1316,
+     "Klebsiella pneumoniae": 55,
+     "Acinetobacter baumannii": 33,
+     "Klebsiella pneumoniae complex": 1,
+     "Salmonella enterica": 25,
+     "Enterobacter cloacae complex": 8
+    }
+   },
+   "aph(6)-Id": {
+    "class": "AMINOGLYCOSIDE",
+    "copies": 1385,
+    "shared": 1385,
+    "shared_isolate": 1382,
+    "partner_genera": 150,
+    "shared_complete": 1377,
+    "partner_genera_complete": 63,
+    "xphylum_complete": 1246,
+    "top_genera_complete": [
+     [
+      "Aquipseudomonas",
+      9849
+     ],
+     [
+      "Acinetobacter",
+      7961
+     ],
+     [
+      "Corynebacterium",
+      7237
+     ],
+     [
+      "Proteus",
+      4089
+     ],
+     [
+      "Providencia",
+      2383
+     ],
+     [
+      "Stenotrophomonas",
+      2209
+     ],
+     [
+      "Citrobacter",
+      2200
+     ],
+     [
+      "Vibrio",
+      1552
+     ]
+    ],
+    "top_genera": [
+     [
+      "Acinetobacter",
+      21752
+     ],
+     [
+      "Aquipseudomonas",
+      17344
+     ],
+     [
+      "Corynebacterium",
+      12188
+     ],
+     [
+      "Proteus",
+      5089
+     ],
+     [
+      "Psychrobacter",
+      4862
+     ],
+     [
+      "Stenotrophomonas",
+      4244
+     ],
+     [
+      "Citrobacter",
+      3049
+     ],
+     [
+      "Neisseria",
+      2794
+     ]
+    ],
+    "habitats": {
+     "unknown": 52563,
+     "other": 33003,
+     "gut": 7721,
+     "host_other": 15739,
+     "engineered": 10397,
+     "subsurface": 879,
+     "soil": 3565,
+     "food": 4902,
+     "plant": 1404,
+     "freshwater": 474,
+     "marine": 225,
+     "extreme": 43,
+     "sediment": 47
+    },
+    "pathogens": {
+     "other Enterobacterales": 7,
+     "Escherichia coli": 1243,
+     "Enterobacter cloacae complex": 12,
+     "Klebsiella pneumoniae": 61,
+     "Acinetobacter baumannii": 31,
+     "Salmonella enterica": 30,
+     "Klebsiella pneumoniae complex": 1
+    }
+   },
+   "aadA1": {
+    "class": "AMINOGLYCOSIDE",
+    "copies": 1303,
+    "shared": 1290,
+    "shared_isolate": 1194,
+    "partner_genera": 150,
+    "shared_complete": 1171,
+    "partner_genera_complete": 51,
+    "xphylum_complete": 265,
+    "top_genera_complete": [
+     [
+      "Proteus",
+      1527
+     ],
+     [
+      "Providencia",
+      1420
+     ],
+     [
+      "Aquipseudomonas",
+      645
+     ],
+     [
+      "Denitrificimonas",
+      409
+     ],
+     [
+      "Leucobacter",
+      337
+     ],
+     [
+      "Trabulsiella",
+      248
+     ],
+     [
+      "Halopseudomonas",
+      199
+     ],
+     [
+      "Thauera",
+      176
+     ]
+    ],
+    "top_genera": [
+     [
+      "Aquipseudomonas",
+      1825
+     ],
+     [
+      "Providencia",
+      1781
+     ],
+     [
+      "Proteus",
+      1527
+     ],
+     [
+      "Paenalcaligenes",
+      802
+     ],
+     [
+      "Stutzerimonas",
+      616
+     ],
+     [
+      "Brucella",
+      422
+     ],
+     [
+      "Brevundimonas",
+      414
+     ],
+     [
+      "Denitrificimonas",
+      409
+     ]
+    ],
+    "habitats": {
+     "unknown": 6144,
+     "host_other": 1299,
+     "other": 2528,
+     "food": 1746,
+     "engineered": 962,
+     "marine": 407,
+     "freshwater": 635,
+     "sediment": 15,
+     "gut": 973,
+     "plant": 44,
+     "soil": 88,
+     "subsurface": 11,
+     "extreme": 6
+    },
+    "pathogens": {
+     "other Enterobacterales": 10,
+     "Enterobacter cloacae complex": 7,
+     "Klebsiella pneumoniae": 31,
+     "Escherichia coli": 1205,
+     "Salmonella enterica": 31,
+     "Acinetobacter baumannii": 17,
+     "Klebsiella pneumoniae complex": 2
+    }
+   },
+   "tet(A)": {
+    "class": "TETRACYCLINE",
+    "copies": 1105,
+    "shared": 1105,
+    "shared_isolate": 1105,
+    "partner_genera": 165,
+    "shared_complete": 1103,
+    "partner_genera_complete": 57,
+    "xphylum_complete": 423,
+    "top_genera_complete": [
+     [
+      "Aquipseudomonas",
+      2018
+     ],
+     [
+      "Providencia",
+      1000
+     ],
+     [
+      "Aeromonas",
+      968
+     ],
+     [
+      "Alicycliphilus",
+      804
+     ],
+     [
+      "Proteus",
+      759
+     ],
+     [
+      "Kinneretia",
+      685
+     ],
+     [
+      "Corynebacterium",
+      650
+     ],
+     [
+      "Chitinibacter",
+      639
+     ]
+    ],
+    "top_genera": [
+     [
+      "Aquipseudomonas",
+      4729
+     ],
+     [
+      "Aeromonas",
+      3144
+     ],
+     [
+      "Brucella",
+      1708
+     ],
+     [
+      "Enterobacter",
+      1368
+     ],
+     [
+      "Acinetobacter",
+      1191
+     ],
+     [
+      "Providencia",
+      1014
+     ],
+     [
+      "Proteus",
+      925
+     ],
+     [
+      "Corynebacterium",
+      899
+     ]
+    ],
+    "habitats": {
+     "unknown": 16289,
+     "gut": 4692,
+     "plant": 483,
+     "other": 6932,
+     "engineered": 2042,
+     "host_other": 1306,
+     "food": 830,
+     "marine": 535,
+     "soil": 580,
+     "extreme": 349,
+     "freshwater": 86,
+     "subsurface": 65,
+     "sediment": 29
+    },
+    "pathogens": {
+     "other Enterobacterales": 1,
+     "Escherichia coli": 1000,
+     "Klebsiella pneumoniae": 74,
+     "Salmonella enterica": 25,
+     "Klebsiella pneumoniae complex": 1,
+     "Acinetobacter baumannii": 3,
+     "Enterobacter cloacae complex": 1
+    }
+   },
+   "dfrA1": {
+    "class": "TRIMETHOPRIM",
+    "copies": 1102,
+    "shared": 1099,
+    "shared_isolate": 1099,
+    "partner_genera": 123,
+    "shared_complete": 1093,
+    "partner_genera_complete": 55,
+    "xphylum_complete": 55,
+    "top_genera_complete": [
+     [
+      "Proteus",
+      1579
+     ],
+     [
+      "Providencia",
+      1354
+     ],
+     [
+      "Denitrificimonas",
+      115
+     ],
+     [
+      "Halopseudomonas",
+      109
+     ],
+     [
+      "Aquipseudomonas",
+      103
+     ],
+     [
+      "Acinetobacter",
+      57
+     ],
+     [
+      "Enterobacter",
+      31
+     ],
+     [
+      "Microbacterium",
+      28
+     ]
+    ],
+    "top_genera": [
+     [
+      "Proteus",
+      1596
+     ],
+     [
+      "Providencia",
+      1543
+     ],
+     [
+      "Paenalcaligenes",
+      573
+     ],
+     [
+      "Aquipseudomonas",
+      283
+     ],
+     [
+      "Acinetobacter",
+      169
+     ],
+     [
+      "Halopseudomonas",
+      119
+     ],
+     [
+      "Burkholderia",
+      119
+     ],
+     [
+      "Denitrificimonas",
+      115
+     ]
+    ],
+    "habitats": {
+     "unknown": 2862,
+     "food": 1289,
+     "marine": 140,
+     "other": 627,
+     "gut": 625,
+     "engineered": 309,
+     "host_other": 311,
+     "freshwater": 44,
+     "soil": 42,
+     "plant": 8,
+     "subsurface": 2,
+     "sediment": 8
+    },
+    "pathogens": {
+     "other Enterobacterales": 5,
+     "Escherichia coli": 1068,
+     "Salmonella enterica": 25,
+     "Enterobacter cloacae complex": 3,
+     "Acinetobacter baumannii": 1
+    }
+   },
+   "sat2": {
+    "class": "STREPTOTHRICIN",
+    "copies": 964,
+    "shared": 964,
+    "shared_isolate": 964,
+    "partner_genera": 69,
+    "shared_complete": 961,
+    "partner_genera_complete": 34,
+    "xphylum_complete": 10,
+    "top_genera_complete": [
+     [
+      "Proteus",
+      2127
+     ],
+     [
+      "Providencia",
+      1117
+     ],
+     [
+      "Aquipseudomonas",
+      35
+     ],
+     [
+      "Acinetobacter",
+      27
+     ],
+     [
+      "Comamonas_C",
+      11
+     ],
+     [
+      "Corynebacterium",
+      10
+     ],
+     [
+      "Nitrosomonas",
+      9
+     ],
+     [
+      "Neisseria",
+      8
+     ]
+    ],
+    "top_genera": [
+     [
+      "Proteus",
+      2127
+     ],
+     [
+      "Advenella",
+      1715
+     ],
+     [
+      "Providencia",
+      1211
+     ],
+     [
+      "Paenalcaligenes",
+      263
+     ],
+     [
+      "Acinetobacter",
+      99
+     ],
+     [
+      "Aquipseudomonas",
+      84
+     ],
+     [
+      "Psychrobacter",
+      45
+     ],
+     [
+      "Brucella",
+      22
+     ]
+    ],
+    "habitats": {
+     "unknown": 2597,
+     "engineered": 909,
+     "food": 1851,
+     "other": 232,
+     "gut": 244,
+     "host_other": 69,
+     "freshwater": 10,
+     "marine": 15,
+     "soil": 7,
+     "plant": 4,
+     "subsurface": 2
+    },
+    "pathogens": {
+     "other Enterobacterales": 5,
+     "Escherichia coli": 936,
+     "Salmonella enterica": 22,
+     "Acinetobacter baumannii": 1
+    }
+   },
+   "sul1": {
+    "class": "SULFONAMIDE",
+    "copies": 898,
+    "shared": 874,
+    "shared_isolate": 850,
+    "partner_genera": 127,
+    "shared_complete": 784,
+    "partner_genera_complete": 56,
+    "xphylum_complete": 605,
+    "top_genera_complete": [
+     [
+      "Providencia",
+      1620
+     ],
+     [
+      "Aquipseudomonas",
+      1447
+     ],
+     [
+      "Proteus",
+      797
+     ],
+     [
+      "Leucobacter",
+      792
+     ],
+     [
+      "Enterobacter",
+      759
+     ],
+     [
+      "Stenotrophomonas",
+      638
+     ],
+     [
+      "Aeromonas",
+      533
+     ],
+     [
+      "Parapusillimonas",
+      512
+     ]
+    ],
+    "top_genera": [
+     [
+      "Aquipseudomonas",
+      3430
+     ],
+     [
+      "Providencia",
+      1928
+     ],
+     [
+      "Stenotrophomonas",
+      1196
+     ],
+     [
+      "Enterobacter",
+      1006
+     ],
+     [
+      "Microbacterium",
+      931
+     ],
+     [
+      "Proteus",
+      802
+     ],
+     [
+      "Leucobacter",
+      792
+     ],
+     [
+      "Comamonas_C",
+      725
+     ]
+    ],
+    "habitats": {
+     "unknown": 15795,
+     "engineered": 2612,
+     "soil": 1094,
+     "other": 4929,
+     "food": 1079,
+     "marine": 1107,
+     "gut": 2100,
+     "sediment": 353,
+     "host_other": 3147,
+     "freshwater": 808,
+     "plant": 169
+    },
+    "pathogens": {
+     "other Enterobacterales": 26,
+     "Enterobacter cloacae complex": 20,
+     "Klebsiella pneumoniae": 142,
+     "Escherichia coli": 606,
+     "Acinetobacter baumannii": 58,
+     "Salmonella enterica": 38,
+     "Klebsiella pneumoniae complex": 6,
+     "Pseudomonas aeruginosa": 2
+    }
+   },
+   "tet(B)": {
+    "class": "TETRACYCLINE",
+    "copies": 632,
+    "shared": 632,
+    "shared_isolate": 632,
+    "partner_genera": 126,
+    "shared_complete": 629,
+    "partner_genera_complete": 43,
+    "xphylum_complete": 19,
+    "top_genera_complete": [
+     [
+      "Proteus",
+      1305
+     ],
+     [
+      "Gilliamella",
+      1090
+     ],
+     [
+      "Providencia",
+      592
+     ],
+     [
+      "Vibrio",
+      564
+     ],
+     [
+      "Haemophilus_D",
+      558
+     ],
+     [
+      "Haemophilus_A",
+      553
+     ],
+     [
+      "Frischella",
+      549
+     ],
+     [
+      "Glaesserella",
+      360
+     ]
+    ],
+    "top_genera": [
+     [
+      "Gilliamella",
+      1666
+     ],
+     [
+      "Haemophilus_A",
+      1579
+     ],
+     [
+      "Providencia",
+      1441
+     ],
+     [
+      "Proteus",
+      1305
+     ],
+     [
+      "Vibrio",
+      1193
+     ],
+     [
+      "Anaerobiospirillum",
+      609
+     ],
+     [
+      "Haemophilus_D",
+      558
+     ],
+     [
+      "Exercitatus",
+      556
+     ]
+    ],
+    "habitats": {
+     "unknown": 5447,
+     "gut": 2260,
+     "other": 1093,
+     "marine": 557,
+     "food": 758,
+     "host_other": 1029,
+     "engineered": 71,
+     "soil": 24,
+     "subsurface": 2,
+     "sediment": 9,
+     "extreme": 2,
+     "freshwater": 22
+    },
+    "pathogens": {
+     "Escherichia coli": 571,
+     "Enterobacter cloacae complex": 3,
+     "Salmonella enterica": 19,
+     "Acinetobacter baumannii": 31,
+     "Klebsiella pneumoniae": 3,
+     "other Enterobacterales": 5
+    }
+   },
+   "catA1": {
+    "class": "PHENICOL",
+    "copies": 471,
+    "shared": 470,
+    "shared_isolate": 469,
+    "partner_genera": 115,
+    "shared_complete": 466,
+    "partner_genera_complete": 38,
+    "xphylum_complete": 16,
+    "top_genera_complete": [
+     [
+      "Providencia",
+      1178
+     ],
+     [
+      "Aquipseudomonas",
+      420
+     ],
+     [
+      "Stutzerimonas",
+      417
+     ],
+     [
+      "Enterobacter",
+      69
+     ],
+     [
+      "Proteus",
+      62
+     ],
+     [
+      "Vibrio",
+      19
+     ],
+     [
+      "Frischella",
+      15
+     ],
+     [
+      "Haemophilus_A",
+      15
+     ]
+    ],
+    "top_genera": [
+     [
+      "Stutzerimonas",
+      1254
+     ],
+     [
+      "Providencia",
+      1191
+     ],
+     [
+      "Streptomyces",
+      855
+     ],
+     [
+      "Thalassospira",
+      832
+     ],
+     [
+      "Algicoccus",
+      449
+     ],
+     [
+      "Celeribacter",
+      432
+     ],
+     [
+      "Enterobacter",
+      425
+     ],
+     [
+      "Aquipseudomonas",
+      422
+     ]
+    ],
+    "habitats": {
+     "host_other": 892,
+     "unknown": 3049,
+     "gut": 446,
+     "marine": 844,
+     "soil": 1516,
+     "food": 853,
+     "other": 3125,
+     "engineered": 136,
+     "subsurface": 5,
+     "extreme": 2,
+     "plant": 3
+    },
+    "pathogens": {
+     "Escherichia coli": 381,
+     "Klebsiella pneumoniae": 66,
+     "Salmonella enterica": 21,
+     "other Enterobacterales": 2,
+     "Acinetobacter baumannii": 1
+    }
+   },
+   "mph(A)": {
+    "class": "MACROLIDE",
+    "copies": 391,
+    "shared": 391,
+    "shared_isolate": 391,
+    "partner_genera": 161,
+    "shared_complete": 391,
+    "partner_genera_complete": 58,
+    "xphylum_complete": 57,
+    "top_genera_complete": [
+     [
+      "Providencia",
+      1318
+     ],
+     [
+      "Aeromonas",
+      1174
+     ],
+     [
+      "Aquipseudomonas",
+      782
+     ],
+     [
+      "Proteus",
+      756
+     ],
+     [
+      "Enterobacter",
+      354
+     ],
+     [
+      "Melaminivora",
+      294
+     ],
+     [
+      "Citrobacter",
+      267
+     ],
+     [
+      "Diaphorobacter_A",
+      237
+     ]
+    ],
+    "top_genera": [
+     [
+      "Providencia",
+      1333
+     ],
+     [
+      "Aquipseudomonas",
+      1273
+     ],
+     [
+      "Aeromonas",
+      1187
+     ],
+     [
+      "Proteus",
+      762
+     ],
+     [
+      "Citrobacter",
+      761
+     ],
+     [
+      "Atlantibacter",
+      752
+     ],
+     [
+      "Enterobacter",
+      741
+     ],
+     [
+      "Shewanella",
+      715
+     ]
+    ],
+    "habitats": {
+     "unknown": 9198,
+     "other": 3409,
+     "marine": 1003,
+     "food": 262,
+     "host_other": 809,
+     "soil": 494,
+     "gut": 298,
+     "extreme": 20,
+     "engineered": 335,
+     "freshwater": 303,
+     "plant": 245,
+     "subsurface": 17
+    },
+    "pathogens": {
+     "Escherichia coli": 301,
+     "Klebsiella pneumoniae": 83,
+     "other Enterobacterales": 2,
+     "Salmonella enterica": 1,
+     "Enterobacter cloacae complex": 4
+    }
+   },
+   "blaOXA": {
+    "class": "BETA-LACTAM",
+    "copies": 1067,
+    "shared": 404,
+    "shared_isolate": 404,
+    "partner_genera": 142,
+    "shared_complete": 388,
+    "partner_genera_complete": 52,
+    "xphylum_complete": 215,
+    "top_genera_complete": [
+     [
+      "Aquipseudomonas",
+      773
+     ],
+     [
+      "Aeromonas",
+      466
+     ],
+     [
+      "Providencia",
+      395
+     ],
+     [
+      "Denitrificimonas",
+      342
+     ],
+     [
+      "Enterobacter",
+      297
+     ],
+     [
+      "Leucobacter",
+      282
+     ],
+     [
+      "Acinetobacter",
+      252
+     ],
+     [
+      "Thauera",
+      244
+     ]
+    ],
+    "top_genera": [
+     [
+      "Aquipseudomonas",
+      2104
+     ],
+     [
+      "Providencia",
+      904
+     ],
+     [
+      "Stutzerimonas",
+      765
+     ],
+     [
+      "Aeromonas",
+      491
+     ],
+     [
+      "Atlantibacter",
+      460
+     ],
+     [
+      "Enterobacter",
+      443
+     ],
+     [
+      "Denitrificimonas",
+      342
+     ],
+     [
+      "Algicoccus",
+      340
+     ]
+    ],
+    "habitats": {
+     "unknown": 5197,
+     "gut": 525,
+     "marine": 599,
+     "host_other": 1073,
+     "engineered": 1175,
+     "soil": 271,
+     "other": 2668,
+     "freshwater": 643,
+     "food": 470,
+     "plant": 62,
+     "sediment": 37,
+     "subsurface": 8,
+     "extreme": 6
+    },
+    "pathogens": {
+     "Campylobacter": 467,
+     "Acinetobacter baumannii": 171,
+     "other Enterobacterales": 17,
+     "Pseudomonas aeruginosa": 9,
+     "Enterobacter cloacae complex": 2,
+     "Escherichia coli": 306,
+     "Klebsiella pneumoniae": 73,
+     "Salmonella enterica": 19,
+     "Klebsiella pneumoniae complex": 3
+    }
+   },
+   "mrx(A)": {
+    "class": "MACROLIDE",
+    "copies": 379,
+    "shared": 379,
+    "shared_isolate": 379,
+    "partner_genera": 107,
+    "shared_complete": 379,
+    "partner_genera_complete": 43,
+    "xphylum_complete": 33,
+    "top_genera_complete": [
+     [
+      "Providencia",
+      1392
+     ],
+     [
+      "Aeromonas",
+      1206
+     ],
+     [
+      "Aquipseudomonas",
+      839
+     ],
+     [
+      "Proteus",
+      671
+     ],
+     [
+      "Enterobacter",
+      476
+     ],
+     [
+      "Melaminivora",
+      341
+     ],
+     [
+      "Citrobacter",
+      278
+     ],
+     [
+      "Diaphorobacter_A",
+      236
+     ]
+    ],
+    "top_genera": [
+     [
+      "Providencia",
+      1403
+     ],
+     [
+      "Aquipseudomonas",
+      1244
+     ],
+     [
+      "Aeromonas",
+      1206
+     ],
+     [
+      "Enterobacter",
+      841
+     ],
+     [
+      "Atlantibacter",
+      795
+     ],
+     [
+      "Shewanella",
+      772
+     ],
+     [
+      "Citrobacter",
+      761
+     ],
+     [
+      "Proteus",
+      673
+     ]
+    ],
+    "habitats": {
+     "unknown": 9393,
+     "other": 3556,
+     "host_other": 750,
+     "marine": 1020,
+     "soil": 442,
+     "engineered": 208,
+     "freshwater": 350,
+     "gut": 249,
+     "plant": 279,
+     "food": 159,
+     "subsurface": 5
+    },
+    "pathogens": {
+     "Escherichia coli": 290,
+     "Klebsiella pneumoniae": 82,
+     "Salmonella enterica": 2,
+     "Enterobacter cloacae complex": 4,
+     "other Enterobacterales": 1
+    }
+   },
+   "blaCTX-M": {
+    "class": "BETA-LACTAM",
+    "copies": 412,
+    "shared": 407,
+    "shared_isolate": 407,
+    "partner_genera": 100,
+    "shared_complete": 377,
+    "partner_genera_complete": 28,
+    "xphylum_complete": 47,
+    "top_genera_complete": [
+     [
+      "Haemophilus_D",
+      430
+     ],
+     [
+      "Proteus",
+      206
+     ],
+     [
+      "Enterobacter",
+      173
+     ],
+     [
+      "Providencia",
+      149
+     ],
+     [
+      "Gilliamella",
+      136
+     ],
+     [
+      "Citrobacter",
+      129
+     ],
+     [
+      "Yersinia",
+      70
+     ],
+     [
+      "Escherichia",
+      49
+     ]
+    ],
+    "top_genera": [
+     [
+      "Enterobacter",
+      571
+     ],
+     [
+      "Haemophilus_D",
+      430
+     ],
+     [
+      "Providencia",
+      222
+     ],
+     [
+      "Proteus",
+      206
+     ],
+     [
+      "Atlantibacter",
+      173
+     ],
+     [
+      "Vibrio",
+      171
+     ],
+     [
+      "Pseudocitrobacter",
+      149
+     ],
+     [
+      "Pseudonocardia",
+      148
+     ]
+    ],
+    "habitats": {
+     "host_other": 373,
+     "gut": 150,
+     "other": 595,
+     "unknown": 2657,
+     "engineered": 54,
+     "soil": 179,
+     "marine": 117,
+     "food": 31,
+     "freshwater": 6,
+     "plant": 1,
+     "subsurface": 1
+    },
+    "pathogens": {
+     "Escherichia coli": 274,
+     "Klebsiella pneumoniae": 129,
+     "other Enterobacterales": 2,
+     "Klebsiella pneumoniae complex": 1,
+     "Salmonella enterica": 5,
+     "Enterobacter cloacae complex": 1
+    }
+   }
+  },
+  "relatives": {
+   "s__Klebsiella aerogenes": {
+    "genus": "Klebsiella",
+    "rep": "GCF_000215745.1",
+    "relatives": [
+     "Klebsiella Klebsiella aerogenes"
+    ]
+   },
+   "s__Enterobacter ludwigii": {
+    "genus": "Enterobacter",
+    "rep": "GCF_001750725.1",
+    "relatives": [
+     "Enterobacter Enterobacter ludwigii"
+    ]
+   },
+   "s__Enterococcus_B faecium": {
+    "genus": "Enterococcus_B",
+    "rep": "GCF_029023785.1",
+    "relatives": [
+     "Enterococcus_B Enterococcus_B faecium",
+     "Enterococcus_B Enterococcus_B lactis"
+    ]
+   },
+   "s__Campylobacter_D coli": {
+    "genus": "Campylobacter_D",
+    "rep": "GCF_000254135.1",
+    "relatives": [
+     "Campylobacter_D Campylobacter_D coli"
+    ]
+   },
+   "s__Pseudomonas aeruginosa": {
+    "genus": "Pseudomonas",
+    "rep": "GCF_001457615.1",
+    "relatives": [
+     "Pseudomonas Pseudomonas aeruginosa",
+     "Pseudomonas Pseudomonas paraeruginosa"
+    ]
+   },
+   "s__Serratia nevei": {
+    "genus": "Serratia",
+    "rep": "GCF_037948395.1",
+    "relatives": [
+     "Serratia Serratia bockelmannii",
+     "Serratia Serratia marcescens",
+     "Serratia Serratia marcescens_F",
+     "Serratia Serratia marcescens_L",
+     "Serratia Serratia montpellierensis",
+     "Serratia Serratia nematodiphila",
+     "Serratia Serratia nevei",
+     "Serratia Serratia nevei_A",
+     "Serratia Serratia sarumanii",
+     "Serratia Serratia sp003812745",
+     "Serratia Serratia surfactantfaciens",
+     "Serratia Serratia ureilytica"
+    ]
+   },
+   "s__Klebsiella variicola": {
+    "genus": "Klebsiella",
+    "rep": "GCF_000828055.2",
+    "relatives": [
+     "Klebsiella Klebsiella africana",
+     "Klebsiella Klebsiella pneumoniae",
+     "Klebsiella Klebsiella quasivariicola",
+     "Klebsiella Klebsiella variicola"
+    ]
+   },
+   "s__Clostridioides difficile": {
+    "genus": "Clostridioides",
+    "rep": "GCF_001077535.1",
+    "relatives": [
+     "Clostridioides Clostridioides difficile",
+     "Clostridioides Clostridioides difficile_D",
+     "Clostridioides Clostridioides sp021561035"
+    ]
+   },
+   "s__Morganella morganii": {
+    "genus": "Morganella",
+    "rep": "GCF_019243775.1",
+    "relatives": [
+     "Morganella Morganella morganii",
+     "Morganella Morganella morganii_B",
+     "Morganella Morganella morganii_E"
+    ]
+   },
+   "s__Enterococcus faecalis": {
+    "genus": "Enterococcus",
+    "rep": "GCF_029024925.1",
+    "relatives": [
+     "Enterococcus Enterococcus faecalis"
+    ]
+   },
+   "s__Enterobacter hormaechei_C": {
+    "genus": "Enterobacter",
+    "rep": "GCF_001729785.1",
+    "relatives": [
+     "Enterobacter Enterobacter cloacae_Q",
+     "Enterobacter Enterobacter hormaechei",
+     "Enterobacter Enterobacter hormaechei_C",
+     "Enterobacter Enterobacter intestinihominis",
+     "Escherichia Escherichia hormaechei_A"
+    ]
+   },
+   "s__Helicobacter pylori_C": {
+    "genus": "Helicobacter",
+    "rep": "GCF_000277405.1",
+    "relatives": [
+     "Helicobacter Helicobacter pylori",
+     "Helicobacter Helicobacter pylori_C",
+     "Helicobacter Helicobacter pylori_CG",
+     "Helicobacter Helicobacter pylori_CN",
+     "Helicobacter Helicobacter pylori_CO",
+     "Helicobacter Helicobacter pylori_CS",
+     "Helicobacter Helicobacter pylori_CT",
+     "Helicobacter Helicobacter pylori_CX",
+     "Helicobacter Helicobacter pylori_DH",
+     "Helicobacter Helicobacter pylori_DN"
+    ]
+   },
+   "s__Enterobacter cloacae_M": {
+    "genus": "Enterobacter",
+    "rep": "GCF_007035645.1",
+    "relatives": [
+     "Enterobacter Enterobacter asburiae",
+     "Enterobacter Enterobacter asburiae_B",
+     "Enterobacter Enterobacter asburiae_C",
+     "Enterobacter Enterobacter asburiae_D",
+     "Enterobacter Enterobacter cloacae_M",
+     "Enterobacter Enterobacter dykesii",
+     "Enterobacter Enterobacter pseudoroggenkampii",
+     "Enterobacter Enterobacter sp000493015",
+     "Enterobacter Enterobacter sp019968765",
+     "Enterobacter Enterobacter vonholyi"
+    ]
+   },
+   "s__Campylobacter_D jejuni": {
+    "genus": "Campylobacter_D",
+    "rep": "GCF_001457695.1",
+    "relatives": [
+     "Campylobacter_D Campylobacter_D jejuni",
+     "Campylobacter_D Campylobacter_D jejuni_E"
+    ]
+   },
+   "s__Salmonella enterica": {
+    "genus": "Salmonella",
+    "rep": "GCF_000006945.2",
+    "relatives": [
+     "Salmonella Salmonella diarizonae",
+     "Salmonella Salmonella enterica",
+     "Salmonella Salmonella houtenae"
+    ]
+   },
+   "s__Klebsiella oxytoca": {
+    "genus": "Klebsiella",
+    "rep": "GCF_001598695.1",
+    "relatives": [
+     "Klebsiella Klebsiella oxytoca"
+    ]
+   },
+   "s__ECMA0423 sp047199055": {
+    "genus": "Escherichia",
+    "rep": "GCF_003697165.2",
+    "relatives": [
+     "ECMA0423 ECMA0423 sp047199055",
+     "Enterobacter Enterobacter flexneri_A",
+     "Enterobacter Enterobacter flexneri_B",
+     "Escherichia Escherichia boydii",
+     "Escherichia Escherichia coli",
+     "Escherichia Escherichia coli_F",
+     "Escherichia Escherichia fergusonii",
+     "Escherichia Escherichia hormaechei_A",
+     "Escherichia Escherichia sp002965065",
+     "Escherichia Escherichia sp004211955",
+     "G047199095 G047199095 sp047199095",
+     "G047199115 G047199115 sp047199115"
+    ]
+   },
+   "s__Klebsiella quasipneumoniae": {
+    "genus": "Klebsiella",
+    "rep": "GCF_020525925.1",
+    "relatives": [
+     "Klebsiella Klebsiella pneumoniae",
+     "Klebsiella Klebsiella quasipneumoniae",
+     "Klebsiella Klebsiella quasivariicola"
+    ]
+   },
+   "s__Enterobacter roggenkampii": {
+    "genus": "Enterobacter",
+    "rep": "GCF_001729805.1",
+    "relatives": [
+     "Enterobacter Enterobacter pseudoroggenkampii",
+     "Enterobacter Enterobacter quasiroggenkampii",
+     "Enterobacter Enterobacter roggenkampii",
+     "Enterobacter Enterobacter vonholyi"
+    ]
+   },
+   "s__Neisseria gonorrhoeae": {
+    "genus": "Neisseria",
+    "rep": "GCF_003315235.1",
+    "relatives": [
+     "Neisseria Neisseria bergeri",
+     "Neisseria Neisseria gonorrhoeae",
+     "Neisseria Neisseria meningitidis"
+    ]
+   },
+   "s__Staphylococcus aureus": {
+    "genus": "Staphylococcus",
+    "rep": "GCF_001027105.1",
+    "relatives": [
+     "Staphylococcus Staphylococcus aureus"
+    ]
+   },
+   "s__Enterobacter cloacae": {
+    "genus": "Enterobacter",
+    "rep": "GCF_000025565.1",
+    "relatives": [
+     "Enterobacter Enterobacter cloacae",
+     "Enterobacter Enterobacter dissolvens"
+    ]
+   },
+   "s__Klebsiella pneumoniae": {
+    "genus": "Klebsiella",
+    "rep": "GCF_000742135.1",
+    "relatives": [
+     "Klebsiella Klebsiella africana",
+     "Klebsiella Klebsiella pneumoniae",
+     "Klebsiella Klebsiella quasivariicola",
+     "Klebsiella Klebsiella variicola"
+    ]
+   },
+   "s__Proteus mirabilis": {
+    "genus": "Proteus",
+    "rep": "GCF_000160755.1",
+    "relatives": [
+     "Proteus Proteus mirabilis"
+    ]
+   },
+   "s__Acinetobacter baumannii": {
+    "genus": "Acinetobacter",
+    "rep": "GCF_009759685.1",
+    "relatives": [
+     "Acinetobacter Acinetobacter baumannii"
+    ]
+   },
+   "s__Klebsiella michiganensis": {
+    "genus": "Klebsiella",
+    "rep": "GCF_002925905.1",
+    "relatives": [
+     "Klebsiella Klebsiella michiganensis",
+     "Klebsiella Klebsiella oxytoca"
+    ]
+   },
+   "s__Helicobacter pylori_BU": {
+    "genus": "Helicobacter",
+    "rep": "GCF_900120335.1",
+    "relatives": [
+     "Helicobacter Helicobacter pylori_BU",
+     "Helicobacter Helicobacter pylori_CI",
+     "Helicobacter Helicobacter pylori_CN",
+     "Helicobacter Helicobacter pylori_CV",
+     "Helicobacter Helicobacter pylori_CZ",
+     "Helicobacter Helicobacter pylori_DA",
+     "Helicobacter Helicobacter pylori_DC",
+     "Helicobacter Helicobacter pylori_DE",
+     "Helicobacter Helicobacter pylori_DF",
+     "Helicobacter Helicobacter pylori_DG",
+     "Helicobacter Helicobacter pylori_DJ",
+     "Helicobacter Helicobacter pylori_DO",
+     "Helicobacter Helicobacter pylori_DP"
+    ]
+   },
+   "s__Providencia alcalifaciens": {
+    "genus": "Providencia",
+    "rep": "GCF_000173415.1",
+    "relatives": [
+     "Providencia Providencia alcalifaciens"
+    ]
+   },
+   "s__Streptococcus agalactiae": {
+    "genus": "Streptococcus",
+    "rep": "GCF_000186445.1",
+    "relatives": [
+     "Streptococcus Streptococcus agalactiae"
+    ]
+   },
+   "s__Enterobacter kobei": {
+    "genus": "Enterobacter",
+    "rep": "GCF_001729765.1",
+    "relatives": [
+     "Enterobacter Enterobacter kobei"
+    ]
+   },
+   "s__Citrobacter freundii": {
+    "genus": "Citrobacter",
+    "rep": "GCF_011064845.1",
+    "relatives": [
+     "Citrobacter Citrobacter freundii",
+     "Citrobacter Citrobacter portucalensis",
+     "Citrobacter Citrobacter youngae",
+     "Klebsiella Klebsiella huaxiensis"
+    ]
+   }
+  },
+  "placed": 10151,
+  "isolates": 10158,
+  "cross_phylum_share_complete": 0.41810386357067153
  }
 }

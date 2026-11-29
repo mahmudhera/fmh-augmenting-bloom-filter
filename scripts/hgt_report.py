@@ -294,6 +294,77 @@ def provenance(F, E, eco_row):
                                    for lab, e in sets}}
 
 
+AMR_LABEL = {"all": "priority pathogens", "Escherichia coli": "\\f[I]Escherichia coli\\f[R]",
+             "Klebsiella pneumoniae": "\\f[I]Klebsiella pneumoniae\\f[R]",
+             "Enterococcus faecium": "\\f[I]Enterococcus faecium\\f[R]", "Salmonella enterica": "\\f[I]Salmonella enterica\\f[R]",
+             "Acinetobacter baumannii": "\\f[I]Acinetobacter baumannii\\f[R]", "Campylobacter": "\\f[I]Campylobacter\\f[R]",
+             "Clostridioides difficile": "\\f[I]Clostridioides difficile\\f[R]",
+             "Enterobacter cloacae complex": "\\f[I]Enterobacter cloacae\\f[R] complex",
+             "other Enterobacterales": "other Enterobacterales", "Enterococcus faecalis": "\\f[I]Enterococcus faecalis\\f[R]",
+             "Klebsiella pneumoniae complex": "\\f[I]K. variicola, K. quasipneumoniae\\f[R]",
+             "Staphylococcus aureus": "\\f[I]Staphylococcus aureus\\f[R]",
+             "Pseudomonas aeruginosa": "\\f[I]Pseudomonas aeruginosa\\f[R]",
+             "Streptococcus agalactiae": "\\f[I]Streptococcus agalactiae\\f[R]",
+             "Neisseria gonorrhoeae": "\\f[I]Neisseria gonorrhoeae\\f[R]", "other isolates": "other gut isolates"}
+AMR_HAB = [("engineered", "engineered"), ("gut", "gut"), ("host_other", "other host sites"), ("food", "food"),
+           ("soil", "soil"), ("freshwater", "freshwater"), ("marine", "marine"), ("plant", "plant"),
+           ("sediment", "sediment"), ("extreme", "extreme"), ("subsurface", "subsurface")]
+
+
+def amr_routes(N):
+    """Section 8: resistance genes of gut pathogen isolates and their partners in other genera (bench_real/hgt_amr.py)"""
+    D = json.load(open(os.path.join(RES, "amr", "routes.json")))
+    V = json.load(open(os.path.join(RES, "amr", "validate_calls.json")))
+    Gr, Gn = D["groups"], D["genomes"]
+    order = ["all"] + sorted((k for k in Gr if k not in ("all", "other isolates") and
+                              Gr[k].get("amr", {}).get("windows", 0) >= 10),
+                             key=lambda k: -Gr[k]["amr"]["windows"]) + ["other isolates"]
+    rows = []
+    for k in order:
+        a, b = Gr[k]["amr"], Gr[k]["bg"]
+        lab = AMR_LABEL.get(k, k) if k != "all" else "\\f[B]priority pathogens\\f[R]"
+        lab = lab if k in ("all", "other isolates") else "\\h'0.8m'" + lab
+        rows.append(f"{lab}@{Gn.get(k, 0):,}@{a['windows']:,}@{pct(a['shared_isolate'] / a['windows'])}@"
+                    f"{pct(a['shared_complete'] / a['windows'])}@{pct(b['shared_complete'] / b['windows'], 2)}")
+    tbl("tab_amr_groups.tbl", ["c c c c s c", "c c c c c c"], "l n n n n n",
+        ["isolates@genomes@resistance@genes with a partner (%)@random windows",
+         "@@genes@isolate genome@complete genome@with a partner (%)"], rows)
+    # gene families of the pathogens, by copies with a complete-genome partner
+    cls = {"BETA-LACTAM": "beta-lactam", "SULFONAMIDE": "sulfonamide", "AMINOGLYCOSIDE": "aminoglycoside",
+           "TRIMETHOPRIM": "trimethoprim", "TETRACYCLINE": "tetracycline", "STREPTOTHRICIN": "streptothricin",
+           "PHENICOL": "phenicol", "MACROLIDE": "macrolide", "LINCOSAMIDE/MACROLIDE/STREPTOGRAMIN": "MLS",
+           "QUINOLONE": "quinolone", "MACROLIDE/STREPTOGRAMIN": "macrolide"}
+    fams = sorted(D["families"].items(), key=lambda x: -x[1]["shared_complete"])[:15]
+    rows = []
+    for f, v in fams:
+        top = ", ".join(g.replace("_", "\\_") for g, _ in v["top_genera_complete"][:2])
+        rows.append(f"\\f[I]{f}\\f[R]@{cls.get(v['class'], v['class'].lower())}@{v['copies']:,}@"
+                    f"{pct(v['shared_complete'] / v['copies'])}@{v['partner_genera_complete']}@"
+                    f"{pct(v['xphylum_complete'] / max(1, v['shared_complete']), 0)}@\\f[I]{top}\\f[R]")
+    tbl("tab_amr_families.tbl", ["c c c c c c c", "c c c c c c c"], "l l n n n n l",
+        ["gene family@class@copies@with complete-@partner@other@main partner genera",
+         "@@@genome partner (%)@genera@phylum (%)@"], rows)
+    # partner habitats against isolate representatives of the same phyla
+    H = D["habitat_enrichment"]
+    sets = [H["amr|pathogens|complete"], H["amr|pathogens|isolate"], H["bg|pathogens|isolate"]]
+
+    def cell(e, h):
+        x = e["habitats"].get(h)
+        if not x or x["ratio"] is None or x["observed"] < 5:
+            return "\\(em@\\(em"
+        return f"{x['observed']}@{x['ratio']:.2f} ({x['ci'][0]:.2f}\\(en{x['ci'][1]:.2f})"
+    rows = [f"{lab}@" + "@".join(cell(e, h) for e in sets) for h, lab in AMR_HAB]
+    rows.append("partners with a known habitat@" + "@".join(f"{e['known_habitat']:,}@" for e in sets))
+    tbl("tab_amr_habitats.tbl", ["c c s c s c s", "c c s c s c s", "c c c c c c c"], "l n l n l n l",
+        ["habitat@resistance genes@resistance genes@random windows",
+         "@complete-genome partners@isolate partners@isolate partners",
+         "@n@obs./exp. (95% CI)@n@obs./exp. (95% CI)@n@obs./exp. (95% CI)"], rows)
+    a = Gr["all"]["amr"]
+    N["amr"] = {"validation": V, "groups": Gr, "genomes": Gn, "habitat_enrichment": H, "bridges_complete": D["bridges_complete"][:20],
+                "families": dict(fams), "relatives": D["home"], "placed": D["placed"], "isolates": D["isolates"],
+                "cross_phylum_share_complete": a["xphylum_complete"] / a["shared_complete"]}
+
+
 def heatmap(M, name):
     """observed / expected exchanging pairs for every pair of habitats (log colour), observed counts printed"""
     n = len(HABS)
@@ -500,6 +571,8 @@ def main():
     N["ecology"] = {k: E[k] for k in ("genomes", "habitats", "exchanging_pairs")}
     if os.path.exists(os.path.join(RES, FULL, "annotation.json")):
         full_atlas(G, N, A)
+    if os.path.exists(os.path.join(RES, "amr", "routes.json")):
+        amr_routes(N)
     json.dump(N, open(os.path.join(GEN, "numbers.json"), "w"), indent=1, default=float)
     print("tables and figures written")
 
