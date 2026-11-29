@@ -8565,6 +8565,1000 @@
   "isolates": 10158,
   "cross_phylum_share_complete": 0.41810386357067153
  },
+ "sampling": {
+  "complete|rank|all": {
+   "genomes": 4014,
+   "habitats": {
+    "extreme": 244,
+    "soil": 851,
+    "food": 84,
+    "gut": 343,
+    "host_other": 425,
+    "freshwater": 412,
+    "marine": 750,
+    "sediment": 249,
+    "plant": 407,
+    "subsurface": 85,
+    "engineered": 164
+   },
+   "exchanging_pairs": 7192,
+   "strata": 6,
+   "mh_cross_genus": 1.995603345212669,
+   "mh_ci": [
+    1.594973954384384,
+    2.5618145000866406
+   ],
+   "habitat_pairs_cross_order": {
+    "gut|gut": {
+     "observed": 127,
+     "expected": 8.955420799950684,
+     "ratio": 14.181354828206327,
+     "ci": [
+      7.433518246726658,
+      23.946968523424285
+     ]
+    },
+    "engineered|engineered": {
+     "observed": 53,
+     "expected": 2.5973258617022976,
+     "ratio": 20.405602847716455,
+     "ci": [
+      7.977621450682339,
+      35.17480710650813
+     ]
+    },
+    "food|engineered": {
+     "observed": 41,
+     "expected": 2.007669889028989,
+     "ratio": 20.42168397506309,
+     "ci": [
+      5.330642243797143,
+      43.501752426984936
+     ]
+    },
+    "host_other|host_other": {
+     "observed": 80,
+     "expected": 14.488190375714456,
+     "ratio": 5.521738597119653,
+     "ci": [
+      2.6996082141155116,
+      10.06302414211098
+     ]
+    },
+    "gut|host_other": {
+     "observed": 102,
+     "expected": 23.104295742491527,
+     "ratio": 4.41476343346878,
+     "ci": [
+      2.3506532584588857,
+      7.339456489829143
+     ]
+    },
+    "food|food": {
+     "observed": 6,
+     "expected": 0.8944946899037585,
+     "ratio": 6.707697728921744,
+     "ci": [
+      0.0,
+      25.383730060317266
+     ]
+    },
+    "marine|marine": {
+     "observed": 53,
+     "expected": 46.919370165387825,
+     "ratio": 1.1295974309369103,
+     "ci": [
+      0.3520277516657763,
+      2.3772944473790094
+     ]
+    },
+    "soil|soil": {
+     "observed": 12,
+     "expected": 75.13246871160598,
+     "ratio": 0.15971789834381306,
+     "ci": [
+      0.026168601233182234,
+      0.395703178098394
+     ]
+    },
+    "plant|plant": {
+     "observed": 4,
+     "expected": 19.51887238223709,
+     "ratio": 0.2049298710329266,
+     "ci": [
+      0.0,
+      0.7843751290214505
+     ]
+    },
+    "freshwater|freshwater": {
+     "observed": 1,
+     "expected": 16.77397648076834,
+     "ratio": 0.05961615608240048,
+     "ci": [
+      0.0,
+      0.2764033451558308
+     ]
+    },
+    "sediment|sediment": {
+     "observed": 3,
+     "expected": 4.031018133265918,
+     "ratio": 0.7442288525676787,
+     "ci": [
+      0.0,
+      2.6586114971064965
+     ]
+    }
+   }
+  },
+  "complete|rank|no pathogens": {
+   "genomes": 3246,
+   "habitats": {
+    "extreme": 239,
+    "gut": 255,
+    "freshwater": 384,
+    "marine": 642,
+    "sediment": 227,
+    "soil": 751,
+    "plant": 319,
+    "subsurface": 76,
+    "engineered": 143,
+    "food": 64,
+    "host_other": 146
+   },
+   "exchanging_pairs": 3593,
+   "strata": 6,
+   "mh_cross_genus": 2.416561024589179,
+   "mh_ci": [
+    1.8200695580347903,
+    3.3268857188475223
+   ],
+   "habitat_pairs_cross_order": {
+    "gut|gut": {
+     "observed": 93,
+     "expected": 3.18825658753362,
+     "ratio": 29.169546881401786,
+     "ci": [
+      13.717635284582405,
+      55.807772784251775
+     ]
+    },
+    "engineered|engineered": {
+     "observed": 19,
+     "expected": 1.1540371109698284,
+     "ratio": 16.463941947267884,
+     "ci": [
+      4.204560844356466,
+      32.983354300399
+     ]
+    },
+    "food|engineered": {
+     "observed": 1,
+     "expected": 0.8471049560301355,
+     "ratio": 1.1804912636639389,
+     "ci": [
+      0.0,
+      9.52444266542153
+     ]
+    },
+    "host_other|host_other": {
+     "observed": 8,
+     "expected": 0.7183643082392632,
+     "ratio": 11.136410743468433,
+     "ci": [
+      0.0,
+      35.40989177835673
+     ]
+    },
+    "gut|host_other": {
+     "observed": 18,
+     "expected": 2.9330786782565412,
+     "ratio": 6.136896406304186,
+     "ci": [
+      0.0,
+      15.612933630393124
+     ]
+    },
+    "food|food": {
+     "observed": 0,
+     "expected": 0.47143568642178507,
+     "ratio": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "marine|marine": {
+     "observed": 37,
+     "expected": 20.026798808530142,
+     "ratio": 1.84752442733086,
+     "ci": [
+      0.46907154454868016,
+      4.198276291926017
+     ]
+    },
+    "soil|soil": {
+     "observed": 11,
+     "expected": 36.094231703551685,
+     "ratio": 0.3047578374945046,
+     "ci": [
+      0.025179742519505055,
+      0.7310240263174682
+     ]
+    },
+    "plant|plant": {
+     "observed": 2,
+     "expected": 6.7357368499596815,
+     "ratio": 0.29692371370059856,
+     "ci": [
+      0.0,
+      1.431655849902333
+     ]
+    },
+    "freshwater|freshwater": {
+     "observed": 1,
+     "expected": 9.20380595895741,
+     "ratio": 0.10865070433463138,
+     "ci": [
+      0.0,
+      0.587885582081699
+     ]
+    },
+    "sediment|sediment": {
+     "observed": 3,
+     "expected": 2.039427334335241,
+     "ratio": 1.4710011724825003,
+     "ci": [
+      0.0,
+      6.640304993270042
+     ]
+    }
+   }
+  },
+  "complete|lineage|all": {
+   "genomes": 4014,
+   "habitats": {
+    "extreme": 244,
+    "soil": 851,
+    "food": 84,
+    "gut": 343,
+    "host_other": 425,
+    "freshwater": 412,
+    "marine": 750,
+    "sediment": 249,
+    "plant": 407,
+    "subsurface": 85,
+    "engineered": 164
+   },
+   "exchanging_pairs": 7192,
+   "strata": 916,
+   "mh_cross_genus": 2.037667276872729,
+   "mh_ci": [
+    1.5811901746257102,
+    2.581004950338348
+   ],
+   "habitat_pairs_cross_order": {
+    "gut|gut": {
+     "observed": 127,
+     "expected": 17.422991466571364,
+     "ratio": 7.2892189750347205,
+     "ci": [
+      4.693205668398876,
+      11.817956341660148
+     ]
+    },
+    "engineered|engineered": {
+     "observed": 53,
+     "expected": 3.493091443929161,
+     "ratio": 15.172806338096777,
+     "ci": [
+      5.110027762684191,
+      28.295243252084592
+     ]
+    },
+    "food|engineered": {
+     "observed": 41,
+     "expected": 2.7656002848010326,
+     "ratio": 14.824991241621055,
+     "ci": [
+      3.500900197338939,
+      33.42332016342459
+     ]
+    },
+    "host_other|host_other": {
+     "observed": 80,
+     "expected": 13.732164198443982,
+     "ratio": 5.825738670461351,
+     "ci": [
+      2.94836170444954,
+      10.930574790196642
+     ]
+    },
+    "gut|host_other": {
+     "observed": 102,
+     "expected": 22.4663892142616,
+     "ratio": 4.54011541539798,
+     "ci": [
+      2.4722164536790237,
+      7.2163246661722145
+     ]
+    },
+    "food|food": {
+     "observed": 6,
+     "expected": 0.614097649825614,
+     "ratio": 9.770433092691084,
+     "ci": [
+      0.0,
+      42.42371576155878
+     ]
+    },
+    "marine|marine": {
+     "observed": 53,
+     "expected": 46.82117787262669,
+     "ratio": 1.1319663965776834,
+     "ci": [
+      0.35693343416190754,
+      2.442556879112518
+     ]
+    },
+    "soil|soil": {
+     "observed": 12,
+     "expected": 64.90805802524558,
+     "ratio": 0.18487689148445446,
+     "ci": [
+      0.028315252764110184,
+      0.4634057515859896
+     ]
+    },
+    "plant|plant": {
+     "observed": 4,
+     "expected": 19.648640101978,
+     "ratio": 0.2035764296785774,
+     "ci": [
+      0.0,
+      0.7863296059609448
+     ]
+    },
+    "freshwater|freshwater": {
+     "observed": 1,
+     "expected": 17.023928253856152,
+     "ratio": 0.05874084906187774,
+     "ci": [
+      0.0,
+      0.2785145595090359
+     ]
+    },
+    "sediment|sediment": {
+     "observed": 3,
+     "expected": 5.1469644164864805,
+     "ratio": 0.5828678337838437,
+     "ci": [
+      0.0,
+      2.2675484733784144
+     ]
+    }
+   }
+  },
+  "complete|lineage|no pathogens": {
+   "genomes": 3246,
+   "habitats": {
+    "extreme": 239,
+    "gut": 255,
+    "freshwater": 384,
+    "marine": 642,
+    "sediment": 227,
+    "soil": 751,
+    "plant": 319,
+    "subsurface": 76,
+    "engineered": 143,
+    "food": 64,
+    "host_other": 146
+   },
+   "exchanging_pairs": 3593,
+   "strata": 884,
+   "mh_cross_genus": 2.2993764174376494,
+   "mh_ci": [
+    1.727385310386192,
+    3.2343021930625095
+   ],
+   "habitat_pairs_cross_order": {
+    "gut|gut": {
+     "observed": 93,
+     "expected": 12.178469271564094,
+     "ratio": 7.636427692694413,
+     "ci": [
+      4.687420427750809,
+      12.40323299859428
+     ]
+    },
+    "engineered|engineered": {
+     "observed": 19,
+     "expected": 1.9894492977209197,
+     "ratio": 9.550381616543877,
+     "ci": [
+      1.6501080872525704,
+      22.054029253959662
+     ]
+    },
+    "food|engineered": {
+     "observed": 1,
+     "expected": 1.6454473419979405,
+     "ratio": 0.6077374671776349,
+     "ci": [
+      0.0,
+      5.275545675781685
+     ]
+    },
+    "host_other|host_other": {
+     "observed": 8,
+     "expected": 0.7741474766748784,
+     "ratio": 10.333948299310663,
+     "ci": [
+      0.0,
+      31.925086459283637
+     ]
+    },
+    "gut|host_other": {
+     "observed": 18,
+     "expected": 5.664248233903213,
+     "ratio": 3.1778268283267423,
+     "ci": [
+      0.0,
+      9.815066896323682
+     ]
+    },
+    "food|food": {
+     "observed": 0,
+     "expected": 0.3938186063944814,
+     "ratio": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "marine|marine": {
+     "observed": 37,
+     "expected": 20.366204277103165,
+     "ratio": 1.816735190150159,
+     "ci": [
+      0.4123623908184526,
+      4.227387255285241
+     ]
+    },
+    "soil|soil": {
+     "observed": 11,
+     "expected": 29.62339472207171,
+     "ratio": 0.3713281378857013,
+     "ci": [
+      0.033890105030981305,
+      0.889220748958164
+     ]
+    },
+    "plant|plant": {
+     "observed": 2,
+     "expected": 6.775884486478086,
+     "ratio": 0.2951644178691635,
+     "ci": [
+      0.0,
+      1.397607920805301
+     ]
+    },
+    "freshwater|freshwater": {
+     "observed": 1,
+     "expected": 7.648880650640972,
+     "ratio": 0.1307380838680233,
+     "ci": [
+      0.0,
+      0.7323809698487583
+     ]
+    },
+    "sediment|sediment": {
+     "observed": 3,
+     "expected": 3.023743088863142,
+     "ratio": 0.9921477823461289,
+     "ci": [
+      0.0,
+      5.191281997973229
+     ]
+    }
+   }
+  },
+  "isolates|rank|all": {
+   "genomes": 14881,
+   "habitats": {
+    "extreme": 939,
+    "sediment": 808,
+    "marine": 2656,
+    "gut": 1691,
+    "soil": 3161,
+    "host_other": 1340,
+    "food": 425,
+    "freshwater": 1294,
+    "subsurface": 324,
+    "plant": 1729,
+    "engineered": 514
+   },
+   "exchanging_pairs": 41593,
+   "strata": 6,
+   "mh_cross_genus": 4.769573054338934,
+   "mh_ci": [
+    4.043607655372701,
+    5.631155016193318
+   ],
+   "habitat_pairs_cross_order": {
+    "gut|gut": {
+     "observed": 3244,
+     "expected": 116.52916061178342,
+     "ratio": 27.838525421180858,
+     "ci": [
+      23.484403684169692,
+      33.58653346885968
+     ]
+    },
+    "engineered|engineered": {
+     "observed": 163,
+     "expected": 12.298347095183335,
+     "ratio": 13.253813601003275,
+     "ci": [
+      7.949635650719703,
+      19.85173634076979
+     ]
+    },
+    "food|engineered": {
+     "observed": 117,
+     "expected": 18.236026257426033,
+     "ratio": 6.415871437581174,
+     "ci": [
+      2.893106966105512,
+      10.315955515885575
+     ]
+    },
+    "host_other|host_other": {
+     "observed": 905,
+     "expected": 70.02058969724291,
+     "ratio": 12.92476975576849,
+     "ci": [
+      8.728746343553867,
+      18.037925930019682
+     ]
+    },
+    "gut|host_other": {
+     "observed": 1219,
+     "expected": 168.85086853851,
+     "ratio": 7.21938839018753,
+     "ci": [
+      5.235802198688527,
+      9.077782926289116
+     ]
+    },
+    "food|food": {
+     "observed": 34,
+     "expected": 8.194595753067127,
+     "ratio": 4.149075930594168,
+     "ci": [
+      1.2275044054198645,
+      8.053759745626937
+     ]
+    },
+    "marine|marine": {
+     "observed": 254,
+     "expected": 333.85243840513243,
+     "ratio": 0.7608151709581618,
+     "ci": [
+      0.44043347030731994,
+      1.1926896122908663
+     ]
+    },
+    "soil|soil": {
+     "observed": 78,
+     "expected": 473.40476311994325,
+     "ratio": 0.16476386820856234,
+     "ci": [
+      0.09525033919917772,
+      0.27279319058664164
+     ]
+    },
+    "plant|plant": {
+     "observed": 9,
+     "expected": 165.39487656857142,
+     "ratio": 0.0544152284926956,
+     "ci": [
+      0.006174833204097791,
+      0.13796236355482713
+     ]
+    },
+    "freshwater|freshwater": {
+     "observed": 9,
+     "expected": 80.2845033159462,
+     "ratio": 0.11210133498094906,
+     "ci": [
+      0.011155922302500761,
+      0.29500557199418587
+     ]
+    },
+    "sediment|sediment": {
+     "observed": 7,
+     "expected": 26.182724021422597,
+     "ratio": 0.2673518612606018,
+     "ci": [
+      0.0,
+      0.6722629180453464
+     ]
+    }
+   }
+  },
+  "isolates|rank|no pathogens": {
+   "genomes": 12216,
+   "habitats": {
+    "extreme": 908,
+    "sediment": 733,
+    "marine": 2242,
+    "gut": 1374,
+    "host_other": 370,
+    "freshwater": 1187,
+    "food": 347,
+    "soil": 2859,
+    "plant": 1466,
+    "engineered": 440,
+    "subsurface": 290
+   },
+   "exchanging_pairs": 24821,
+   "strata": 6,
+   "mh_cross_genus": 5.992945303507038,
+   "mh_ci": [
+    4.814638455916144,
+    7.194500410604508
+   ],
+   "habitat_pairs_cross_order": {
+    "gut|gut": {
+     "observed": 3021,
+     "expected": 74.34075344036782,
+     "ratio": 40.637199116138696,
+     "ci": [
+      35.47443168914352,
+      46.145581164146655
+     ]
+    },
+    "engineered|engineered": {
+     "observed": 72,
+     "expected": 6.872899685370653,
+     "ratio": 10.475927671875668,
+     "ci": [
+      6.147969381031461,
+      17.53876605919378
+     ]
+    },
+    "food|engineered": {
+     "observed": 37,
+     "expected": 10.520101879203992,
+     "ratio": 3.5170762056155698,
+     "ci": [
+      1.27753280232299,
+      7.197580261553472
+     ]
+    },
+    "host_other|host_other": {
+     "observed": 105,
+     "expected": 3.8338160861664585,
+     "ratio": 27.387855243988106,
+     "ci": [
+      9.486391099315117,
+      45.989253262611726
+     ]
+    },
+    "gut|host_other": {
+     "observed": 390,
+     "expected": 29.90903636560698,
+     "ratio": 13.039537457263888,
+     "ci": [
+      7.584955172138992,
+      19.8960451498162
+     ]
+    },
+    "food|food": {
+     "observed": 13,
+     "expected": 5.353753417929208,
+     "ratio": 2.4282029793274087,
+     "ci": [
+      0.19331130422761691,
+      5.180495963925214
+     ]
+    },
+    "marine|marine": {
+     "observed": 125,
+     "expected": 189.0050419330111,
+     "ratio": 0.6613580183977507,
+     "ci": [
+      0.33519355025500136,
+      1.0909575375093195
+     ]
+    },
+    "soil|soil": {
+     "observed": 53,
+     "expected": 346.34834045600405,
+     "ratio": 0.15302513050941696,
+     "ci": [
+      0.07188139478614369,
+      0.2772371901050018
+     ]
+    },
+    "plant|plant": {
+     "observed": 7,
+     "expected": 97.55139023701472,
+     "ratio": 0.07175705013524178,
+     "ci": [
+      0.0,
+      0.18945055476544442
+     ]
+    },
+    "freshwater|freshwater": {
+     "observed": 8,
+     "expected": 53.662769329308446,
+     "ratio": 0.14907914928704064,
+     "ci": [
+      0.0,
+      0.4441915890996822
+     ]
+    },
+    "sediment|sediment": {
+     "observed": 3,
+     "expected": 17.762648641306754,
+     "ratio": 0.1688937309171082,
+     "ci": [
+      0.0,
+      0.48840232339675066
+     ]
+    }
+   }
+  },
+  "isolates|lineage|all": {
+   "genomes": 14881,
+   "habitats": {
+    "extreme": 939,
+    "sediment": 808,
+    "marine": 2656,
+    "gut": 1691,
+    "soil": 3161,
+    "host_other": 1340,
+    "food": 425,
+    "freshwater": 1294,
+    "subsurface": 324,
+    "plant": 1729,
+    "engineered": 514
+   },
+   "exchanging_pairs": 41593,
+   "strata": 1308,
+   "mh_cross_genus": 3.6446702661904995,
+   "mh_ci": [
+    3.2072358759769,
+    4.318906332138067
+   ],
+   "habitat_pairs_cross_order": {
+    "gut|gut": {
+     "observed": 3244,
+     "expected": 1031.105106043148,
+     "ratio": 3.14613901239303,
+     "ci": [
+      2.7496330877690838,
+      3.669584895094319
+     ]
+    },
+    "engineered|engineered": {
+     "observed": 163,
+     "expected": 17.265127323765135,
+     "ratio": 9.440996115657569,
+     "ci": [
+      5.677643143719072,
+      15.566751892107463
+     ]
+    },
+    "food|engineered": {
+     "observed": 117,
+     "expected": 31.169565512263347,
+     "ratio": 3.753661563038713,
+     "ci": [
+      1.710132422477573,
+      6.325213290124897
+     ]
+    },
+    "host_other|host_other": {
+     "observed": 905,
+     "expected": 71.44487730357694,
+     "ratio": 12.667108324009822,
+     "ci": [
+      8.728174576734201,
+      16.580952612544365
+     ]
+    },
+    "gut|host_other": {
+     "observed": 1219,
+     "expected": 423.2757047979685,
+     "ratio": 2.879919603658411,
+     "ci": [
+      2.1109239293741595,
+      3.650061324030352
+     ]
+    },
+    "food|food": {
+     "observed": 34,
+     "expected": 10.968086637601237,
+     "ratio": 3.0999025740223303,
+     "ci": [
+      0.942460744880859,
+      6.746269853652543
+     ]
+    },
+    "marine|marine": {
+     "observed": 254,
+     "expected": 213.312553642875,
+     "ratio": 1.1907409838862244,
+     "ci": [
+      0.6696815400572471,
+      1.7847030796217354
+     ]
+    },
+    "soil|soil": {
+     "observed": 78,
+     "expected": 281.6843904732458,
+     "ratio": 0.276905652702145,
+     "ci": [
+      0.15689809144372954,
+      0.44631167180389314
+     ]
+    },
+    "plant|plant": {
+     "observed": 9,
+     "expected": 92.6389171949793,
+     "ratio": 0.097151394602956,
+     "ci": [
+      0.011311500099197624,
+      0.26232878561824513
+     ]
+    },
+    "freshwater|freshwater": {
+     "observed": 9,
+     "expected": 55.19962914666651,
+     "ratio": 0.1630445736526023,
+     "ci": [
+      0.015992324606565536,
+      0.4632762859823981
+     ]
+    },
+    "sediment|sediment": {
+     "observed": 7,
+     "expected": 24.35760962259583,
+     "ratio": 0.2873845220635406,
+     "ci": [
+      0.0,
+      0.6447633293135523
+     ]
+    }
+   }
+  },
+  "isolates|lineage|no pathogens": {
+   "genomes": 12216,
+   "habitats": {
+    "extreme": 908,
+    "sediment": 733,
+    "marine": 2242,
+    "gut": 1374,
+    "host_other": 370,
+    "freshwater": 1187,
+    "food": 347,
+    "soil": 2859,
+    "plant": 1466,
+    "engineered": 440,
+    "subsurface": 290
+   },
+   "exchanging_pairs": 24821,
+   "strata": 1273,
+   "mh_cross_genus": 4.1564613382249584,
+   "mh_ci": [
+    3.4516526585774434,
+    4.9386960433617775
+   ],
+   "habitat_pairs_cross_order": {
+    "gut|gut": {
+     "observed": 3021,
+     "expected": 912.1063216976581,
+     "ratio": 3.312113871085953,
+     "ci": [
+      2.88426079340829,
+      3.976172283310791
+     ]
+    },
+    "engineered|engineered": {
+     "observed": 72,
+     "expected": 11.82274672402269,
+     "ratio": 6.089955378448808,
+     "ci": [
+      3.3031227688337284,
+      11.566339697169763
+     ]
+    },
+    "food|engineered": {
+     "observed": 37,
+     "expected": 17.223681222953847,
+     "ratio": 2.1482051090617276,
+     "ci": [
+      0.7491446480758016,
+      4.39353374200174
+     ]
+    },
+    "host_other|host_other": {
+     "observed": 105,
+     "expected": 7.272318032705581,
+     "ratio": 14.438312451103844,
+     "ci": [
+      5.498879909840844,
+      25.117353323771592
+     ]
+    },
+    "gut|host_other": {
+     "observed": 390,
+     "expected": 162.03058980066248,
+     "ratio": 2.406952912285242,
+     "ci": [
+      1.3220120763447578,
+      4.208375692025541
+     ]
+    },
+    "food|food": {
+     "observed": 13,
+     "expected": 5.134130436015186,
+     "ratio": 2.5320743526122502,
+     "ci": [
+      0.2235625824900958,
+      5.602419623001361
+     ]
+    },
+    "marine|marine": {
+     "observed": 125,
+     "expected": 109.63834272617504,
+     "ratio": 1.140112089364495,
+     "ci": [
+      0.5384979775561621,
+      1.8061475366207689
+     ]
+    },
+    "soil|soil": {
+     "observed": 53,
+     "expected": 160.5991097637666,
+     "ratio": 0.33001428263183025,
+     "ci": [
+      0.1527894701927749,
+      0.574265632292223
+     ]
+    },
+    "plant|plant": {
+     "observed": 7,
+     "expected": 45.953355241452705,
+     "ratio": 0.15232837652919795,
+     "ci": [
+      0.0,
+      0.40545646944397695
+     ]
+    },
+    "freshwater|freshwater": {
+     "observed": 8,
+     "expected": 31.086838556413788,
+     "ratio": 0.2573436338816593,
+     "ci": [
+      0.0,
+      0.7335472006952036
+     ]
+    },
+    "sediment|sediment": {
+     "observed": 3,
+     "expected": 16.000837617617226,
+     "ratio": 0.18749018468239081,
+     "ci": [
+      0.0,
+      0.5988788542896595
+     ]
+    }
+   }
+  }
+ },
  "recall_habitat": {
   "universe": 4014,
   "aif_pairs": 7192,

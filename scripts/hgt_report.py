@@ -365,6 +365,32 @@ def amr_routes(N):
                 "cross_phylum_share_complete": a["xphylum_complete"] / a["shared_complete"]}
 
 
+def sampling(N):
+    """Section 7.6: the habitat effect with lineage strata and without pathogen lineages and clinical isolates"""
+    S = json.load(open(os.path.join(RES, "sampling_controls.json")))
+    cols = [("gut|gut", "gut"), ("host_other|host_other", "host"), ("engineered|engineered", "eng."),
+            ("food|engineered", "food\\(mueng."), ("marine|marine", "marine"), ("soil|soil", "soil"),
+            ("plant|plant", "plant"), ("freshwater|freshwater", "fresh.")]
+    rows = []
+    for tier, tl in (("complete", "complete"), ("isolates", "isolates")):
+        for strata, sl in (("rank", "rank strata"), ("lineage", "lineage strata")):
+            for ex, el in (("all", ""), ("no pathogens", "\\h'0.8m'no pathogens")):
+                v = S[f"{tier}|{strata}|{ex}"]
+                lab = el if el else f"{tl}, {sl.split()[0]}"
+                h = v["habitat_pairs_cross_order_all"]
+                cells = []
+                for k, _ in cols:
+                    x = h.get(k)
+                    cells.append(f"{x['ratio']:.2f}" if x and x["expected"] >= 2 else "\\(em")
+                ci = v["mh_ci"]
+                rows.append(f"{lab}@{v['genomes']:,}@{v['mh_cross_genus']:.2f} ({ci[0]:.2f}\\(en{ci[1]:.2f})@" +
+                            "@".join(cells))
+    tbl("tab_full_sampling.tbl", ["c c c c s s s s s s s", "c c c c c c c c c c c"], "l n c n n n n n n n n",
+        ["set, strata@genomes@MH odds ratio@habitat pairs between orders: obs. / exp.",
+         "@@(95% CI)@" + "@".join(l for _, l in cols)], rows)
+    N["sampling"] = {k: {kk: vv for kk, vv in v.items() if kk != "habitat_pairs_cross_order_all"} for k, v in S.items()}
+
+
 def heatmap(M, name):
     """observed / expected exchanging pairs for every pair of habitats (log colour), observed counts printed"""
     n = len(HABS)
@@ -573,6 +599,8 @@ def main():
         full_atlas(G, N, A)
     if os.path.exists(os.path.join(RES, "amr", "routes.json")):
         amr_routes(N)
+    if os.path.exists(os.path.join(RES, "sampling_controls.json")):   # lineage strata, no pathogens (hgt_sampling.py)
+        sampling(N)
     if os.path.exists(os.path.join(RES, "recall_habitat.json")):   # habitat effect from alignment (hgt_recall_habitat.py)
         N["recall_habitat"] = json.load(open(os.path.join(RES, "recall_habitat.json")))
     json.dump(N, open(os.path.join(GEN, "numbers.json"), "w"), indent=1, default=float)

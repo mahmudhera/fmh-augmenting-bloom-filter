@@ -53,8 +53,8 @@ genes (1.9), and few housekeeping genes (ribosome 0.21). Resistance genes make u
 across phyla. At a fixed taxonomic distance, genomes from the same habitat are twice as likely to share DNA
 (Mantel\(enHaenszel odds ratio 2.0, 95% CI 1.5\(en2.5), and the effect is concentrated in one connected group of
 habitats: gut, other host sites, food and engineered systems such as wastewater. Between orders, gut genomes share
-DNA 14 times more often than expected, engineered-system genomes 20 times, and food with
-engineered systems 20 times, while soil, plant and freshwater genomes exchange 5 to 17 times less than expected.
+DNA 14 times the expected rate and engineered-system genomes 20 times, while soil, plant and freshwater
+genomes exchange 5 to 17 times less; within the same lineages and without pathogens the contrast shrinks but holds.
 Recent exchange between distant lineages is, in the sequenced record, mainly a feature of human-associated and
 human-made habitats.
 .sp 0.3v
@@ -394,8 +394,9 @@ freshwater@0.29@0.04@0.06
 \f[B]What is sequenced.\f[R] Complete genomes over-represent pathogens and model organisms. The 1,016
 human-associated and engineered complete genomes are taxonomically varied (largest families Mycobacteriaceae 87,
 Enterobacteriaceae 41, Campylobacteraceae 38, Streptococcaceae 32, Lactobacillaceae 31), and the comparison within
-taxonomic strata removes the effect of composition on the expected counts. It does not remove the possibility that
-sequenced human-associated isolates were selected for mobile elements (for example, resistant clinical isolates). Natural environments are also more diverse, so a transfer partner is less likely to have been sequenced.
+taxonomic strata removes the effect of composition on the expected counts. Sequenced human-associated isolates may
+have been selected for mobile elements (for example, resistant clinical isolates); Section 7.6 removes pathogen
+lineages and clinical isolates, and the effect remains. Natural environments are also more diverse, so a transfer partner is less likely to have been sequenced.
 .IP \(bu 0.2i
 \f[B]Habitats.\f[R] Labels come from free text. Half the complete genomes have none, and the classes are broad.
 .IP \(bu 0.2i
@@ -659,6 +660,47 @@ annotated shared genes.
 .so gen/tab_full_content.tbl
 .ps \n(PS
 .vs \n(VSp
+.H2 "Lineage and selection"
+.LP
+Two objections to the habitat effect remain. Pairs within one order in the gut may be closer relatives than pairs
+within one order in soil, or belong to lineages that exchange a lot wherever they live. And pathogens and clinical
+isolates are sequenced because they carry resistance and mobile elements; many host and engineered-system isolates
+are such strains. Table 18 repeats the analysis with each lowest common taxon as its own stratum (Enterobacterales,
+Bacilli, and so on: 916 strata among complete genomes, 1,308 among isolates), so that habitats are compared within
+the same lineages, and without the lineages of the priority pathogens (order Enterobacterales; families
+Moraxellaceae, Pseudomonadaceae, Staphylococcaceae, Enterococcaceae, Streptococcaceae, Campylobacteraceae,
+Helicobacteraceae, Neisseriaceae, Pasteurellaceae, Mycobacteriaceae, Peptostreptococcaceae, Vibrionaceae and
+Listeriaceae) and every isolate with a clinical isolation source (\f[CR]bench_real/hgt_sampling.py\f[R]).
+.br
+.ne 2.4i
+.TC 18
+The habitat effect within lineages and without pathogens. Rank strata: pairs grouped by the rank of their lowest
+common taxon (Sections 6 and 7.4); lineage strata: by the taxon itself. No pathogens: without the lineages of the
+priority pathogens and isolates with a clinical source. Odds ratio between genera; habitat pairs between orders
+(host: other host sites; eng.: engineered systems; fresh.: freshwater; \(em: fewer than two expected).
+.TCE
+.ps 7
+.vs 8.8p
+.so gen/tab_full_sampling.tbl
+.ps \n(PS
+.vs \n(VSp
+.LP
+The odds ratio holds under both controls and rises without pathogens: among isolates it is 4.8, 3.6 within
+lineages, 6.0 without pathogens and 4.2 (3.5\(en4.9) with both. The habitat pairs shrink but keep their order. With
+both controls, gut isolates exchange 3.3 times the expected rate between orders (2.9\(en4.0), engineered-system
+isolates 6.1 times (3.3\(en11.6) and isolates from other host sites 14 times (5.5\(en25), while soil isolates
+exchange 0.33 times (0.15\(en0.57) and plant, freshwater and sediment isolates 0.15\(en0.26 times, all with intervals
+below 1. Most of the gut excess was lineage: within the same lineages it falls from 28 to 3.2 times. Lineage strata
+are conservative, since a lineage found in one habitat only is compared with itself. The link between food and
+engineered systems (20 times among complete genomes, 6.4 among isolates) goes mostly with the pathogens: without
+them it is 0.6\(en3.5 times, and within lineages its interval includes 1. It was largely Enterobacterales in food
+and wastewater.
+.LP
+Diversity is the last objection. Soils hold the richest communities per sample [2], so any given pair of soil
+genomes is less likely to have met. Engineered systems are also species-rich (80,557 full-length 16S rRNA variants
+from 740 wastewater plants [3]; about 10\u9\d phylotypes estimated across the world's plants [4]), yet their isolates
+exchange 6 times the expected rate with both controls, against 0.26 times for freshwater isolates: richness alone
+does not explain the order of the habitats.
 .H1 "Where pathogens' resistance genes are shared"
 .LP
 The atlas holds one genome per species, and the representatives of pathogens are reference strains (\f[I]E. coli\f[R]
@@ -693,7 +735,7 @@ assemblies of isolates) are the main partner set; all isolate genomes give an up
 (Section 7.5).
 .br
 .ne 2.6i
-.TC 18
+.TC 19
 Resistance genes of gut isolates with a partner in another genus (\(>= 1 kb at \(>= 99%), against random 5 kb
 windows of the same genomes. Isolate genome: any isolate representative; complete genome: closed assemblies only.
 .TCE
@@ -704,7 +746,7 @@ windows of the same genomes. Isolate genome: any isolate representative; complet
 .vs \n(VSp
 .LP
 \f[B]Extent.\f[R] 70% of the pathogens' resistance genes (20,758 of 29,775) have a complete-genome partner in another
-genus, against 0.76% of their random windows: 92 times as often (Table 18). The share is highest for
+genus, against 0.76% of their random windows: 92 times as often (Table 19). The share is highest for
 \f[I]Salmonella\f[R] (86%), \f[I]E. coli\f[R] and \f[I]E. faecium\f[R] (74%) and \f[I]K. pneumoniae\f[R] (68%), and
 lowest for \f[I]Campylobacter\f[R] (31%) and \f[I]C. difficile\f[R] (26%). Their intrinsic chromosomal
 \(*b-lactamases (the \f[I]blaOXA\f[R] of \f[I]Campylobacter\f[R], 467 copies; \f[I]blaCDD\f[R] and \f[I]blaAHM\f[R] of
@@ -713,7 +755,7 @@ lowest for \f[I]Campylobacter\f[R] (31%) and \f[I]C. difficile\f[R] (26%). Their
 another phylum.
 .br
 .ne 2.6i
-.TC 19
+.TC 20
 Gene families of the pathogens with the most copies shared with a complete genome of another genus. Copies: genes
 in the 5,941 pathogen genomes; other phylum: share of the shared copies with a complete-genome partner in another
 phylum. MLS: lincosamide, macrolide, streptogramin.
@@ -725,7 +767,7 @@ phylum. MLS: lincosamide, macrolide, streptogramin.
 .vs \n(VSp
 .LP
 \f[B]What is shared.\f[R] The families shared most are those of the Gram-negative resistance islands and plasmids
-(Table 19). \f[I]blaTEM\f[R] is shared with complete genomes of 93 genera. The \f[I]sul2\f[R]\(en\f[I]aph(3'')-Ib\f[R]\(en
+(Table 20). \f[I]blaTEM\f[R] is shared with complete genomes of 93 genera. The \f[I]sul2\f[R]\(en\f[I]aph(3'')-Ib\f[R]\(en
 \f[I]aph(6)-Id\f[R] cluster is shared with 52\(en63 genera, and 88\(en98% of its copies also with another phylum,
 mostly \f[I]Corynebacterium\f[R] (Actinomycetota). Gram-positive genes cross phyla the other way: every
 \f[I]tet(O)\f[R] of \f[I]Campylobacter\f[R] (182 copies) is shared with gut Bacillota (\f[I]Sellimonas\f[R],
@@ -745,7 +787,7 @@ and \f[I]Thauera\f[R] (8; 47), genera of engineered systems: 5 of their 8 partne
 come from bioreactors, activated sludge or a wastewater plant.
 .br
 .ne 2.6i
-.TC 20
+.TC 21
 Habitats of the partners against isolate representatives of the same phyla (observed over expected, 95% bootstrap
 interval over partners). Partners of the pathogens' resistance genes, and of their random windows; \(em: fewer than
 five partners.
@@ -759,7 +801,7 @@ five partners.
 \f[B]Habitats.\f[R] Against isolate representatives of the same phyla, complete-genome partners from engineered
 systems (wastewater, sludge, bioreactors) are 3.8 times as frequent as expected (2.6\(en5.1), from the gut 3.1
 times and from other host sites 2.0 times, while soil (0.52), freshwater (0.51), plant (0.36) and marine (0.32)
-genomes are depleted (Table 20). Partners of random windows of the same genomes follow the same pattern, less
+genomes are depleted (Table 21). Partners of random windows of the same genomes follow the same pattern, less
 strongly toward engineered systems and the gut (1.7 each, isolate partners) and without the marine deficit (1.19).
 Resistance genes thus move along the ecology of transfer in general (Section 6), with engineered systems the most
 enriched habitat outside hosts. Only 38% of the partners have a habitat label.
@@ -788,6 +830,7 @@ HGT_PARTNERS=complete /usr/bin/python3 -I bench_real/hgt_analyze.py complete
 /usr/bin/python3 -I bench_real/hgt_validate.py blast_truth complete     #   blast, adjudicate
 /usr/bin/python3 -I bench_real/hgt_mm2time.py all part000 part016 part032 part048
 /usr/bin/python3 -I bench_real/hgt_recall_habitat.py prepare   # then: map, pairs, compare
+/usr/bin/python3 -I bench_real/hgt_sampling.py                  # Section 7.6
 # full atlas (Section 7); P="/usr/bin/python3 -I", T=all_flankcontig_reciprocal
 HGT_GZ=1 $P bench_real/hgt_atlas.py windows all 128
 HGT_NCAND=128 HGT_DELETE=1 $P bench_real/hgt_atlas.py search all
@@ -819,4 +862,16 @@ Results are in \f[CR]results_hgt/\f[R]; windows, hits and validation files in \f
 .RF 1
 C. S. Smillie, M. B. Smith, J. Friedman, O. X. Cordero, L. A. David, E. J. Alm. Ecology drives a global network of
 gene exchange connecting the human microbiome. \f[I]Nature\f[R] 480, 241\(en244, 2011.
+.RE
+.RF 2
+K. E. Walters, J. B. H. Martiny. Alpha-, beta-, and gamma-diversity of bacteria varies across habitats.
+\f[I]PLoS ONE\f[R] 15, e0233872, 2020.
+.RE
+.RF 3
+M. K. D. Dueholm et al. MiDAS 4: a global catalogue of full-length 16S rRNA gene sequences and taxonomy for studies
+of bacterial communities in wastewater treatment plants. \f[I]Nature Communications\f[R] 13, 1908, 2022.
+.RE
+.RF 4
+L. Wu et al. Global diversity and biogeography of bacterial communities in wastewater treatment plants.
+\f[I]Nature Microbiology\f[R] 4, 1183\(en1195, 2019.
 .RE

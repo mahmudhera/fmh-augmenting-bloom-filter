@@ -27,12 +27,13 @@
 \h'0.45i'7.3\h'|1.05i'What moves11
 \h'0.45i'7.4\h'|1.05i'Ecology: isolates and MAGs12
 \h'0.45i'7.5\h'|1.05i'What MAGs share13
+\h'0.45i'7.6\h'|1.05i'Lineage and selection15
 .sp 0.25v
-\f[B]8.	Where pathogens' resistance genes are shared\f[]15
+\f[B]8.	Where pathogens' resistance genes are shared\f[]16
 .sp 0.25v
-\f[B]9.	Reproduction\f[]17
+\f[B]9.	Reproduction\f[]18
 .sp 0.25v
-\f[B]	References\f[]18
+\f[B]	References\f[]19
 .lc
 .ps \n(PS
 .vs \n(VSp

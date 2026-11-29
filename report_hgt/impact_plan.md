@@ -35,7 +35,7 @@ competitors.
 
 | # | Step | Effort | What it buys | Status |
 |---|---|---|---|---|
-| 1 | Sampling-effort / diversity control of the habitat result (within-study pairs; excluding pathogen and clinical isolates; diversity normalisation, e.g. engineered vs soil) | 0.5-1 day | decides whether "human-made habitats are the hubs of recent exchange" is a headline or a caveat | in progress |
+| 1 | Sampling-effort / diversity control of the habitat result (within-study pairs; excluding pathogen and clinical isolates; diversity normalisation, e.g. engineered vs soil) | 0.5-1 day | decides whether "human-made habitats are the hubs of recent exchange" is a headline or a caveat | **done**: survives (see log); report Section 7.6, Table 18 |
 | 2 | Head-to-head with LexicMap on atlas windows (GTDB index on disk from the gut benchmark, data/compare/lexicmap) | ~1 day | methods claim against the newest competitor (needed for Nature Methods / Nature Biotechnology) | todo |
 | 3 | Release: atlas tables + simple browser; package aif | 1-2 days | citations, reuse; resource value | todo |
 | 4 | Barriers to exchange (GC difference, cell envelope, defence systems) | 1-1.5 days (+2-6 days compute if defence systems are called on all genomes) | possible new biology; uncertain | todo |
@@ -47,6 +47,28 @@ Decision rule after step 1:
   atlas as resource, MAG artifact and resistance genes as supporting results.
 - it does not -> methods paper (Nature Methods level after step 2, Genome Biology without): aif + atlas showcase,
   MAG artifact as a methods finding.
+
+## Step 1 outcome (2026-11-29): biology-paper direction
+
+`bench_real/hgt_sampling.py`, `results_hgt/sampling_controls.json`. Within-study pairs were too few (only 1,035 of
+14,881 isolates carry a non-umbrella BioProject), so the controls are lineage strata (each lowest common taxon its own
+stratum) and removal of priority-pathogen lineages and clinical isolates; diversity argued from literature richness.
+
+| | rank strata, all | lineage strata, no pathogens |
+|---|---|---|
+| MH odds ratio, isolates | 4.77 (4.04-5.63) | 4.16 (3.45-4.94) |
+| MH odds ratio, complete | 2.00 | 2.30 (1.73-3.23) |
+| gut, between orders (isolates) | 27.8 | 3.3 (2.9-4.0) |
+| engineered | 13.3 | 6.1 (3.3-11.6) |
+| other host sites | 12.9 | 14.4 (5.5-25.1) |
+| soil | 0.16 | 0.33 (0.15-0.57) |
+| plant / freshwater / sediment | 0.05 / 0.11 / 0.27 | 0.15 / 0.26 / 0.19 (upper bounds < 1) |
+| food x engineered | 20.4 (complete) | 0.6-3.5, n.s. within lineages |
+
+Survives -> biology paper. Revised headline: recent exchange is concentrated in host-associated and engineered
+habitats (3-14x within lineages, without pathogens) and depleted in soil, plant, freshwater and sediment (0.15-0.33x).
+Drop the food-engineered claim (pathogen-driven). Lineage strata are conservative (single-habitat lineages give no
+contrast). Remaining open: richness is argued from literature, not measured; habitat labels for half the genomes.
 
 ## Done (impact items from the first assessment)
 
@@ -60,3 +82,4 @@ Decision rule after step 1:
 ## Log
 
 - 2026-11-29: plan written; step 1 started.
+- 2026-11-29: step 1 done: habitat effect survives lineage strata and pathogen removal; report Section 7.6 (21 pages).
