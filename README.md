@@ -11,7 +11,7 @@ Seven detailed reports:
 3. **Real genomes**: [`aif_real_genomes_report.pdf`](aif_real_genomes_report.pdf). 240 real assemblies and MAGs from the skani paper's data sets, with MUMmer ground truth; the v1.2/v1.3 speed work; v1.4 calibrated confidence intervals; an analysis of the AF model; the database mode (v1.5) against 2,005 genomes and (v1.6) all 199,923 GTDB species representatives; a Pareto sweep of sketch sizes; identity maps; contamination screening; comparisons with Kraken2, CheckM2 and GUNC; a v1.7 addendum (AF near the local identity, refitted intervals).
 4. **Viral clustering**: [`aif_viral_clustering_report.pdf`](aif_viral_clustering_report.pdf) (8 pages). vOTU clustering (95% ANI over 85% AF) of 2 x 10,000 phage genomes/contigs (INPHARED, Gut Phage Database) against BLAST/CheckV truth, vs skani and vclust.
 5. **Human gut catalogue**: [`aif_uhgg_contamination_report.pdf`](aif_uhgg_contamination_report.pdf). All 286,621 UHGG v3.0 genomes (276,463 MAGs, 10,158 isolates) screened contig by contig against GTDB R232: cross-genus shared sequence (mostly transferred DNA) and core-anchored contamination, checked against isolates, CheckM2, Kraken2 and recurrence in other strains. Also: a seven-tool benchmark on the screen's contigs against MUMmer (minimap2, LexicMap, sourmash, skani, Kraken2, CAT), with each tool's cost projected to the whole catalogue, and the v1.7 AF fix and interval tables that it led to.
-6. **Recent-HGT atlas** (biological application): [`aif_hgt_atlas_report.pdf`](aif_hgt_atlas_report.pdf) (21 pages). DNA shared at >= 99% identity over >= 1 kb between species, the criterion of Smillie et al. (2011, 2,235 genomes), across all 199,923 GTDB R232 representatives: validation against BLAST and MUMmer on the 10,296 complete genomes, a contamination control calibrated on complete genomes, what moves, habitat versus phylogeny in isolates and MAGs, what MAGs share (sample provenance and gene content), and where the resistance genes of 5,941 gut pathogen isolates are shared.
+6. **Recent-HGT atlas** (biological application): [`aif_hgt_atlas_report.pdf`](aif_hgt_atlas_report.pdf) (23 pages). DNA shared at >= 99% identity over >= 1 kb between species, the criterion of Smillie et al. (2011, 2,235 genomes), across all 199,923 GTDB R232 representatives: validation against BLAST and MUMmer on the 10,296 complete genomes, a contamination control calibrated on complete genomes, what moves, habitat versus phylogeny in isolates and MAGs, what MAGs share (sample provenance and gene content), where the resistance genes of 5,941 gut pathogen isolates are shared, and what a genome catalogue loses (120 metagenomes, binned against unbinned contigs).
 
 ## Real genomes (skani paper data; 35,362 contigs >= 500 bp; MUMmer truth; no aif tuning on these data)
 
@@ -264,6 +264,15 @@ genome pair when it has a run of called windows of >= 1 kb.
   ribosomal genes, while MAG pairs from one study or from other studies of the same habitat carry 3% and 1.8-2.1%
   (background 4.0%), as fragments of co-occurring organisms would. With all controls and the mobile-gene filter, MAGs
   give an odds ratio of 2.7 (2.1-3.6), still rising with distance: MAG-based transfer ecology is an upper bound.
+- **What a catalogue loses.** 120 SPIRE metagenome assemblies (15 per habitat class, 72 studies, 52.6 Gbp) taken with
+  every MetaBAT2 bin (`hgt_unbinned.py`). Contigs >= 1 kb of one sample labelled binned (13.7 Gbp, 1.60 M) or unbinned
+  (14.1 Gbp, 7.64 M) and searched against all representatives. A contig carries a multi-family block when two families
+  each align over >= 60% of one 5 kb window, so the two alignments must overlap over ~1 kb (a chimeric join does not
+  qualify; requiring the overlap removes 43% of blocks on binned contigs but 13% on unbinned ones). Length-matched,
+  unbinned contigs carry such blocks 3.3x as often (2.5-4.2): 2.6x at 2-5 kb, 5.8x at 5-10 kb, 1.4x above 50 kb. Their
+  shared DNA is 4.6% mobile-element genes against 1.7% in background windows, ribosomal genes are depleted threefold
+  (1.3% vs 4.0%) and resistance genes six times as frequent - the signature of isolate transfer, not of conserved
+  sequence. Binning preferentially discards the DNA that moves, so the atlas undercounts it.
 - **Resistance genes of pathogens.** The 10,158 isolates of the gut catalogue (UHGG v3), 5,941 of priority pathogens,
   queried against all representatives (`hgt_amr.py`): resistance genes called against NCBI's AMRFinderPlus database
   with DIAMOND (>= 90%/90%; 92% precision against MGnify's AMRFinderPlus calls), 5 kb windows around them searched with
@@ -386,6 +395,7 @@ bench_real/                    real genomes: select_datasets.py, select_tune.py,
                                hgt_recall_habitat.py (habitat effect recomputed from alignment),
                                hgt_sampling.py (habitat effect within lineages, without pathogens),
                                hgt_lexicmap.py (aif against LexicMap, SSD and hard drive),
+                               hgt_unbinned.py (binned vs unbinned metagenome contigs, SPIRE),
                                hgt_amr.py (resistance genes of gut pathogen isolates and their partners)
 results/, results_real/,       committed summaries: evaluations (JSON), predictions, truth, timings, tuning tables
 results_viral/, results_uhgg/  (the full UHGG flagged-contig lists, 54-57 MB, are not committed; `uhgg_summary.py stats` rewrites them)
@@ -463,6 +473,7 @@ $P bench_real/hgt_mm2time.py all part000 part016 part032 part048   # minimap2 co
 for s in prepare map pairs compare; do $P bench_real/hgt_recall_habitat.py $s; done   # recall by habitat
 $P bench_real/hgt_sampling.py                                       # lineage strata, no pathogens (Section 7.6)
 $P bench_real/hgt_lexicmap.py run aif; $P bench_real/hgt_lexicmap.py run lexicmap   # needs ~505 GiB on an SSD
+for s in select fetch split search analyze annotate; do $P bench_real/hgt_unbinned.py $s; done   # Section 8 (SPIRE)
 for s in select proteins diamond validate windows search analyze; do $P bench_real/hgt_amr.py $s; done   # Section 8
 $P scripts/hgt_report.py && report_hgt/build.sh
 ```

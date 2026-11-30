@@ -1,0 +1,274 @@
+{
+ "samples": 120,
+ "contigs": 9242787,
+ "length_bins": [
+  [
+   1000,
+   2000
+  ],
+  [
+   2000,
+   5000
+  ],
+  [
+   5000,
+   10000
+  ],
+  [
+   10000,
+   20000
+  ],
+  [
+   20000,
+   50000
+  ],
+  [
+   50000,
+   1000000000
+  ]
+ ],
+ "mh_unbinned_over_binned_multi_family": 3.336975810737368,
+ "mh_ci": [
+  2.4735539618492464,
+  4.1606164291020615
+ ],
+ "mh_whole_contig_test": 2.4364163757850967,
+ "mh_same_window_test": 2.5251516665577762,
+ "overlap_fraction": 0.6,
+ "by_habitat": {
+  "engineered": {
+   "unbinned": {
+    "contigs": 1027081,
+    "Mbp": 1686.661899,
+    "any_match": 0.2854945228273135,
+    "close_relative": 0.49396201468043904,
+    "multi_genus": 0.013907374394035135,
+    "multi_family": 0.009041156442383805,
+    "multi_order": 0.0074054529292236935
+   },
+   "binned": {
+    "contigs": 220281,
+    "Mbp": 1609.65773,
+    "any_match": 0.3738770025558264,
+    "close_relative": 0.569858498917292,
+    "multi_genus": 0.012443197552217395,
+    "multi_family": 0.008389284595584731,
+    "multi_order": 0.006727770438666975
+   }
+  },
+  "freshwater": {
+   "unbinned": {
+    "contigs": 892527,
+    "Mbp": 1558.406738,
+    "any_match": 0.1864279736075211,
+    "close_relative": 0.29393732626576,
+    "multi_genus": 0.002349508754357011,
+    "multi_family": 0.0013422563126941818,
+    "multi_order": 0.0011304980129452666
+   },
+   "binned": {
+    "contigs": 182572,
+    "Mbp": 1400.850462,
+    "any_match": 0.368298534276888,
+    "close_relative": 0.5046885612251605,
+    "multi_genus": 0.004880266415441579,
+    "multi_family": 0.0034616480073614794,
+    "multi_order": 0.0028591459807637536
+   }
+  },
+  "gut": {
+   "unbinned": {
+    "contigs": 733359,
+    "Mbp": 1468.390755,
+    "any_match": 0.24896537712089167,
+    "close_relative": 0.5355398924674,
+    "multi_genus": 0.0192443264485743,
+    "multi_family": 0.01099325159983037,
+    "multi_order": 0.008459703910363138
+   },
+   "binned": {
+    "contigs": 168104,
+    "Mbp": 1674.734414,
+    "any_match": 0.36367367819921004,
+    "close_relative": 0.7138140674820349,
+    "multi_genus": 0.031516204254509114,
+    "multi_family": 0.018417170323133298,
+    "multi_order": 0.01474087469661638
+   }
+  },
+  "host_other": {
+   "unbinned": {
+    "contigs": 481023,
+    "Mbp": 1099.507824,
+    "any_match": 0.21708941152502062,
+    "close_relative": 0.6755061608280685,
+    "multi_genus": 0.005885373464470514,
+    "multi_family": 0.004280460601676011,
+    "multi_order": 0.003557002471815277
+   },
+   "binned": {
+    "contigs": 102373,
+    "Mbp": 940.135639,
+    "any_match": 0.23590204448438554,
+    "close_relative": 0.7605325622966993,
+    "multi_genus": 0.004014730446504449,
+    "multi_family": 0.0031160559913258378,
+    "multi_order": 0.002783937170933742
+   }
+  },
+  "marine": {
+   "unbinned": {
+    "contigs": 1585193,
+    "Mbp": 2670.447835,
+    "any_match": 0.12063199875346409,
+    "close_relative": 0.2659613056580492,
+    "multi_genus": 0.001403614575638424,
+    "multi_family": 0.0009229160108579839,
+    "multi_order": 0.0007999025986110209
+   },
+   "binned": {
+    "contigs": 283524,
+    "Mbp": 2360.161844,
+    "any_match": 0.2515695320325616,
+    "close_relative": 0.4276569179328734,
+    "multi_genus": 0.0032907267109662675,
+    "multi_family": 0.0021867637307600063,
+    "multi_order": 0.001894019553900199
+   }
+  },
+  "plant": {
+   "unbinned": {
+    "contigs": 876710,
+    "Mbp": 1613.659427,
+    "any_match": 0.11608399584811398,
+    "close_relative": 0.30596776585187807,
+    "multi_genus": 0.0009341743564006342,
+    "multi_family": 0.00047450126039397293,
+    "multi_order": 0.00043457927935121077
+   },
+   "binned": {
+    "contigs": 214809,
+    "Mbp": 2204.620339,
+    "any_match": 0.18306961067739247,
+    "close_relative": 0.4011703420247755,
+    "multi_genus": 0.0016293544497670022,
+    "multi_family": 0.0006517417799068009,
+    "multi_order": 0.0005679464082044979
+   }
+  },
+  "sediment": {
+   "unbinned": {
+    "contigs": 1016350,
+    "Mbp": 2264.713327,
+    "any_match": 0.0983066856889851,
+    "close_relative": 0.1800974073891868,
+    "multi_genus": 0.0016854430068381956,
+    "multi_family": 0.0010596743247896887,
+    "multi_order": 0.0009032321542775619
+   },
+   "binned": {
+    "contigs": 203506,
+    "Mbp": 1571.687851,
+    "any_match": 0.25192377620315864,
+    "close_relative": 0.37735005356107437,
+    "multi_genus": 0.0035625485243678317,
+    "multi_family": 0.002481499316973455,
+    "multi_order": 0.0021522706947215316
+   }
+  },
+  "soil": {
+   "unbinned": {
+    "contigs": 1027633,
+    "Mbp": 1732.121824,
+    "any_match": 0.17243023530774118,
+    "close_relative": 0.27492888998309706,
+    "multi_genus": 0.0018819948366780748,
+    "multi_family": 0.0010451201936878243,
+    "multi_order": 0.0009234814374392415
+   },
+   "binned": {
+    "contigs": 227742,
+    "Mbp": 1920.896968,
+    "any_match": 0.34031491775781364,
+    "close_relative": 0.4569951963186413,
+    "multi_genus": 0.006726910275662811,
+    "multi_family": 0.004404106401103003,
+    "multi_order": 0.003991358642674606
+   }
+  }
+ },
+ "by_length": {
+  "1000-2000": {
+   "unbinned": {
+    "contigs": 5999529,
+    "multi_family": 0.0024156896316360832
+   },
+   "binned": {
+    "contigs": 0,
+    "multi_family": null
+   }
+  },
+  "2000-5000": {
+   "unbinned": {
+    "contigs": 1463987,
+    "multi_family": 0.0035471626455699404
+   },
+   "binned": {
+    "contigs": 898477,
+    "multi_family": 0.0013667573015224653
+   }
+  },
+  "5000-10000": {
+   "unbinned": {
+    "contigs": 119609,
+    "multi_family": 0.012005785517812204
+   },
+   "binned": {
+    "contigs": 422444,
+    "multi_family": 0.0020594445654335248
+   }
+  },
+  "10000-20000": {
+   "unbinned": {
+    "contigs": 37081,
+    "multi_family": 0.01715164100213047
+   },
+   "binned": {
+    "contigs": 173096,
+    "multi_family": 0.0032525303877617047
+   }
+  },
+  "20000-50000": {
+   "unbinned": {
+    "contigs": 15625,
+    "multi_family": 0.016448
+   },
+   "binned": {
+    "contigs": 80807,
+    "multi_family": 0.005593574814063138
+   }
+  },
+  "50000-1000000000": {
+   "unbinned": {
+    "contigs": 4045,
+    "multi_family": 0.019283065512978988
+   },
+   "binned": {
+    "contigs": 28087,
+    "multi_family": 0.014099049382276498
+   }
+  }
+ },
+ "atlas_genus_pairs": 77228,
+ "genus_pairs": {
+  "unbinned": {
+   "pairs": 143463,
+   "not_in_atlas": 94188
+  },
+  "binned": {
+   "pairs": 44235,
+   "not_in_atlas": 16150
+  }
+ },
+ "genus_pairs_unbinned_only": 80660
+}

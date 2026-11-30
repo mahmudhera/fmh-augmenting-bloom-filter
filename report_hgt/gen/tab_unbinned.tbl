@@ -1,0 +1,24 @@
+.TS
+center box tab(@);
+c c s c s c
+c c c c c c
+l n n n n c.
+contig length@unbinned contigs@binned contigs@ratio
+@n@with a block (%)@n@with a block (%)@
+_
+1\(en2 kb@5,999,529@0.24@0@0.00@\(em
+2\(en5 kb@1,463,987@0.35@898,477@0.14@2.6
+5\(en10 kb@119,609@1.20@422,444@0.21@5.8
+10\(en20 kb@37,081@1.72@173,096@0.33@5.3
+20\(en50 kb@15,625@1.64@80,807@0.56@2.9
+50 kb +@4,045@1.93@28,087@1.41@1.4
+contigs with a GTDB match (%):@@@@@
+\h'0.4m'gut@733,359@24.9@168,104@36.4@\(em
+\h'0.4m'other host sites@481,023@21.7@102,373@23.6@\(em
+\h'0.4m'engineered@1,027,081@28.5@220,281@37.4@\(em
+\h'0.4m'marine@1,585,193@12.1@283,524@25.2@\(em
+\h'0.4m'freshwater@892,527@18.6@182,572@36.8@\(em
+\h'0.4m'soil@1,027,633@17.2@227,742@34.0@\(em
+\h'0.4m'sediment@1,016,350@9.8@203,506@25.2@\(em
+\h'0.4m'plant@876,710@11.6@214,809@18.3@\(em
+.TE

@@ -1,0 +1,13 @@
+.TS
+center box tab(@);
+c c c c s s s s s s
+c c c c c c c c c c
+l n n n n n n n n n.
+genes of@genes@mobile@share of genes (%)
+@@(%)@transposase@integrase@conjugation@phage@AMR@metal@ribosomal
+_
+shared region, unbinned@75,066@4.58@1.96@1.08@1.30@0.24@2.29@1.81@1.28
+shared region, binned@41,698@2.19@0.69@0.57@0.79@0.15@1.18@1.31@3.30
+background, unbinned@33,686@1.70@0.56@0.41@0.35@0.38@0.41@0.32@3.96
+background, binned@145,406@0.64@0.22@0.16@0.12@0.13@0.78@0.31@4.42
+.TE

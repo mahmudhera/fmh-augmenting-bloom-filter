@@ -65,14 +65,14 @@ symbionts (Patescibacteriota, Nanobdellota) share least. Among 14,881 habitat-la
 stronger than among complete genomes (odds ratio 4.8, 95% CI 4.1\(en5.6), with the same human-associated cluster (gut
 genomes 28 times the expected exchange between orders), and it survives a filter on the content of the shared DNA.
 Among metagenome-assembled genomes the same-habitat excess grows with taxonomic distance. Tracing 59,700 MAGs to
-their source samples shows why: MAGs from one sample share DNA at rates that barely fall with distance, and MAGs from
-other studies of the same habitat share DNA with three times the housekeeping genes of isolate transfers, as
-fragments of co-occurring organisms would. MAG pairs from different habitats look like transfer. Transfer ecology
-from MAGs needs a check of what is shared.
+their source samples shows why: MAGs of one sample share DNA at rates that barely fall with distance, and MAGs from
+other studies of the same habitat share three times the housekeeping genes of isolate transfers, as fragments of
+co-occurring organisms would, while MAG pairs from different habitats look like transfer.
 .sp 0.3v
-Applied to pathogen strains, the search maps where resistance genes are shared: 70% of the resistance genes of
-5,941 gut isolates of priority pathogens have a copy at \(>= 99% in a complete genome of another genus (0.8% of
-random windows), 42% in another phylum, with partners from engineered systems and hosts enriched over soil and water.
+Applied to pathogen strains, it maps where resistance genes are shared: 70% of the resistance genes of 5,941 gut
+isolates of priority pathogens have a copy at \(>= 99% in another genus (0.8% of random windows) and 42% in another
+phylum, most often in genomes from engineered systems and hosts. On 120 metagenomes it also shows what a catalogue
+misses: contigs binning leaves behind carry these blocks 3.3 times as often as binned contigs of equal length.
 .ps \n(PS
 .vs \n(VSp
 .in 0
@@ -117,8 +117,11 @@ cannot pose as transfer. Extent, what moves, and ecology against phylogeny.
 \f[B]The full atlas\f[R] (Section 7): all 199,923 representatives, 80% of them metagenome-assembled, with a test
 against contamination calibrated on the complete genomes, and the ecology retested on 14,881 isolates.
 .IP (4) 0.3i
-\f[B]Resistance genes of pathogens\f[R] (Section 8): the resistance genes of 5,941 gut isolates of priority
+\f[B]Resistance genes of pathogens\f[R] (Section 9): the resistance genes of 5,941 gut isolates of priority
 pathogens, searched against all representatives to find which genera and habitats carry them.
+.IP (5) 0.3i
+\f[B]What a catalogue loses\f[R] (Section 8): 120 metagenome assemblies, with the contigs binning kept compared
+against the contigs it left behind.
 .H1 "Data and method"
 .H2 "Genomes and habitats"
 .LP
@@ -720,6 +723,76 @@ genomes is less likely to have met. Engineered systems are also species-rich (80
 from 740 wastewater plants [3]; about 10\u9\d phylotypes estimated across the world's plants [4]), yet their isolates
 exchange 6 times the expected rate with both controls, against 0.26 times for freshwater isolates: richness alone
 does not explain the order of the habitats.
+.H1 "What a genome catalogue loses"
+.LP
+The atlas is built from binned genomes, one GTDB representative per species. Binning places a contig by its coverage
+and its composition, and mobile elements have both of their own, so the DNA that moves between lineages is also the
+DNA that binning loses. Section 7.5 measured the opposite bias, fragments of co-occurring organisms \f[I]adding\f[R]
+spurious sharing to MAGs; this measures what they lose.
+.LP
+120 metagenome assemblies from SPIRE [5] (15 per habitat class, 72 studies, 52.6 Gbp) were taken with every
+MetaBAT2 bin of any quality. A contig of \(>= 1 kb is \f[I]binned\f[R] when its identifier appears in a bin of its
+own sample and \f[I]unbinned\f[R] otherwise: the two sets come from the same sample, the same sequencing and the same
+assembler, and differ only in whether binning kept them. 13.7 Gbp on 1.60 million binned contigs and 14.1 Gbp on
+7.64 million unbinned ones were cut into 5 kb windows and searched against all 199,923 representatives with the
+atlas's settings (\f[CR]bench_real/hgt_unbinned.py\f[R]). 17.2% of unbinned contigs have any match at \(>= 97% over
+\(>= 500 bp, against 29.6% of binned ones: unbinned sequence is the part of a community that catalogues hold least.
+.LP
+An unbinned contig has no taxonomy of its own, so \(lqbetween genera\(rq cannot be defined as in Section 4. Instead a
+contig carries a \f[I]multi-family block\f[R] when representatives of two different families each align over
+\(>= 60% of one of its 5 kb windows. Two alignments covering 60% of the same window must overlap over \(>= 20% of it,
+about 1 kb, so one region is shared by both families. The overlap is the point: two families on \f[I]different\f[R]
+parts of a contig is also what a chimeric assembly looks like. Requiring it removes 43% of the blocks on binned
+contigs but only 13% of those on unbinned contigs, and raises the ratio below rather than lowering it (2.4 without
+the same-window test, 2.5 with it, 3.3 with the overlap).
+.br
+.ne 2.6i
+.TC 19
+Contigs carrying a multi-family block (two families aligned over \(>= 60% of one 5 kb window), binned against
+unbinned, by contig length; and the share of contigs with any GTDB match (\(>= 97% over \(>= 500 bp) by habitat.
+120 SPIRE metagenomes, 9.24 million contigs of \(>= 1 kb.
+.TCE
+.ps 8
+.vs 9.8p
+.so gen/tab_unbinned.tbl
+.ps \n(PS
+.vs \n(VSp
+.LP
+\f[B]What binning leaves behind carries more transfer.\f[R] Among contigs of the same length, those binning left
+behind carry multi-family blocks 3.3 times as often (2.5\(en4.2, bootstrap over samples; Table 19). The length
+control is necessary: binning has a minimum contig length, so none of the 1.60 million binned contigs is below 2 kb
+while 6.0 million of the unbinned ones are. The enrichment is 2.6-fold between 2 and 5 kb, 5.8-fold between 5 and
+10 kb, and falls to 1.4-fold above 50 kb, where contigs are long enough that binning rarely misses them. Without the
+length control the marginal rates reverse, because every binned contig is long.
+.br
+.ne 2.2i
+.TC 20
+Gene content of the shared regions of Table 19 against background windows of contigs of the same samples and class.
+Mobile: transposases, integrases and recombinases, conjugation, phage.
+.TCE
+.ps 8
+.vs 9.8p
+.so gen/tab_unbinned_content.tbl
+.ps \n(PS
+.vs \n(VSp
+.LP
+\f[B]The blocks are transfer, not conserved sequence.\f[R] Genes on the shared regions of unbinned contigs are 4.6%
+mobile against 1.7% on background windows of unbinned contigs of the same samples, ribosomal genes are depleted
+threefold (1.3% against 4.0%), and resistance genes are six times as frequent (4.1% against 0.7%; Table 20). That is
+the signature of the isolate transfers of Section 7.5 (7.1% mobile, 0.59% ribosomal), not of its co-habitat fragments
+(3.1% mobile, 1.8% ribosomal), whose content approaches the background. The DNA binning loses is also more
+transfer-like than the DNA it keeps: shared regions of unbinned contigs carry twice the mobile genes and a third of
+the ribosomal genes of shared regions on binned contigs. Every habitat shows the enrichment, from 1.9-fold in the gut
+to 20-fold on plants.
+.IP \(bu 0.2i
+\f[B]Reach, not counts.\f[R] A window evaluates 128 candidates and the most widely shared contigs reach that cap, so
+partner counts are censored: the genus pairs implied by unbinned contigs (143,463, of which 94,188 are not among the
+atlas's 77,228) are a lower bound in reach and an overcount in number, since one promiscuous element implies every
+pair among its partners. The contig rates above do not depend on the cap.
+.IP \(bu 0.2i
+\f[B]Scope.\f[R] The samples are those where binning worked (\(>= 10 bins), so the comparison is internal to
+well-binned assemblies. An unbinned contig may be an unbinned piece of a binned organism, and assemblies collapse
+strain variation; neither affects the comparison, which is between contigs of one assembly.
 .H1 "Where pathogens' resistance genes are shared"
 .LP
 The atlas holds one genome per species, and the representatives of pathogens are reference strains (\f[I]E. coli\f[R]
@@ -754,7 +827,7 @@ assemblies of isolates) are the main partner set; all isolate genomes give an up
 (Section 7.5).
 .br
 .ne 2.6i
-.TC 19
+.TC 21
 Resistance genes of gut isolates with a partner in another genus (\(>= 1 kb at \(>= 99%), against random 5 kb
 windows of the same genomes. Isolate genome: any isolate representative; complete genome: closed assemblies only.
 .TCE
@@ -765,7 +838,7 @@ windows of the same genomes. Isolate genome: any isolate representative; complet
 .vs \n(VSp
 .LP
 \f[B]Extent.\f[R] 70% of the pathogens' resistance genes (20,758 of 29,775) have a complete-genome partner in another
-genus, against 0.76% of their random windows: 92 times as often (Table 19). The share is highest for
+genus, against 0.76% of their random windows: 92 times as often (Table 21). The share is highest for
 \f[I]Salmonella\f[R] (86%), \f[I]E. coli\f[R] and \f[I]E. faecium\f[R] (74%) and \f[I]K. pneumoniae\f[R] (68%), and
 lowest for \f[I]Campylobacter\f[R] (31%) and \f[I]C. difficile\f[R] (26%). Their intrinsic chromosomal
 \(*b-lactamases (the \f[I]blaOXA\f[R] of \f[I]Campylobacter\f[R], 467 copies; \f[I]blaCDD\f[R] and \f[I]blaAHM\f[R] of
@@ -774,7 +847,7 @@ lowest for \f[I]Campylobacter\f[R] (31%) and \f[I]C. difficile\f[R] (26%). Their
 another phylum.
 .br
 .ne 2.6i
-.TC 20
+.TC 22
 Gene families of the pathogens with the most copies shared with a complete genome of another genus. Copies: genes
 in the 5,941 pathogen genomes; other phylum: share of the shared copies with a complete-genome partner in another
 phylum. MLS: lincosamide, macrolide, streptogramin.
@@ -786,7 +859,7 @@ phylum. MLS: lincosamide, macrolide, streptogramin.
 .vs \n(VSp
 .LP
 \f[B]What is shared.\f[R] The families shared most are those of the Gram-negative resistance islands and plasmids
-(Table 20). \f[I]blaTEM\f[R] is shared with complete genomes of 93 genera. The \f[I]sul2\f[R]\(en\f[I]aph(3'')-Ib\f[R]\(en
+(Table 22). \f[I]blaTEM\f[R] is shared with complete genomes of 93 genera. The \f[I]sul2\f[R]\(en\f[I]aph(3'')-Ib\f[R]\(en
 \f[I]aph(6)-Id\f[R] cluster is shared with 52\(en63 genera, and 88\(en98% of its copies also with another phylum,
 mostly \f[I]Corynebacterium\f[R] (Actinomycetota). Gram-positive genes cross phyla the other way: every
 \f[I]tet(O)\f[R] of \f[I]Campylobacter\f[R] (182 copies) is shared with gut Bacillota (\f[I]Sellimonas\f[R],
@@ -806,7 +879,7 @@ and \f[I]Thauera\f[R] (8; 47), genera of engineered systems: 5 of their 8 partne
 come from bioreactors, activated sludge or a wastewater plant.
 .br
 .ne 2.6i
-.TC 21
+.TC 23
 Habitats of the partners against isolate representatives of the same phyla (observed over expected, 95% bootstrap
 interval over partners). Partners of the pathogens' resistance genes, and of their random windows; \(em: fewer than
 five partners.
@@ -820,7 +893,7 @@ five partners.
 \f[B]Habitats.\f[R] Against isolate representatives of the same phyla, complete-genome partners from engineered
 systems (wastewater, sludge, bioreactors) are 3.8 times as frequent as expected (2.6\(en5.1), from the gut 3.1
 times and from other host sites 2.0 times, while soil (0.52), freshwater (0.51), plant (0.36) and marine (0.32)
-genomes are depleted (Table 21). Partners of random windows of the same genomes follow the same pattern, less
+genomes are depleted (Table 23). Partners of random windows of the same genomes follow the same pattern, less
 strongly toward engineered systems and the gut (1.7 each, isolate partners) and without the marine deficit (1.19).
 Resistance genes thus move along the ecology of transfer in general (Section 6), with engineered systems the most
 enriched habitat outside hosts. Only 38% of the partners have a habitat label.
@@ -851,6 +924,7 @@ HGT_PARTNERS=complete /usr/bin/python3 -I bench_real/hgt_analyze.py complete
 /usr/bin/python3 -I bench_real/hgt_recall_habitat.py prepare   # then: map, pairs, compare
 /usr/bin/python3 -I bench_real/hgt_sampling.py                  # Section 7.6
 /usr/bin/python3 -I bench_real/hgt_lexicmap.py run aif          # then: run lexicmap (SSD)
+/usr/bin/python3 -I bench_real/hgt_unbinned.py select   # then: fetch split search analyze annotate
 # full atlas (Section 7); P="/usr/bin/python3 -I", T=all_flankcontig_reciprocal
 HGT_GZ=1 $P bench_real/hgt_atlas.py windows all 128
 HGT_NCAND=128 HGT_DELETE=1 $P bench_real/hgt_atlas.py search all
@@ -894,4 +968,8 @@ of bacterial communities in wastewater treatment plants. \f[I]Nature Communicati
 .RF 4
 L. Wu et al. Global diversity and biogeography of bacterial communities in wastewater treatment plants.
 \f[I]Nature Microbiology\f[R] 4, 1183\(en1195, 2019.
+.RE
+.RF 5
+T. S. B. Schmidt et al. SPIRE: a Searchable, Planetary-scale mIcrobiome REsource. \f[I]Nucleic Acids Research\f[R]
+52, D777\(enD783, 2024.
 .RE

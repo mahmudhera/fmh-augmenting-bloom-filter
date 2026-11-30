@@ -4,6 +4,36 @@ Living list of the analyses that decide what kind of paper the aif HGT atlas bec
 the log at the bottom as items are done. Report: `aif_hgt_atlas_report.pdf` (source `report_hgt/main.ms`); branch
 `hgt-atlas`.
 
+## Re-evaluation (2026-11-30, after steps 1-2 and the recall check)
+
+Now a credible candidate for a top microbiology / ecology venue (Nature Microbiology, Nature Ecology & Evolution,
+PNAS, Nature Communications) as a biology paper with the atlas as resource. Nature / Science / Cell remain a stretch:
+the result says WHERE recent exchange happens, robustly, but not yet WHY. As a pure methods paper the LexicMap result
+caps it (LexicMap is more accurate; aif wins on cost by 150-200x), so Genome Research / Genome Biology are the
+realistic methods venues, Nature Methods only if framed as enabling atlas-scale analyses.
+
+| objection | status |
+|---|---|
+| repeats Smillie 2011 | partly answered: 90x scale, controls, engineered systems as a hub, natural habitats depleted within lineages |
+| recall could differ by habitat | closed: alignment truth gives the same odds ratio (2.03 vs 2.00); recall 61% vs 63% |
+| lineage composition / pathogen sampling | closed: odds ratio 4.2 within lineages without pathogens; contrast 3-14x vs 0.15-0.33x |
+| engineered = gut bacteria in sewage | closed (2026-11-30): 82% of the 514 engineered isolates are in non-host genera (Acinetobacter, Aquipseudomonas, Flavobacterium, Thauera, ...); 381 from wastewater/sludge, 102 from bioreactors/compost |
+| diversity of natural communities | argued from literature only (engineered systems are species-rich yet top-ranked) |
+| habitat labels coarse, half missing | open |
+| speed vs newest competitor | closed, honestly: LexicMap more accurate (71/98 vs 52/94 windows; 84/100 vs 76/98 pairs), aif 150-200x faster; aif with 256 candidates matches LexicMap's pair recall |
+| why human-made habitats? | open: the gap between "where" and a top-tier "why" |
+
+Revised next steps (ranked):
+| # | step | effort | buys |
+|---|---|---|---|
+| 0 | **What the catalogue loses** (`hgt_unbinned.py`): 120 SPIRE metagenomes, 8 habitats, binned vs unbinned contigs of the same assemblies searched against GTDB | 1-2 days | the mirror of Section 7.5 | **done**: unbinned contigs carry multi-family blocks 3.3x as often (2.5-4.2), length-matched, and their shared DNA is mobile-rich / ribosome-poor; report Section 8, Tables 19-20 |
+| A | Gene content by habitat: are the genes moving in engineered and host habitats the ones selected there (metal, biocide, antibiotic resistance, mobile elements), against natural-habitat pairs? Uses the existing annotation of shared blocks | 0.5 day | a mechanism-level "why" (selection): the strongest lift toward a top-tier story |
+| B | Habitat labels from BioSample attributes / environment ontology for the half without labels | 1 day | power and credibility of every habitat result |
+| C | Measured diversity: per-habitat richness from data (EMP supplementary, MAG catalogues) instead of literature | 0.5-1 day | closes the last ecology objection |
+| D | Release (atlas tables, browser; package aif) | 1-2 days | resource value, citations |
+| E | Barriers (GC, envelope, defence) | 1-1.5 days+ | possible second biology result |
+| F | One manuscript (biology-first, method + atlas as resource) | several days | required |
+
 ## Verdict (2026-11-29)
 
 Not yet a Nature/Science/Cell paper. Now a strong paper for Genome Biology, Genome Research, Nature Communications
@@ -106,3 +136,5 @@ run's output was deleted by mistake and the run repeated for scoring (identical 
 - 2026-11-29: plan written; step 1 started.
 - 2026-11-29: step 1 done: habitat effect survives lineage strata and pathogen removal; report Section 7.6 (21 pages).
 - 2026-11-30: step 2 done: LexicMap head-to-head (more accurate; aif 150-200x faster, index fits in memory); report Section 3.
+- 2026-11-30: re-evaluation written; engineered isolates checked (not gut taxa).
+- 2026-11-30: step 0 done (SPIRE unbinned contigs): MH 3.34 (2.47-4.16) length-matched; overlap test RAISED it (2.44 -> 2.53 -> 3.34) and cut binned links 43% vs unbinned 13%, so not a chimera artifact; content 4.6% mobile / 1.3% ribosomal vs 1.7% / 4.0% background. Genus-pair counts censored at the 128-candidate cap and combinatorially inflated - not headlined. Report Section 8 (23 pages).

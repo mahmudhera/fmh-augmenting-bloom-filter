@@ -8,7 +8,7 @@
 .sp 0.25v
 \f[B]2.	Data and method\f[]1
 \h'0.45i'2.1\h'|1.05i'Genomes and habitats1
-\h'0.45i'2.2\h'|1.05i'Windows, search and calls1
+\h'0.45i'2.2\h'|1.05i'Windows, search and calls2
 \h'0.45i'2.3\h'|1.05i'Ecology against phylogeny2
 \h'0.45i'2.4\h'|1.05i'Genes on shared blocks2
 .sp 0.25v
@@ -29,11 +29,13 @@
 \h'0.45i'7.5\h'|1.05i'What MAGs share13
 \h'0.45i'7.6\h'|1.05i'Lineage and selection15
 .sp 0.25v
-\f[B]8.	Where pathogens' resistance genes are shared\f[]16
+\f[B]8.	What a genome catalogue loses\f[]16
 .sp 0.25v
-\f[B]9.	Reproduction\f[]18
+\f[B]9.	Where pathogens' resistance genes are shared\f[]18
 .sp 0.25v
-\f[B]	References\f[]19
+\f[B]10.	Reproduction\f[]20
+.sp 0.25v
+\f[B]	References\f[]21
 .lc
 .ps \n(PS
 .vs \n(VSp

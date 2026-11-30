@@ -365,6 +365,54 @@ def amr_routes(N):
                 "cross_phylum_share_complete": a["xphylum_complete"] / a["shared_complete"]}
 
 
+UB_HAB = [("gut", "gut"), ("host_other", "other host sites"), ("engineered", "engineered"), ("food", "food"),
+          ("marine", "marine"), ("freshwater", "freshwater"), ("soil", "soil"), ("sediment", "sediment"),
+          ("plant", "plant")]
+
+
+def unbinned(N):
+    """Section 8: recent-transfer blocks on contigs that binning left behind (bench_real/hgt_unbinned.py)"""
+    D = json.load(open(os.path.join(RES, "unbinned", "summary.json")))
+    C = json.load(open(os.path.join(RES, "unbinned", "content.json")))
+    rows = []
+    for k, v in D["by_length"].items():
+        a, b = k.split("-")
+        lab = f"{int(a) // 1000}\\(en{int(b) // 1000} kb" if int(b) < 10 ** 8 else f"{int(a) // 1000} kb +"
+        u, bn = v["unbinned"], v["binned"]
+        r = (u["multi_family"] / bn["multi_family"]) if u["multi_family"] and bn["multi_family"] else None
+        rows.append(f"{lab}@{u['contigs']:,}@{pct(u['multi_family'] or 0, 2)}@{bn['contigs']:,}@"
+                    f"{pct(bn['multi_family'] or 0, 2)}@" + (f"{r:.1f}" if r else "\\(em"))
+    for h, lab in UB_HAB:
+        v = D["by_habitat"].get(h)
+        if not v:
+            continue
+        u, bn = v["unbinned"], v["binned"]
+        rows.append(f"\\h'0.4m'{lab}@{u['contigs']:,}@{pct(u['any_match'], 1)}@{bn['contigs']:,}@"
+                    f"{pct(bn['any_match'], 1)}@\\(em")
+    rows.insert(len(D["by_length"]), "contigs with a GTDB match (%):@@@@@")
+    tbl("tab_unbinned.tbl", ["c c s c s c", "c c c c c c"], "l n n n n c",
+        ["contig length@unbinned contigs@binned contigs@ratio",
+         "@n@with a block (%)@n@with a block (%)@"], rows)
+    LAB = [("R|0", "shared region, unbinned"), ("R|1", "shared region, binned"),
+           ("G|0", "background, unbinned"), ("G|1", "background, binned")]
+    cl = [("transposase", "transposase"), ("integrase/recombinase", "integrase"),
+          ("conjugation / T4SS", "conjugation"), ("phage", "phage"),
+          ("antimicrobial resistance", "AMR"), ("metal resistance", "metal"),
+          ("ribosome / translation", "ribosomal")]
+    rows = []
+    for k, lab in LAB:
+        v = C.get(k)
+        if not v:
+            continue
+        n = v["genes"]
+        rows.append(f"{lab}@{n:,}@{pct(v['mobile'], 2)}@" +
+                    "@".join(pct(v["classes"].get(c, 0) / n, 2) for c, _ in cl))
+    tbl("tab_unbinned_content.tbl", ["c c c c s s s s s s", "c c c c c c c c c c"], "l n n n n n n n n n",
+        ["genes of@genes@mobile@share of genes (%)", "@@(%)@" + "@".join(l for _, l in cl)], rows)
+    N["unbinned"] = {k: v for k, v in D.items() if k not in ("by_habitat",)} | {"by_habitat": D["by_habitat"],
+                                                                                "content": C}
+
+
 def sampling(N):
     """Section 7.6: the habitat effect with lineage strata and without pathogen lineages and clinical isolates"""
     S = json.load(open(os.path.join(RES, "sampling_controls.json")))
@@ -605,6 +653,8 @@ def main():
     N["ecology"] = {k: E[k] for k in ("genomes", "habitats", "exchanging_pairs")}
     if os.path.exists(os.path.join(RES, FULL, "annotation.json")):
         full_atlas(G, N, A)
+    if os.path.exists(os.path.join(RES, "unbinned", "summary.json")):
+        unbinned(N)
     if os.path.exists(os.path.join(RES, "amr", "routes.json")):
         amr_routes(N)
     if os.path.exists(os.path.join(RES, "sampling_controls.json")):   # lineage strata, no pathogens (hgt_sampling.py)
