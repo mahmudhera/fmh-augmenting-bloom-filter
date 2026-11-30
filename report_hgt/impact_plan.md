@@ -34,6 +34,42 @@ Revised next steps (ranked):
 | E | Barriers (GC, envelope, defence) | 1-1.5 days+ | possible second biology result |
 | F | One manuscript (biology-first, method + atlas as resource) | several days | required |
 
+## Venue assessment (2026-11-30): Nature Biotechnology
+
+Asked specifically about Nature Biotechnology. Verdict: a stretch, and the weakest fit of the realistic options.
+
+**The argument that works.** Projected to full-atlas scale the LexicMap benchmark crosses from "slower" to "not
+feasible": 141.3 M windows would take LexicMap 103-139 days (its two measured rates) against aif's measured 8.0 h,
+a factor of 308. The complete-genome atlas is 39 min against 6.5 days. A capability claim - domain-scale all-vs-all
+in hours rather than months - is the right shape for this venue, which has precedent for scalable search
+infrastructure (MMseqs2 2017; BIGSI 2019). aif's 77 GB index is memory-resident on one node; LexicMap's 505 GB is
+not, hence its ~560x degradation on spinning disk.
+
+**What sinks it as the paper stands.**
+1. We documented our own accuracy deficit (LexicMap 71/98 vs 52/94 on windows, 84/100 vs 76/98 on pairs). For
+   anything but the largest analyses, "use the more accurate tool" is the obvious reviewer response.
+2. No released tool. This venue expects installable, documented, tested software with an adoption path.
+3. The strongest results are biological, and this venue does not publish microbial ecology. Targeting it means
+   discarding the best material to compete where we place second.
+
+**What would make it viable, in order of value.**
+- Build and benchmark the TWO-STAGE pipeline (aif screens, an aligner confirms). If it reaches LexicMap-level
+  recall at a fraction of the cost, the claim becomes "alignment-grade accuracy at sketch-tool cost", which is far
+  stronger than "fast but less accurate". All the data to test it already exists (~half a day). Bound to check
+  first: aif's recall as a SCREEN at ANI >= 0.97, not at >= 0.99 - stage 2 cannot recover what stage 1 never proposed.
+- Package and release (bioconda, docs, tests, versioning).
+- Turn the AMR section into a translational demonstration (screen a new clinical isolate against all 200k
+  representatives in seconds to find its resistance reservoirs). Today it is a figure, not a product.
+
+**Venue ranking as of now.**
+1. Nature Microbiology / PNAS - biology-first, atlas as resource. Best fit for what exists today.
+2. Genome Research / Genome Biology - methods plus application; safest acceptance.
+3. Nature Methods - needs packaging and the capability framing.
+4. Nature Biotechnology - needs all of the above plus the translational demo.
+
+The two-stage benchmark is worth doing regardless of venue: it converts a documented weakness into a design
+argument and is required for options 3 and 4.
+
 ## Verdict (2026-11-29)
 
 Not yet a Nature/Science/Cell paper. Now a strong paper for Genome Biology, Genome Research, Nature Communications
