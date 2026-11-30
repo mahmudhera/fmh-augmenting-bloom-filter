@@ -1,0 +1,64 @@
+{
+ "truth": 629,
+ "truth_cross_genus": 227,
+ "stages": [
+  {
+   "stage": "aif alone (512 candidates, ANI >= 99%)",
+   "calls": 462,
+   "both": 331,
+   "recall": 0.5262321144674086,
+   "precision": 0.7164502164502164,
+   "recall_cross_genus": 0.5638766519823789,
+   "precision_cross_genus": 0.9343065693430657,
+   "seconds": 42.32
+  },
+  {
+   "stage": "aif screen at ANI >= 95% + minimap2 confirm",
+   "calls": 1251,
+   "both": 505,
+   "recall": 0.8028616852146264,
+   "precision": 0.40367705835331735,
+   "recall_cross_genus": 0.7709251101321586,
+   "precision_cross_genus": 0.5892255892255892,
+   "seconds": 259.63049489974975,
+   "pairs": 221702,
+   "genomes": 19763,
+   "confirm_s": 217.31049489974976
+  },
+  {
+   "stage": "aif screen at ANI >= 95% + minimap2 confirm, single block >= 1 kb",
+   "calls": 806,
+   "both": 438,
+   "recall": 0.6963434022257552,
+   "precision": 0.543424317617866,
+   "recall_cross_genus": 0.6387665198237885,
+   "precision_cross_genus": 0.7323232323232324,
+   "seconds": 259.63049489974975,
+   "pairs": 221702,
+   "genomes": 19763,
+   "confirm_s": 217.31049489974976
+  },
+  {
+   "stage": "aif screen at ANI >= 95% + minimap2 confirm, single block >= 2 kb",
+   "calls": 388,
+   "both": 273,
+   "recall": 0.43402225755166934,
+   "precision": 0.7036082474226805,
+   "recall_cross_genus": 0.3039647577092511,
+   "precision_cross_genus": 0.8734177215189873,
+   "seconds": 259.63049489974975,
+   "pairs": 221702,
+   "genomes": 19763,
+   "confirm_s": 217.31049489974976
+  },
+  {
+   "stage": "LexicMap (top 128 genomes, whole GTDB)",
+   "calls": 626,
+   "recall": 0.8139904610492846,
+   "precision": 0.8178913738019169,
+   "recall_cross_genus": 0.7092511013215859,
+   "precision_cross_genus": 0.9817073170731707,
+   "seconds": 4435.79
+  }
+ ]
+}

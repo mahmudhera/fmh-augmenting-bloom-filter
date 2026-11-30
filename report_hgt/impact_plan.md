@@ -34,6 +34,44 @@ Revised next steps (ranked):
 | E | Barriers (GC, envelope, defence) | 1-1.5 days+ | possible second biology result |
 | F | One manuscript (biology-first, method + atlas as resource) | several days | required |
 
+## Two-stage benchmark outcome (2026-11-30): the screen works, the claim does not
+
+`bench_real/hgt_twostage.py`, `results_hgt/twostage.json`. Tested the proposal below (screen with aif, confirm with
+an aligner). **It does not deliver "alignment-grade accuracy at sketch-tool cost".** Reported as measured.
+
+What is established, and is useful:
+- **aif's search is far better than aif's calls.** Its raw candidate list at 512 candidates per window contains
+  95.6% of BLAST's cross-genus windows (89.5% at 128), against 51.5% for its calls at ANI >= 99%. The sketch's
+  identity estimate, not the search, is what discards them. 42 s for 52,055 windows against all of GTDB.
+- **The screen removes 90% of the database**: candidates at ANI >= 95% span 19,763 genomes (9.9% of GTDB,
+  14.3% of its bases).
+
+What fails: **accuracy is set by the confirmer, and minimap2 is a poor one.** Against the BLAST truth of Table 1:
+
+| method | cross-genus recall | precision | time |
+|---|---|---|---|
+| aif alone (512 cand., ANI >= 99%) | 56.4% | 93.4% | 42 s |
+| screen >= 95% + minimap2 (union >= 500 bp) | 77.1% | 58.9% | 260 s |
+| screen >= 95% + minimap2 (single block >= 1 kb) | 63.9% | 73.2% | 260 s |
+| screen >= 95% + minimap2 (single block >= 2 kb) | 30.4% | 87.3% | 260 s |
+| LexicMap, whole GTDB | 70.9% | 98.2% | 4,436 s |
+| exhaustive minimap2, 2,000-genome universe only | 86.8% | 58.8% | 390 s |
+
+LexicMap dominates both tightened points on BOTH axes. Only the loose point exceeds its recall, and there precision
+is 39 points worse. The two-stage pipeline inherits minimap2's own precision against BLAST (58.8%), which the report
+already explains: its assembly preset cuts divergent regions into identical fragments. Tightening to a single >= 1 kb
+block raises precision to 73% but costs 13 points of recall - the over-calls and the true calls are not separable
+this way.
+
+Not run, because it would be circular: confirming with BLAST against this truth set reports ~100% precision by
+construction. Projected cost only: confirming the candidates with BLAST would take ~57 min against 6.7 h for
+exhaustive BLAST on the same queries (7x), at the screen's 95.6% recall ceiling.
+
+**Consequence for venue.** The methods claim stays "a screen that removes 90% of the database while keeping 96% of
+the answer, in 42 s", not "alignment-grade accuracy at sketch cost". That is honest infrastructure, not a
+dominance result, and it does not close the accuracy gap with LexicMap. The Nature Biotechnology case below is
+therefore weaker than written, not stronger: its first prerequisite failed. Biology-first venues remain the best fit.
+
 ## Venue assessment (2026-11-30): Nature Biotechnology
 
 Asked specifically about Nature Biotechnology. Verdict: a stretch, and the weakest fit of the realistic options.
