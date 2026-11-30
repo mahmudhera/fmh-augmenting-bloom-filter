@@ -1,0 +1,222 @@
+{
+ "runs": {
+  "aif_ssd": {
+   "s": 21.87,
+   "kb": 88925368,
+   "user_s": 830.5,
+   "sys_s": 28.68,
+   "exit": 0,
+   "capped": false,
+   "cap_s": null,
+   "tool": "aif",
+   "store": "ssd",
+   "load_s": 269.41371607780457,
+   "load_bytes": 82492502021,
+   "output": "/usr1/mrahmanh/fmh-and-bloom-filter/data/hgt/lexicmap/aif_ssd.tsv",
+   "loadavg": [
+    "10.59",
+    "5.26",
+    "14.39"
+   ],
+   "s_per_gbp": 84.08523811709107,
+   "projected_complete_atlas_h": 1.039386971169598,
+   "input_bp": 260093216
+  },
+  "aif_hdd": {
+   "s": 21.93,
+   "kb": 88924824,
+   "user_s": 826.11,
+   "sys_s": 28.6,
+   "exit": 0,
+   "capped": false,
+   "cap_s": 109.35000000000001,
+   "tool": "aif",
+   "store": "hdd",
+   "load_s": 311.52377462387085,
+   "load_bytes": 82492502021,
+   "output": "/usr1/mrahmanh/fmh-and-bloom-filter/data/hgt/lexicmap/aif_hdd.tsv",
+   "loadavg": [
+    "13.39",
+    "5.42",
+    "11.30"
+   ],
+   "s_per_gbp": 84.3159246414178,
+   "projected_complete_atlas_h": 1.0422385129286367,
+   "input_bp": 260093216
+  },
+  "lexicmap_ssd_n128_first": {
+   "s": 3265.11,
+   "kb": 8698272,
+   "user_s": 99965.27,
+   "sys_s": 5463.17,
+   "exit": 0,
+   "capped": false,
+   "cap_s": null,
+   "tool": "lexicmap",
+   "store": "ssd",
+   "load_s": 0.0,
+   "load_bytes": 0,
+   "output": "/usr1/mrahmanh/fmh-and-bloom-filter/data/hgt/lexicmap/lexicmap_ssd_n128.tsv.gz",
+   "loadavg": [
+    "51.72",
+    "54.50",
+    "57.29"
+   ],
+   "queries_done": 52055,
+   "queries_per_min": 957.615,
+   "note": "first run (cold cache); its output was deleted by mistake and the run repeated for scoring",
+   "input": "/usr1/mrahmanh/fmh-and-bloom-filter/data/hgt/validate_complete/blast_sub_windows.fa",
+   "input_bp": 260093216,
+   "s_per_gbp": 12553.614624073856,
+   "projected_complete_atlas_h": 155.1766252142463
+  },
+  "lexicmap_hdd_n128": {
+   "s": 16325.37,
+   "kb": 3404968,
+   "user_s": 2884.45,
+   "sys_s": 1281.54,
+   "exit": 124,
+   "capped": true,
+   "cap_s": 16325.550000000001,
+   "tool": "lexicmap",
+   "store": "hdd",
+   "load_s": 0.0,
+   "load_bytes": 0,
+   "output": "/usr1/mrahmanh/fmh-and-bloom-filter/data/hgt/lexicmap/lexicmap_hdd_n128.tsv.gz",
+   "loadavg": [
+    "96.50",
+    "100.63",
+    "100.83"
+   ],
+   "queries_done": 384,
+   "queries_per_min": 1.702,
+   "input": "/usr1/mrahmanh/fmh-and-bloom-filter/data/hgt/validate_complete/blast_sub_windows.fa",
+   "input_bp": 260093216,
+   "s_per_gbp": 7055456.535738921,
+   "projected_full_s": 1835076.380728555,
+   "projected_complete_atlas_h": 87213.28217788388
+  },
+  "lexicmap_ssd_n0": {
+   "s": 15401.363662407606,
+   "capped": false,
+   "stopped": true,
+   "exit": null,
+   "note": "stopped by the operator after 13,440 of 52,055 windows (4.3 h, just under its 4.5 h cap)",
+   "queries_done": 13440,
+   "queries_per_min": 52.359,
+   "tool": "lexicmap",
+   "store": "ssd",
+   "load_s": 0.0,
+   "cap_s": 16325.550000000001,
+   "output": "/usr1/mrahmanh/fmh-and-bloom-filter/data/hgt/lexicmap/lexicmap_ssd_n0.tsv.gz",
+   "input": "/usr1/mrahmanh/fmh-and-bloom-filter/data/hgt/validate_complete/blast_sub_windows.fa",
+   "kb": null,
+   "user_s": null,
+   "sys_s": null,
+   "input_bp": 260093216,
+   "s_per_gbp": 229347.14230271094,
+   "projected_full_s": 59651.63582192173,
+   "projected_complete_atlas_h": 2834.9855090196215
+  },
+  "lexicmap_ssd_n128": {
+   "s": 4435.79,
+   "kb": 9033744,
+   "user_s": 102809.38,
+   "sys_s": 5795.34,
+   "exit": 0,
+   "capped": false,
+   "cap_s": null,
+   "queries_done": 52055,
+   "queries_per_min": 704.894,
+   "tool": "lexicmap",
+   "store": "ssd",
+   "load_s": 0.0,
+   "load_bytes": 0,
+   "output": "/usr1/mrahmanh/fmh-and-bloom-filter/data/hgt/lexicmap/lexicmap_ssd_n128.tsv.gz",
+   "input": "/usr1/mrahmanh/fmh-and-bloom-filter/data/hgt/validate_complete/blast_sub_windows.fa",
+   "loadavg": [
+    "86.87",
+    "78.85",
+    "79.58"
+   ],
+   "input_bp": 260093216,
+   "s_per_gbp": 17054.616295720683,
+   "projected_complete_atlas_h": 210.81400698876956
+  }
+ },
+ "windows": 52055,
+ "window_bp": 260093216,
+ "truth_windows": 629,
+ "truth_windows_cross_genus": 227,
+ "truth_pairs": 55,
+ "accuracy": {
+  "aif_ssd": {
+   "windows": {
+    "calls": 424,
+    "both": 315,
+    "recall": 0.5007949125596184,
+    "precision": 0.7429245283018868,
+    "recall_cross_genus": 0.5154185022026432,
+    "precision_cross_genus": 0.9435483870967742
+   },
+   "pairs": {
+    "truth": 55,
+    "calls": 43,
+    "both": 42,
+    "recall": 0.7636363636363637,
+    "precision": 0.9767441860465116
+   }
+  },
+  "aif_hdd": {
+   "windows": {
+    "calls": 424,
+    "both": 315,
+    "recall": 0.5007949125596184,
+    "precision": 0.7429245283018868,
+    "recall_cross_genus": 0.5154185022026432,
+    "precision_cross_genus": 0.9435483870967742
+   },
+   "pairs": {
+    "truth": 55,
+    "calls": 43,
+    "both": 42,
+    "recall": 0.7636363636363637,
+    "precision": 0.9767441860465116
+   }
+  },
+  "lexicmap_ssd_n128_first": {
+   "windows": {
+    "calls": 626,
+    "both": 512,
+    "recall": 0.8139904610492846,
+    "precision": 0.8178913738019169,
+    "recall_cross_genus": 0.7092511013215859,
+    "precision_cross_genus": 0.9817073170731707
+   },
+   "pairs": {
+    "truth": 55,
+    "calls": 46,
+    "both": 46,
+    "recall": 0.8363636363636363,
+    "precision": 1.0
+   }
+  },
+  "lexicmap_ssd_n128": {
+   "windows": {
+    "calls": 626,
+    "both": 512,
+    "recall": 0.8139904610492846,
+    "precision": 0.8178913738019169,
+    "recall_cross_genus": 0.7092511013215859,
+    "precision_cross_genus": 0.9817073170731707
+   },
+   "pairs": {
+    "truth": 55,
+    "calls": 46,
+    "both": 46,
+    "recall": 0.8363636363636363,
+    "precision": 1.0
+   }
+  }
+ }
+}

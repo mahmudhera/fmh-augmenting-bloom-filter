@@ -36,7 +36,7 @@ competitors.
 | # | Step | Effort | What it buys | Status |
 |---|---|---|---|---|
 | 1 | Sampling-effort / diversity control of the habitat result (within-study pairs; excluding pathogen and clinical isolates; diversity normalisation, e.g. engineered vs soil) | 0.5-1 day | decides whether "human-made habitats are the hubs of recent exchange" is a headline or a caveat | **done**: survives (see log); report Section 7.6, Table 18 |
-| 2 | Head-to-head with LexicMap on atlas windows (GTDB index on disk from the gut benchmark, data/compare/lexicmap) | ~1 day | methods claim against the newest competitor (needed for Nature Methods / Nature Biotechnology) | todo |
+| 2 | Head-to-head with LexicMap on atlas windows (GTDB index on disk from the gut benchmark, data/compare/lexicmap) | ~1 day | methods claim against the newest competitor (needed for Nature Methods / Nature Biotechnology) | **done**: LexicMap more accurate, aif 150-200x faster (see below); report Section 3 |
 | 3 | Release: atlas tables + simple browser; package aif | 1-2 days | citations, reuse; resource value | todo |
 | 4 | Barriers to exchange (GC difference, cell envelope, defence systems) | 1-1.5 days (+2-6 days compute if defence systems are called on all genomes) | possible new biology; uncertain | todo |
 | 5 | One manuscript around a single story | several days | required for the higher tiers | todo |
@@ -70,6 +70,28 @@ habitats (3-14x within lineages, without pathogens) and depleted in soil, plant,
 Drop the food-engineered claim (pathogen-driven). Lineage strata are conservative (single-habitat lineages give no
 contrast). Remaining open: richness is argued from literature, not measured; habitat labels for half the genomes.
 
+## Step 2 outcome (2026-11-30): LexicMap is more accurate; aif is 150-200x faster
+
+`bench_real/hgt_lexicmap.py`, `results_hgt/lexicmap_bench.json`. LexicMap 0.10.1, top 128 genomes (aif's budget), on
+the 52,055 BLAST-set windows against all of GTDB R232, scored exactly as Table 1. Whole LexicMap index (505 GB) on the
+NVMe SSD (user allowed ~505 GiB on /home; copies deleted afterwards).
+
+| | aif (128 cand.) | LexicMap (top 128, SSD) |
+|---|---|---|
+| windows between genera, recall / precision | 52 / 94 | 71 / 98 |
+| genome pairs, recall / precision | 76 / 98 | 84 / 100 |
+| search time, same windows | 21.9 s (+ 4.5 min one-off load of 77 GB) | 3,265 s; 4,436 s on a busier node |
+| CPU | 859 s | ~105,000 s |
+| hard drive instead of SSD | unchanged (index in memory) | ~560x slower (384 windows in the 4.5 h cap) |
+| all genomes (LexicMap default) | - | ~17 h projected |
+| complete-genome atlas | 39 min (measured) | 6.5-9 days projected |
+
+aif with 256 candidates matches LexicMap's pair recall (84/96). LexicMap's index does not fit in 503 GB RAM (-w took
+400 GB and was OOM-killed). Positioning for a methods paper: aif is the scalable screen (atlas-scale in hours on one
+node, index in memory, high precision); aligners are more sensitive per window but 100-200x the cost. A two-stage
+design (aif screen, aligner confirmation) is the natural recommendation. Operator error: the first full LexicMap SSD
+run's output was deleted by mistake and the run repeated for scoring (identical calls).
+
 ## Done (impact items from the first assessment)
 
 | Item | Result | Commit |
@@ -83,3 +105,4 @@ contrast). Remaining open: richness is argued from literature, not measured; hab
 
 - 2026-11-29: plan written; step 1 started.
 - 2026-11-29: step 1 done: habitat effect survives lineage strata and pathogen removal; report Section 7.6 (21 pages).
+- 2026-11-30: step 2 done: LexicMap head-to-head (more accurate; aif 150-200x faster, index fits in memory); report Section 3.

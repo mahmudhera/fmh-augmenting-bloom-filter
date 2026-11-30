@@ -231,6 +231,10 @@ genome pair when it has a run of called windows of >= 1 kb.
 - **Cost and validation.** 10,296 complete genomes: 39 min at 48 threads. minimap2, timed on 2.78 Gbp of the windows
   against its 2.08 TB index of all representatives with every partner kept, would need 3–5 days (110–190×); the
   RefSeq parts of the index, where the complete genomes' relatives are, cost four times the rest (`hgt_mm2time.py`).
+  LexicMap 0.10.1 (top 128 genomes, whole 505 GB index on an NVMe SSD) on the 52,055 BLAST-set windows: 3,265-4,436 s
+  against 21.9 s for aif (150-200x; 120x the CPU), but more accurate: 71/98% window recall/precision between genera and
+  84/100% at the genome-pair level, against aif's 52/94% and 76/98%. Its index does not fit in 503 GB of RAM; from the
+  hard drives it is ~560x slower, aif unchanged once its 77 GB database is loaded (`hgt_lexicmap.py`).
   Against BLAST, cross-genus calls are 98% precise at the genome-pair level and recover 76% of BLAST's pairs.
   All representatives (655 Gbp, 141 M windows): 8.0 h at 48 threads, 112 GB peak.
 - **Contamination control.** 80% of representatives are MAGs. A block counts only if its contig extends beyond it
@@ -381,6 +385,7 @@ bench_real/                    real genomes: select_datasets.py, select_tune.py,
                                hgt_mm2time.py (minimap2 cost against the whole GTDB index),
                                hgt_recall_habitat.py (habitat effect recomputed from alignment),
                                hgt_sampling.py (habitat effect within lineages, without pathogens),
+                               hgt_lexicmap.py (aif against LexicMap, SSD and hard drive),
                                hgt_amr.py (resistance genes of gut pathogen isolates and their partners)
 results/, results_real/,       committed summaries: evaluations (JSON), predictions, truth, timings, tuning tables
 results_viral/, results_uhgg/  (the full UHGG flagged-contig lists, 54-57 MB, are not committed; `uhgg_summary.py stats` rewrites them)
@@ -457,6 +462,7 @@ $P bench_real/hgt_magcheck.py $T && $P bench_real/hgt_ecology.py ${T}_mobile all
 $P bench_real/hgt_mm2time.py all part000 part016 part032 part048   # minimap2 cost (index from uhgg_compare.py)
 for s in prepare map pairs compare; do $P bench_real/hgt_recall_habitat.py $s; done   # recall by habitat
 $P bench_real/hgt_sampling.py                                       # lineage strata, no pathogens (Section 7.6)
+$P bench_real/hgt_lexicmap.py run aif; $P bench_real/hgt_lexicmap.py run lexicmap   # needs ~505 GiB on an SSD
 for s in select proteins diamond validate windows search analyze; do $P bench_real/hgt_amr.py $s; done   # Section 8
 $P scripts/hgt_report.py && report_hgt/build.sh
 ```

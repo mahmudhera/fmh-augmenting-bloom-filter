@@ -40,10 +40,10 @@ Horizontal gene transfer is recorded in genomes as stretches of nearly identical
 Finding them needs local alignment of every genome against every other, which limited the landmark study of
 Smillie et al. (2011) to 2,235 genomes. aif makes the search a database query: every genome is cut into 5 kb
 windows, and each window is searched against all 199,923 GTDB R232 species representatives. For the 10,296
-complete isolate genomes (44.5 Gbp, 8.9 million windows) this took 39 minutes on 48 threads; minimap2, timed on
-a sample against the same collection, would need 3 to 5 days. Against BLAST, the standard of the earlier study (\(>= 99% identity over
-\(>= 500 bp), aif's calls of shared DNA between genera are 98% precise at the level of genome pairs and recover 76%
-of BLAST's pairs; MUMmer confirms 86% of sampled windows outright and places most of the rest at 98\(en99%.
+complete isolate genomes (44.5 Gbp, 8.9 million windows) this took 39 minutes on 48 threads; minimap2 and
+LexicMap, timed against the same collection, would need 3 to 9 days. Against BLAST, the standard of the earlier study
+(\(>= 99% identity over \(>= 500 bp), aif's calls of shared DNA between genera are 98% precise at the level of genome
+pairs and recover 76% of BLAST's pairs (LexicMap 84%); MUMmer confirms 86% of sampled windows outright and places most of the rest at 98\(en99%.
 .sp 0.3v
 Among complete genomes, with both sides complete so that contamination cannot mimic transfer, 22% share
 \(>= 1 kb at \(>= 99% identity with another genus, 14% with another family and 5.6% with another phylum, linking
@@ -99,7 +99,9 @@ genome must be aligned locally against every other, and the cost grows with the 
 has 199,923 species representatives (655 Gbp). Whole-genome sketches (Mash, skani) give one identity per genome
 pair and miss a 5 kb island in a 5 Mbp genome. Aligners find islands, but at this scale they pay for every
 candidate they align: minimap2's index of GTDB is 2.1 TB and is read from disk on every run, and finding every
-partner of every window costs it 110\(en190 times aif's search (Section 3).
+partner of every window costs it 110\(en190 times aif's search (Section 3). LexicMap, built to align queries against
+millions of genomes, finds more of BLAST's pairs than aif, but its search costs 150\(en200 times aif's and its 0.5 TB
+index needs a solid-state drive.
 .LP
 aif answers the local question directly. A 5 kb window of a genome is a short contig, and aif's database search
 returns its identity (ANI) and aligned fraction (AF) against every reference that shares sequence with it, in
@@ -190,6 +192,12 @@ of 60 sampled minimap2-only calls (and 14 of 60 aif-only calls). Its assembly pr
 stretches and reports the identical pieces, which inflates "\(>= 99%" calls. Its index of the 2,000 genomes took
 51 GB; its index of all of GTDB is 2.08 TB and is searched in 27 parts (see Cost below).
 .IP \(bu 0.2i
+\f[B]LexicMap\f[R] (0.10.1, with the top 128 genomes per window, aif's budget, searching all representatives)
+recovers 71% of BLAST's windows between genera at 98% precision, and 84% of its exchanging genome pairs with no false
+pair: more than aif (52% and 76%) at the same or better precision. Its alignments confirm what its seeds find, where
+aif estimates identity from a sketch. At the level the analyses use, genome pairs, aif with 256 candidates matches
+LexicMap's recall (84%, at 96% precision) for 1.7 times the time of 128 candidates.
+.IP \(bu 0.2i
 \f[B]Design.\f[R] Smaller windows raise recall but lose precision (1 kb: 53% and 47% between genera), because a 1 kb
 window's identity is less certain. More candidates raise recall at a cost in time; 128 is the compromise used here.
 Counting only aligned mass at levels \(>= 99% (\f[CR]--af-min-ident 0.99\f[R]) adds many unconfirmed calls.
@@ -198,7 +206,7 @@ Counting only aligned mass at levels \(>= 99% (\f[CR]--af-min-ident 0.99\f[R]) a
 Validation against BLAST (HSP \(>= 99% over \(>= 500 bp). Windows: 52,055 windows of 60 complete genomes against
 2,000 complete genomes (227 cross-genus pairs). Genome pairs: pairs sharing \(>= 1 kb between genera (55). Time:
 the 300-genome validation set (1.3 Gbp) against all 199,923 representatives for aif, against the 2,000 genomes for
-minimap2, both on 48 threads.
+minimap2, both on 48 threads. LexicMap searched all representatives (time under Cost).
 .TCE
 .ps 8.5
 .vs 10.5p
@@ -221,7 +229,18 @@ search, minimap2 would take 5.2 days, or 3.0 days with asm5's sparser seeds (one
 which cut mapping time 1.76-fold at the validation scale): 110 to 190 times aif. Two shortcuts give other
 figures. Scaling the 2,000-genome run linearly to the whole collection gives 12 days, but an aligner's cost does
 not grow in proportion to its reference. The gut-catalogue report's 236 h for 706 Gbp kept only the best hits of
-each contig, and the relatives of those contigs lie mostly in the cheaper parts. BLAST took 316 s for 0.26 Gbp
+each contig, and the relatives of those contigs lie mostly in the cheaper parts.
+.LP
+LexicMap searched the 52,055 windows of the BLAST set with its whole index (344 GB of seeds, 161 GB of genome
+sequence) on the node's NVMe solid-state drive, as its authors recommend: 3,265 s, or 4,436 s in a repeat on a busier
+node, against 21.9 s for aif on the same windows, after aif reads its 77 GB database into memory once (4.5 min). That
+is 150 to 200 times aif's search and 120 times its CPU time. LexicMap's index does not fit in the node's 503 GB of
+memory (holding its seeds in memory took 400 GB and was stopped by the system), so it reads during the search: from
+the node's hard drives it finished 384 windows in 4.5 h, about 560 times slower than from the solid-state drive,
+while aif's search time did not change. With all genomes instead of the top 128 (its default) it would take about
+17 h. Projected to the complete-genome search, LexicMap would take 6.5 to 9 days on the solid-state drive.
+.LP
+BLAST took 316 s for 0.26 Gbp
 against 8.6 Gbp on 48 processes; it scans its whole database, so its cost does grow with it, to about 48 days.
 aif's search costs the same per window whatever the size of the collection behind the screen.
 .H1 "How much DNA moves between genera"
@@ -831,6 +850,7 @@ HGT_PARTNERS=complete /usr/bin/python3 -I bench_real/hgt_analyze.py complete
 /usr/bin/python3 -I bench_real/hgt_mm2time.py all part000 part016 part032 part048
 /usr/bin/python3 -I bench_real/hgt_recall_habitat.py prepare   # then: map, pairs, compare
 /usr/bin/python3 -I bench_real/hgt_sampling.py                  # Section 7.6
+/usr/bin/python3 -I bench_real/hgt_lexicmap.py run aif          # then: run lexicmap (SSD)
 # full atlas (Section 7); P="/usr/bin/python3 -I", T=all_flankcontig_reciprocal
 HGT_GZ=1 $P bench_real/hgt_atlas.py windows all 128
 HGT_NCAND=128 HGT_DELETE=1 $P bench_real/hgt_atlas.py search all

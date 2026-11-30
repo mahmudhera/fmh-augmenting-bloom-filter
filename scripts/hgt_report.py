@@ -459,6 +459,14 @@ def main():
         plt_ = f"{pct(pl['recall'], 0)} / {pct(pl['precision'], 0)}" if pl else "\\(em"
         rows.append(f"{lab}@{t}@{pct(v['recall_cross_genus'], 0)} / {pct(v['precision_cross_genus'], 0)}@"
                     f"{pct(v['recall'], 0)} / {pct(v['precision'], 0)}@{plt_}")
+    lbf = os.path.join(RES, "lexicmap_bench.json")
+    if os.path.exists(lbf):   # LexicMap on the same windows, against all representatives (hgt_lexicmap.py)
+        LB = json.load(open(lbf))
+        w, p = LB["accuracy"]["lexicmap_ssd_n128"]["windows"], LB["accuracy"]["lexicmap_ssd_n128"]["pairs"]
+        rows.insert(1, f"LexicMap (top 128 genomes)@\\(em@{pct(w['recall_cross_genus'], 0)} / "
+                       f"{pct(w['precision_cross_genus'], 0)}@{pct(w['recall'], 0)} / {pct(w['precision'], 0)}@"
+                       f"{pct(p['recall'], 0)} / {pct(p['precision'], 0)}")
+        N["lexicmap_bench"] = LB
     tbl("tab_valid.tbl", ["l c c s c", "l c c c c"], "l n c c c",
         ["method@time (s)@windows: recall / precision (%)@genome pairs (%)",
          "@300 genomes@cross-genus@all@cross-genus"], rows)
