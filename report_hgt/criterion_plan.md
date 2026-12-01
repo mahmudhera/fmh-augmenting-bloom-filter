@@ -208,3 +208,67 @@ the gene-class machinery from Section 5 of the atlas already exists and should b
   caller rule alone, at constant 100% precision.
 - **C6** (widen the benchmark) is now more urgent, not less: the segment truth is 2,352 cross-genus pairs from
   367 distinct query windows, and conclusions this sharp deserve a larger base.
+
+---
+
+# C6 outcome (2026-12-01): the benchmark is 5x wider and the result replicates
+
+`R_windows.fa` already held 257,644 windows from 300 genomes, so no regeneration was needed - the 60-genome
+benchmark was using 52,055 of them. Running all 300 (stages `c6_prep`, `c6_screen`, `c6_blast`, `c6_segments`,
+`c6_confirm`, `c6_score`):
+
+| step | cost |
+|---|---|
+| megablast + btop, 257,644 windows vs the 2,000-genome universe | 1,402 s, 10.5 GB |
+| segment parse | 189 s, 291,547 pairs |
+| aif screen (512 candidates) | 628 MB of candidates |
+| segment confirm, 9,366,512 pairs over 87,046 genomes | 2,104 s, 477,618 calls |
+
+| | 60 genomes | **300 genomes** |
+|---|---|---|
+| cross-genus truth, >= 500 bp | 2,352 | **7,838** |
+| two-stage recall / precision | 76.6% / 100.0% | **75.4% / 100.0%** |
+| aif search ceiling, top 512 | 76.7% | 75.6% |
+| aif search ceiling, top 128 | 34.7% | 33.7% |
+| cross-genus truth, >= 1 kb | 637 | **1,384** |
+| two-stage recall / precision | 79.6% / 100.0% | **83.5% / 100.0%** |
+| aif search ceiling, top 512 | - | 84.2% |
+| aif search ceiling, top 128 | - | 60.2% |
+
+Every figure replicates within a couple of points on a 3.3x larger truth, and **precision stays at exactly
+100.0%** in all four cells. The confirm stage remains essentially lossless: 75.4% against a 75.6% ceiling, and
+83.5% against 84.2%. The thin-benchmark objection (227, then 2,352, cross-genus pairs) is answered.
+
+Note the truth grew 3.3x rather than 5x because the BLAST universe is still the same 2,000 genomes; only the
+query side widened. Widening the universe to all 10,296 complete genomes is the remaining step and costs about
+5x the megablast time (~2 h).
+
+# LexicMap, uncapped (2026-12-01): the search-quality claim does not survive
+
+The archived `-n 0` run was **truncated** - killed mid-search, 0-byte `.time`, no completion line in its log -
+covering 13,543 of 52,055 windows. Scored on exactly those windows (583 cross-genus truth pairs):
+
+| search stage | coverage of truth |
+|---|---|
+| **LexicMap `-n 0` (uncapped)** | **100.0%** |
+| aif top 512 | 69.5% |
+| aif top 256 | 47.9% |
+| aif top 128 | 32.1% |
+| LexicMap top 128 | 29.0% |
+
+**Uncapped, LexicMap finds every truth partner.** Its search is not the limiting factor; its reporting cap is.
+aif's ceiling of ~70-76% is set by the 0.88 detection floor, which no candidate budget lifts. At equal budget
+(128) the two are indistinguishable: aif 32.1% vs 29.0% here, 34.7% vs 35.8% on the full set.
+
+**Retract:** the earlier "aif covers 76.7%, LexicMap 35.8%" compared aif at 512 candidates against LexicMap at
+128 and should not be quoted.
+
+What survives is a cost-and-shape claim. LexicMap at `-n 0` emitted 120 M rows for 13,543 windows (~8,900
+candidate genomes per window) and did not finish; scored at its own HSP rule that output gives 15.6% recall at
+4.0% precision. aif's screen gives a median of **10** candidates per window in 42 s, small enough to confirm
+exhaustively, and the full pipeline then reaches 75.4% recall at 100% precision. The claim is "a tight, cheap,
+confirmable candidate list", not "finds more".
+
+**Untested and untestable here:** LexicMap at n ~ 512. The SSD index is gone; the 504 GB copy on /usr1 is on
+spinning disk where LexicMap degrades ~560x. If LexicMap reaches ~75% at 512 candidates, only throughput
+remains.

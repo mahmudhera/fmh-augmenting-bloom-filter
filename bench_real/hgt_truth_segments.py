@@ -444,9 +444,171 @@ def null(nperm=200, nmax=250):
     print("\nwrote results_hgt/segment_null.json")
 
 
+# ---------------------------------------------------------------- C6: widen the benchmark
+
+OD6 = os.path.join(VD, "blast_btop6")
+WIN6 = os.path.join(VD, "R_windows.fa")           # all 257,644 windows of all 300 genomes
+RAW6 = os.path.join(TD, "raw6_n512.tsv")
+CONF6 = os.path.join(TD, "conf_seg6.tsv")
+TRUTH6 = os.path.join(VD, "segment_truth6.tsv")
+
+
+def c6_prep():
+    """Query chunks covering every window of R_windows.fa (300 genomes), not the 60-genome subset."""
+    os.makedirs(OD6, exist_ok=True)
+    recs, nch = [], 48
+    for l in open(WIN6):
+        if l[0] == ">":
+            recs.append([l, ""])
+        else:
+            recs[-1][1] += l
+    print(f"{len(recs):,} windows from "
+          f"{len({r[0][1:].split('|')[0] for r in recs})} genomes", flush=True)
+    for c in range(nch):
+        qf = os.path.join(OD6, f"q{c:02d}.fa")
+        if os.path.exists(qf):
+            continue
+        with open(qf, "w") as fo:
+            for i in range(c, len(recs), nch):
+                fo.write(recs[i][0].replace("|", "__") + recs[i][1])
+    print(f"wrote {nch} chunks to {OD6}", flush=True)
+
+
+def c6_blast():
+    db = os.path.join(BD, "U")
+    jobs = [(os.path.join(OD6, f"q{c:02d}.fa"), db, os.path.join(OD6, f"q{c:02d}.tsv")) for c in range(48)]
+    todo = sum(1 for _, _, o in jobs if not os.path.exists(o))
+    print(f"C6 megablast+btop: {todo} of {len(jobs)} chunks to run", flush=True)
+    t0 = time.time()
+    with multiprocessing.get_context("fork").Pool(NPROC) as pool:
+        for i, _ in enumerate(pool.imap_unordered(blast_chunk, jobs)):
+            print(f"  {i + 1}/{len(jobs)}, {time.time() - t0:.0f} s", flush=True)
+    sz = sum(os.path.getsize(o) for _, _, o in jobs if os.path.exists(o))
+    json.dump({"wall_s": time.time() - t0, "bytes": sz}, open(os.path.join(OD6, "blast.time"), "w"))
+    print(f"done in {time.time() - t0:.0f} s, {sz / 1e9:.1f} GB", flush=True)
+
+
+def c6_segments():
+    files = sorted(os.path.join(OD6, f) for f in os.listdir(OD6) if f.endswith(".tsv"))
+    t0, best = time.time(), {}
+    with multiprocessing.get_context("fork").Pool(NPROC) as pool:
+        for b in pool.imap_unordered(_seg_one, [(f,) for f in files]):
+            for k, v in b.items():
+                if k not in best or v[0] > best[k][0]:
+                    best[k] = v
+    with open(TRUTH6, "w") as fo:
+        fo.write("window\tpartner\tseg_columns\tseg_qbases\thsp_len\thsp_pident\n")
+        for (w, r), (L, qb, le, pid) in sorted(best.items()):
+            fo.write(f"{w}\t{r}\t{L}\t{qb}\t{le}\t{pid}\n")
+    print(f"{len(best):,} pairs with a >= 99% segment of >= {BP_MIN} cols [{time.time() - t0:.0f} s]", flush=True)
+
+
+def c6_screen(n=512):
+    from hgt_twostage import AIF, DB
+    if os.path.exists(RAW6):
+        print("screen already done", flush=True)
+        return
+    cmd = (f"/usr/bin/time -f '%e %M' -o {RAW6}.time {AIF} db search {DB} {WIN6} -t 48 -n {n} --max-cand {n} "
+           f"| awk -F'\\t' 'NR>1 && $10==\"ok\" {{print $1\"\\t\"$2\"\\t\"$4\"\\t\"$5}}' > {RAW6}.tmp")
+    t0 = time.time()
+    subprocess.run(cmd, shell=True, check=True)
+    os.replace(RAW6 + ".tmp", RAW6)
+    print(f"screen {open(RAW6 + '.time').read().strip()}  ({time.time() - t0:.0f} s wall)", flush=True)
+
+
+def c6_confirm():
+    from hgt_twostage import genomes as _g, BP_MIN as _bp
+    G = _g()
+    W, h = {}, None
+    for l in open(WIN6):
+        if l[0] == ">":
+            h = l[1:].strip()
+            W[h] = ""
+        else:
+            W[h] += l.strip()
+    os.makedirs(os.path.join(TD, "tmp"), exist_ok=True)
+    by = collections.defaultdict(list)
+    for line in open(RAW6):
+        w, ref, a, af = line.rstrip("\n").split("\t")
+        if w.split("|")[0] == ref or ref not in G:
+            continue
+        if float(af) * int(w.split("|")[3]) >= _bp:
+            by[ref].append(w)
+    jobs = [(ref, G[ref]["path"], [(w, W[w]) for w in ws if w in W]) for ref, ws in by.items()]
+    print(f"C6 confirm: {sum(len(j[2]) for j in jobs):,} pairs over {len(jobs):,} genomes", flush=True)
+    t0, n = time.time(), 0
+    with open(CONF6 + ".tmp", "w") as fo, multiprocessing.get_context("fork").Pool(40) as pool:
+        for i, res in enumerate(pool.imap_unordered(_confirm_seg_one, jobs, chunksize=8)):
+            for w, ref, L in res:
+                fo.write(f"{w}\t{ref}\t{L}\n")
+                n += 1
+            if (i + 1) % 10000 == 0:
+                print(f"  {i + 1:,}/{len(jobs):,}, {time.time() - t0:.0f} s", flush=True)
+    os.replace(CONF6 + ".tmp", CONF6)
+    json.dump({"pairs": sum(len(j[2]) for j in jobs), "genomes": len(jobs), "calls": n,
+               "confirm_s": time.time() - t0}, open(CONF6 + ".time", "w"))
+    print(f"C6 confirm done: {n:,} calls in {time.time() - t0:.0f} s", flush=True)
+
+
+def c6_score():
+    from hgt_analyze import lca_class
+    from hgt_twostage import genomes
+    G = genomes()
+    for g in G.values():
+        g["tax"] = [x[3:] for x in g["taxonomy"].split(";")]
+    U = {l[1:].split("|")[0] for l in open(os.path.join(VD, "U.fa")) if l[0] == ">"}
+    xg = lambda S: {k for k in S if lca_class(G[k[0].split("|")[0]]["tax"], G[k[1]]["tax"]) >= 1}
+    ani, segc = {}, {}
+    for line in open(RAW6):
+        w, ref, a, af = line.rstrip("\n").split("\t")
+        if w.split("|")[0] != ref and float(af) * int(w.split("|")[3]) >= BP_MIN:
+            k = (w.rsplit("|", 1)[0], ref)
+            ani[k] = max(ani.get(k, 0.0), float(a))
+    for line in open(CONF6):
+        w, ref, L = line.rstrip("\n").split("\t")
+        k = (w.rsplit("|", 1)[0], ref)
+        segc[k] = max(segc.get(k, 0), int(L))
+    out = {}
+    for m in (BP_MIN, BP_1KB):
+        T = set()
+        for l in open(TRUTH6).readlines()[1:]:
+            w, r, L, qb, le, pid = l.rstrip("\n").split("\t")
+            if w.split("|")[0] != r and r in U and int(L) >= m:
+                T.add((w, r))
+        XT = xg(T)
+        print(f"\n=== C6 segment truth >= {m} bp: {len(XT):,} cross-genus "
+              f"(60-genome run had {'2,352' if m == 500 else '637'})")
+        print(f"{'caller':40s} {'xg calls':>9s} {'recall':>8s} {'prec':>8s}")
+        rows = {}
+        for lab, S in (("two-stage segment rule, screen 0.0", {k for k, L in segc.items() if L >= m}),
+                       ("two-stage segment rule, screen 0.90",
+                        {k for k, L in segc.items() if L >= m and ani.get(k, 0) >= 0.90})):
+            S = {k for k in S if k[1] in U}
+            xs, xb = xg(S), xg(S) & XT
+            rows[lab] = {"calls": len(xs), "recall": 100 * len(xb) / max(1, len(XT)),
+                         "precision": 100 * len(xb) / max(1, len(xs))}
+            print(f"{lab:40s} {len(xs):9,} {rows[lab]['recall']:7.1f}% {rows[lab]['precision']:7.1f}%")
+        # search-stage ceiling at matched budgets
+        order = collections.defaultdict(list)
+        for line in open(RAW6):
+            w, ref, a, af = line.rstrip("\n").split("\t")
+            if w.split("|")[0] != ref:
+                order[w.rsplit("|", 1)[0]].append(ref)
+        for nn in (128, 512):
+            P = {(w, r) for w, l in order.items() for r in l[:nn]}
+            cov = 100 * len(xg(P) & XT) / max(1, len(XT))
+            rows[f"aif search ceiling, top {nn}"] = {"coverage": cov}
+            print(f"{'aif search ceiling, top ' + str(nn):40s} {'':9s} {cov:7.1f}%")
+        out[f">= {m} bp"] = {"truth_cross_genus": len(XT), "rows": rows}
+    json.dump(out, open(os.path.join(RES, "c6_segment_scores.json"), "w"), indent=1)
+    print("\nwrote results_hgt/c6_segment_scores.json")
+
+
 def main():
     a = sys.argv[1]
     {"blast": blast, "segments": segments, "score": score, "confirm_seg": confirm_seg,
+     "c6_prep": c6_prep, "c6_blast": c6_blast, "c6_segments": c6_segments, "c6_screen": c6_screen,
+     "c6_confirm": c6_confirm, "c6_score": c6_score,
      "null": lambda: null(*(int(x) for x in sys.argv[2:]))}[a]()
 
 

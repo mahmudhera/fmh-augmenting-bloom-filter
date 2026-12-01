@@ -1,0 +1,44 @@
+{
+ ">= 500 bp": {
+  "truth_cross_genus": 7838,
+  "rows": {
+   "two-stage segment rule, screen 0.0": {
+    "calls": 5912,
+    "recall": 75.41464659351875,
+    "precision": 99.98308525033829
+   },
+   "two-stage segment rule, screen 0.90": {
+    "calls": 5833,
+    "recall": 74.40673641235009,
+    "precision": 99.98285616320932
+   },
+   "aif search ceiling, top 128": {
+    "coverage": 33.66930339372289
+   },
+   "aif search ceiling, top 512": {
+    "coverage": 75.58050523092626
+   }
+  }
+ },
+ ">= 1000 bp": {
+  "truth_cross_genus": 1384,
+  "rows": {
+   "two-stage segment rule, screen 0.0": {
+    "calls": 1155,
+    "recall": 83.45375722543352,
+    "precision": 100.0
+   },
+   "two-stage segment rule, screen 0.90": {
+    "calls": 1154,
+    "recall": 83.38150289017341,
+    "precision": 100.0
+   },
+   "aif search ceiling, top 128": {
+    "coverage": 60.1878612716763
+   },
+   "aif search ceiling, top 512": {
+    "coverage": 84.17630057803468
+   }
+  }
+ }
+}
