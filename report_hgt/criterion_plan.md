@@ -113,3 +113,98 @@ C1 and C3 first - together roughly a day, and they turn the criterion from an ex
 measured result. C2, C4, C5 follow from them almost for free. C6 is compute-bound and can run alongside. The
 sub-window screen experiment (previously "step 3") ranks **below all of these**: the screen is not the
 bottleneck (95.2% of the truth is already in the candidate list), the criterion is.
+
+---
+
+# C1 and C3 outcome (2026-12-01)
+
+## C1 done. The criterion error was symmetric, and fixing both sides changes the result
+
+`bench_real/hgt_truth_segments.py` (stages `blast`, `segments`, `confirm_seg`, `score`, `null`).
+
+**The new truth.** megablast re-run with `btop` (the per-column alignment trace) and the reporting floor dropped
+from `-perc_identity 95` to 80: 423 s, 2.4 GB, 4,534,945 HSP lines, **0 malformed, 0 column-count mismatches**.
+The maximal >= 99% segment of each HSP is found by weighting an identity +1 and a non-identity -99 and taking
+the longest window summing to >= 0 - an intrinsic property of the alignment, independent of where BLAST chose
+to stop extending. The result is a strict SUPERSET of the published truth (all 227 cross-genus entries present):
+
+| truth | cross-genus pairs |
+|---|---|
+| published (whole-HSP, >= 99% over >= 500 bp) | 227 |
+| segment, >= 500 bp | **2,352** |
+| segment, >= 1 kb | 637 |
+
+Of the 2,352, only 8.7% sit in an HSP the old rule could have accepted; 34.6% are in HSPs at 95-99% (reported
+but rejected) and **56.7% in HSPs at 80-95%, below the old reporting floor entirely**. Sampled pairwise, 8/8
+floor-loss cases yield a 508-1,132 column >= 99% segment inside a 1.9-5.0 kb HSP at 91.6-94.9%.
+
+**The same error was in the caller.** `hgt_twostage.confirm_one` required the WHOLE minimap2 alignment block to
+be >= 99% (`m/blen >= ANI_MIN`), which rejects an embedded near-identical core exactly as megablast did. Scoring
+the old caller against the new truth gave 14.8% recall at 100% precision - the precision confirmed the
+hypothesis, the recall exposed the second half of it. Diagnosis of the 2,005 missed entries: **72.5% were
+candidates aif proposed and minimap2 had aligned, but the whole-block rule discarded**; 27.3% never candidates
+(below aif's 0.88 detection floor); 0.1% genuinely short. A looser preset was NOT the cause - asm10/asm20
+recovered 0-0.3% of 300 sampled misses - but on 12/12 sampled, minimap2 had produced an alignment of 954-4,107
+columns at 92.9-98.5% containing a 502-1,242 column >= 99% segment.
+
+`confirm_seg` re-runs the confirm with `--eqx` CIGARs and applies the segment criterion to the caller too:
+2,052,291 pairs over 51,868 genomes, 123,905 calls in **572 s**.
+
+**Scored with the call threshold matched to the truth threshold:**
+
+| caller | segment >= 500 bp | | segment >= 1 kb | |
+|---|---|---|---|---|
+| | recall | prec | recall | prec |
+| two-stage, OLD whole-alignment rule | 14.8% | 100.0% | 35.9% | 100.0% |
+| **two-stage, SEGMENT rule (screen 0.0)** | **76.6%** | **100.0%** | **79.6%** | **100.0%** |
+| two-stage, SEGMENT rule (screen 0.90) | 75.0% | 100.0% | 79.4% | 100.0% |
+| two-stage, SEGMENT rule (screen 0.95) | 56.9% | 100.0% | 65.3% | 100.0% |
+| LexicMap raw (its own HSP rule) | 7.0% | 100.0% | 22.3% | 86.1% |
+
+**The search-stage ceiling is the honest head-to-head**, since LexicMap's output carries no alignment trace and
+so cannot express an embedded segment at all. Asking only "does the tool ever propose the right partner?":
+
+| search stage | covers, of the segment truth |
+|---|---|
+| aif candidates, 512 per window | **76.7%** |
+| LexicMap, top 128 genomes | 35.8% |
+
+aif's pipeline reaches 76.6% against a screen ceiling of 76.7%: **the confirm stage is now essentially
+lossless, and every remaining miss is at the search stage** (the 0.88 detection floor). LexicMap's ceiling is
+35.8%, so even paired with the same segment confirm it could not exceed that - its 7.0% is its raw output and
+should NOT be quoted as its final capability.
+
+**What this retires.** The previously reported "89.4% recall vs LexicMap 70.9%, precision 58.5%" was measured
+with the whole-HSP rule on both sides and is superseded. Precision was never 58.5%; recall was never 89.4%
+against a consistent criterion.
+
+## C3 done. The embedded segments are real discontinuities
+
+Each entry's own alignment is its null: permute the mismatch positions and ask how often a segment that long
+appears. The codon-aware variant permutes within columns sharing an index mod 3, preserving the 3-periodicity
+coding sequence produces without any transfer. 200 permutations, 250 sampled per band.
+
+| HSP identity | n | median segment | median alignment | beats uniform null | beats codon null |
+|---|---|---|---|---|---|
+| >= 99% | 204 | 1,574 | 1,574 | 0.0% | 0.0% |
+| 95-99% | 250 | 728 | 2,337 | 93.2% | **92.4%** |
+| 80-95% | 250 | 623 | 3,066 | 100.0% | **100.0%** |
+
+The >= 99% row is vacuous by construction - the segment IS the whole alignment, so no permutation shortens it.
+The two informative rows say the embedded blocks are overwhelmingly not explicable by mismatch clustering, and
+the lower the surrounding identity the more anomalous the block.
+
+**Residual caveat, not yet closed.** The codon-aware null preserves codon-scale clustering but not
+domain-scale rate heterogeneity: a strongly conserved protein domain inside a diverged gene would still beat
+it. Closing that needs annotation of the segments (are they conserved domains, or mobile/accessory genes?) -
+the gene-class machinery from Section 5 of the atlas already exists and should be pointed at this set.
+
+## What C2/C4/C5 now inherit
+
+- **C2** (local maximal segment as primary criterion) is now supported by measurement, not argument.
+- **C4** (report background identity per call) has its figure: median block 811 bp at 99.19% inside 2,418 bp at
+  96.01%.
+- **C5** (criterion sensitivity) has its table above, and must state that recall moves 14.8% -> 76.6% on the
+  caller rule alone, at constant 100% precision.
+- **C6** (widen the benchmark) is now more urgent, not less: the segment truth is 2,352 cross-genus pairs from
+  367 distinct query windows, and conclusions this sharp deserve a larger base.

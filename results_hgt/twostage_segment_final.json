@@ -1,0 +1,83 @@
+{
+ "published (whole-HSP >=500bp)": {
+  "two-stage OLD rule (whole-aln >=99%), screen 0.0": {
+   "calls": 347,
+   "recall": 89.42731277533039,
+   "precision": 58.5014409221902
+  },
+  "two-stage SEGMENT rule, screen 0.0": {
+   "calls": 1801,
+   "recall": 95.15418502202643,
+   "precision": 11.993337034980566
+  },
+  "two-stage SEGMENT rule, screen 0.90": {
+   "calls": 1763,
+   "recall": 94.7136563876652,
+   "precision": 12.195121951219512
+  },
+  "two-stage SEGMENT rule, screen 0.95": {
+   "calls": 1339,
+   "recall": 81.49779735682819,
+   "precision": 13.816280806572069
+  },
+  "LexicMap (own HSP rule, no alignment trace)": {
+   "calls": 165,
+   "recall": 70.9251101321586,
+   "precision": 97.57575757575758
+  }
+ },
+ "segment >=500bp": {
+  "two-stage OLD rule (whole-aln >=99%), screen 0.0": {
+   "calls": 347,
+   "recall": 14.753401360544217,
+   "precision": 100.0
+  },
+  "two-stage SEGMENT rule, screen 0.0": {
+   "calls": 1801,
+   "recall": 76.57312925170068,
+   "precision": 100.0
+  },
+  "two-stage SEGMENT rule, screen 0.90": {
+   "calls": 1763,
+   "recall": 74.95748299319727,
+   "precision": 100.0
+  },
+  "two-stage SEGMENT rule, screen 0.95": {
+   "calls": 1339,
+   "recall": 56.93027210884354,
+   "precision": 100.0
+  },
+  "LexicMap (own HSP rule, no alignment trace)": {
+   "calls": 165,
+   "recall": 7.01530612244898,
+   "precision": 100.0
+  }
+ },
+ "segment >=1kb": {
+  "two-stage OLD rule (whole-aln >=99%), screen 0.0": {
+   "calls": 347,
+   "recall": 36.42072213500785,
+   "precision": 66.85878962536023
+  },
+  "two-stage SEGMENT rule, screen 0.0": {
+   "calls": 1801,
+   "recall": 79.90580847723704,
+   "precision": 28.262076624097723
+  },
+  "two-stage SEGMENT rule, screen 0.90": {
+   "calls": 1763,
+   "recall": 79.74882260596546,
+   "precision": 28.814520703346567
+  },
+  "two-stage SEGMENT rule, screen 0.95": {
+   "calls": 1339,
+   "recall": 65.62009419152277,
+   "precision": 31.21732636295743
+  },
+  "LexicMap (own HSP rule, no alignment trace)": {
+   "calls": 165,
+   "recall": 22.29199372056515,
+   "precision": 86.06060606060606
+  }
+ }
+}
