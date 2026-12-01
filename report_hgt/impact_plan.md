@@ -34,6 +34,33 @@ Revised next steps (ranked):
 | E | Barriers (GC, envelope, defence) | 1-1.5 days+ | possible second biology result |
 | F | One manuscript (biology-first, method + atlas as resource) | several days | required |
 
+## LexicMap as the confirmer (2026-11-30): screening does not help it either
+
+Asked whether LexicMap could be the second stage. Run: aif screen at ANI >= 95% -> 19,763 candidate genomes ->
+LexicMap index of those (1,826 s, 71 GB) -> search (3,290 s).
+
+| method | cross-genus recall | precision | seconds |
+|---|---|---|---|
+| LexicMap, whole GTDB | 0.709 | 0.982 | 4,436 |
+| aif screen + LexicMap on 19,763 candidates | **0.709** | 0.976 | 5,158 (42 + 1,826 + 3,290) |
+| LexicMap on the 2,000-genome truth universe | 0.969 | 0.909 | 960 |
+
+**Identical recall, slightly worse precision, 16% slower.** Screening is strictly worse than running LexicMap on
+everything.
+
+**Why, and a correction.** On seeing 0.969 on the 2,000-genome universe I said LexicMap's recall was limited by
+database size. That was wrong. LexicMap keeps the top 128 genomes per window; 6,800 of the 19,763 candidates (34%)
+are same-genus relatives of the 60 query genomes, and they fill that list whatever the database size. A screen
+cannot remove them - they are the highest-identity candidates, so any screen keeps them. The 2,000-genome universe
+scored well only because it is an artificially thin database holding 728 of the candidates and few of the queries'
+relatives; it is not a fair baseline. The lever on LexicMap's recall is its top-N parameter, not the size of the
+database: at -n 0 it was projected at ~17 h for these queries on full GTDB.
+
+**Conclusion for the two-stage idea.** Dead with both confirmers tested. minimap2 contributes its own 59% precision;
+LexicMap contributes its own 70.9% recall, which the screen cannot lift. What survives is the screen itself:
+95.6% of BLAST's cross-genus windows retained while 90% of the database is discarded, in 42 s. That is a useful
+property, but no confirmer tested turns it into a better accuracy-per-cost than LexicMap alone.
+
 ## Two-stage benchmark outcome (2026-11-30): the screen works, the claim does not
 
 `bench_real/hgt_twostage.py`, `results_hgt/twostage.json`. Tested the proposal below (screen with aif, confirm with
@@ -212,3 +239,48 @@ run's output was deleted by mistake and the run repeated for scoring (identical 
 - 2026-11-30: step 2 done: LexicMap head-to-head (more accurate; aif 150-200x faster, index fits in memory); report Section 3.
 - 2026-11-30: re-evaluation written; engineered isolates checked (not gut taxa).
 - 2026-11-30: step 0 done (SPIRE unbinned contigs): MH 3.34 (2.47-4.16) length-matched; overlap test RAISED it (2.44 -> 2.53 -> 3.34) and cut binned links 43% vs unbinned 13%, so not a chimera artifact; content 4.6% mobile / 1.3% ribosomal vs 1.7% / 4.0% background. Genus-pair counts censored at the 128-candidate cap and combinatorially inflated - not headlined. Report Section 8 (23 pages).
+
+## Two-stage diagnosis (2026-12-01): the screen is fine, the confirm stage is wrong
+
+Steps 1 and 2 were rescorings of files already on disk (`results_hgt/twostage_rescore.json`); both proposed fixes
+failed, but the diagnostics located the real defect.
+
+**Step 1 - rethresholding aif does not work.** There is no operating point on (ANI, aligned bp):
+
+| rule | calls | xg recall | xg prec |
+|---|---|---|---|
+| ANI >= 0.99, >= 500 bp (current) | 462 | 56.4% | 93.4% |
+| ANI >= 0.97, >= 500 bp | 4,326 | 70.9% | 13.9% |
+| ANI >= 0.95, >= 500 bp | 13,335 | 81.5% | 5.5% |
+| no ANI gate, >= 500 bp | 99,834 | 95.2% | 0.9% |
+
+The ANI gate is the only source of precision. The candidate list holds 95.2% of the truth, but below ANI 0.99 the
+sketch score carries almost no ranking signal, so there is nothing to tune. The two-stage structure is necessary.
+Note also that the 512-candidate cap is NOT the limit: only 495 of 52,055 windows (0.95%) saturate it, median
+candidates per window is 5. Close-relative crowding limits LexicMap's top-128 genome list, not aif's.
+
+**Step 2 - matching the truth's own criterion is worth 1.7 points.** Truth requires a single HSP >= 500 bp at
+>= 99%; the table scored union coverage. Single block >= 500 bp gives 76.7% / 60.6% against 77.1% / 58.9%.
+
+**The truth set is clean.** Its megablast never approached `-max_target_seqs 5000` (max 448 distinct subjects per
+window, p99 = 50); U.fa holds every partner's complete assembly (3,438 contigs, 2,000 genomes, none missing); there
+are no split-HSP artifacts; and low-complexity masking is ruled out - FP windows have HIGHER dinucleotide entropy
+than true positives (3.96 vs 3.90 median).
+
+**Where the 40% of wrong calls come from.** Of 113 cross-genus false positives (287 calls, 174 agreeing):
+
+| class | n | mm2 block | BLAST HSP | BLAST identity |
+|---|---|---|---|---|
+| true positives | 174 | 1,640 bp | 1,732 bp | 99.90% |
+| FP, BLAST hit but < 99% | 72 | 862 bp | 2,396 bp | 96.04% |
+| FP, no BLAST hit at all | 41 | 775 bp | - | - |
+
+In 65 of those 72 (90%) BLAST's HSP is longer than minimap2's block, median ratio 2.03x: minimap2 is reporting a
+short high-identity piece carved out of a longer, more diverged alignment - conservation inside a diverged gene, not
+recent transfer. The remaining 41 are alignments megablast does not see at all at >= 95%; the confirm runs
+`-N 50 -p 0.0 --secondary=yes`, which keeps every repeat mapping minimap2 can produce.
+
+**Next (step 3, revised):** fix the confirm stage, not the screen. Require a >= 99% block to survive extension
+(re-check identity over the merged span, or reject a block a longer overlapping alignment contradicts) and stop
+keeping every secondary alignment. Those 113 FPs separate 76.7% / 60.6% from roughly 77% / 90%+, which would beat
+LexicMap's recall (70.9%) at 17x less time (260 s vs 4,436 s) and turn the two-stage negative into a positive.

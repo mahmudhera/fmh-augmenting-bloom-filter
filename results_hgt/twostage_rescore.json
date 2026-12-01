@@ -1,0 +1,246 @@
+{
+ "truth": 629,
+ "truth_cross_genus": 227,
+ "step1_call_rule": [
+  {
+   "calls": 462,
+   "recall": 0.5262321144674086,
+   "precision": 0.7164502164502164,
+   "xg_calls": 137,
+   "xg_recall": 0.5638766519823789,
+   "xg_prec": 0.9343065693430657,
+   "ani_min": 0.99,
+   "bp_min": 500,
+   "rule": "ANI >= 0.99, aligned >= 500 bp"
+  },
+  {
+   "calls": 436,
+   "recall": 0.4960254372019078,
+   "precision": 0.7155963302752294,
+   "xg_calls": 125,
+   "xg_recall": 0.5242290748898678,
+   "xg_prec": 0.952,
+   "ani_min": 0.99,
+   "bp_min": 1000,
+   "rule": "ANI >= 0.99, aligned >= 1000 bp"
+  },
+  {
+   "calls": 344,
+   "recall": 0.3767885532591415,
+   "precision": 0.688953488372093,
+   "xg_calls": 67,
+   "xg_recall": 0.2775330396475771,
+   "xg_prec": 0.9402985074626866,
+   "ani_min": 0.99,
+   "bp_min": 2000,
+   "rule": "ANI >= 0.99, aligned >= 2000 bp"
+  },
+  {
+   "calls": 4326,
+   "recall": 0.7472178060413355,
+   "precision": 0.10864539990753583,
+   "xg_calls": 1162,
+   "xg_recall": 0.7092511013215859,
+   "xg_prec": 0.13855421686746988,
+   "ani_min": 0.97,
+   "bp_min": 500,
+   "rule": "ANI >= 0.97, aligned >= 500 bp"
+  },
+  {
+   "calls": 4055,
+   "recall": 0.699523052464229,
+   "precision": 0.10850801479654747,
+   "xg_calls": 1025,
+   "xg_recall": 0.6343612334801763,
+   "xg_prec": 0.1404878048780488,
+   "ani_min": 0.97,
+   "bp_min": 1000,
+   "rule": "ANI >= 0.97, aligned >= 1000 bp"
+  },
+  {
+   "calls": 3423,
+   "recall": 0.5596184419713831,
+   "precision": 0.10283377154542798,
+   "xg_calls": 679,
+   "xg_recall": 0.36123348017621143,
+   "xg_prec": 0.12076583210603829,
+   "ani_min": 0.97,
+   "bp_min": 2000,
+   "rule": "ANI >= 0.97, aligned >= 2000 bp"
+  },
+  {
+   "calls": 13335,
+   "recall": 0.8505564387917329,
+   "precision": 0.04011998500187477,
+   "xg_calls": 3355,
+   "xg_recall": 0.8149779735682819,
+   "xg_prec": 0.05514157973174367,
+   "ani_min": 0.95,
+   "bp_min": 500,
+   "rule": "ANI >= 0.95, aligned >= 500 bp"
+  },
+  {
+   "calls": 12557,
+   "recall": 0.8028616852146264,
+   "precision": 0.040216612248148445,
+   "xg_calls": 2939,
+   "xg_recall": 0.7400881057268722,
+   "xg_prec": 0.057162300102075535,
+   "ani_min": 0.95,
+   "bp_min": 1000,
+   "rule": "ANI >= 0.95, aligned >= 1000 bp"
+  },
+  {
+   "calls": 10904,
+   "recall": 0.6502384737678856,
+   "precision": 0.03750917094644167,
+   "xg_calls": 2068,
+   "xg_recall": 0.43612334801762115,
+   "xg_prec": 0.047872340425531915,
+   "ani_min": 0.95,
+   "bp_min": 2000,
+   "rule": "ANI >= 0.95, aligned >= 2000 bp"
+  },
+  {
+   "calls": 27723,
+   "recall": 0.9300476947535771,
+   "precision": 0.021101612379612597,
+   "xg_calls": 6313,
+   "xg_recall": 0.9074889867841409,
+   "xg_prec": 0.03263107872643751,
+   "ani_min": 0.93,
+   "bp_min": 500,
+   "rule": "ANI >= 0.93, aligned >= 500 bp"
+  },
+  {
+   "calls": 26303,
+   "recall": 0.8807631160572337,
+   "precision": 0.02106223624681595,
+   "xg_calls": 5579,
+   "xg_recall": 0.8281938325991189,
+   "xg_prec": 0.03369779530381789,
+   "ani_min": 0.93,
+   "bp_min": 1000,
+   "rule": "ANI >= 0.93, aligned >= 1000 bp"
+  },
+  {
+   "calls": 23072,
+   "recall": 0.7201907790143084,
+   "precision": 0.019634188626907075,
+   "xg_calls": 4089,
+   "xg_recall": 0.5066079295154186,
+   "xg_prec": 0.028124235754463194,
+   "ani_min": 0.93,
+   "bp_min": 2000,
+   "rule": "ANI >= 0.93, aligned >= 2000 bp"
+  },
+  {
+   "calls": 61201,
+   "recall": 0.972972972972973,
+   "precision": 0.009999836603977059,
+   "xg_calls": 12403,
+   "xg_recall": 0.947136563876652,
+   "xg_prec": 0.017334515842941225,
+   "ani_min": 0.9,
+   "bp_min": 500,
+   "rule": "ANI >= 0.90, aligned >= 500 bp"
+  },
+  {
+   "calls": 59201,
+   "recall": 0.9236883942766295,
+   "precision": 0.009814023411766694,
+   "xg_calls": 11350,
+   "xg_recall": 0.8678414096916299,
+   "xg_prec": 0.0173568281938326,
+   "ani_min": 0.9,
+   "bp_min": 1000,
+   "rule": "ANI >= 0.90, aligned >= 1000 bp"
+  },
+  {
+   "calls": 52483,
+   "recall": 0.7551669316375199,
+   "precision": 0.009050549701808205,
+   "xg_calls": 8354,
+   "xg_recall": 0.5374449339207048,
+   "xg_prec": 0.014603782619104621,
+   "ani_min": 0.9,
+   "bp_min": 2000,
+   "rule": "ANI >= 0.90, aligned >= 2000 bp"
+  },
+  {
+   "calls": 99834,
+   "recall": 0.9761526232114467,
+   "precision": 0.006150209347516878,
+   "xg_calls": 22771,
+   "xg_recall": 0.9515418502202643,
+   "xg_prec": 0.009485749418119537,
+   "ani_min": 0.0,
+   "bp_min": 500,
+   "rule": "no ANI gate, aligned >= 500 bp"
+  },
+  {
+   "calls": 97791,
+   "recall": 0.9268680445151033,
+   "precision": 0.005961693816404373,
+   "xg_calls": 21698,
+   "xg_recall": 0.8722466960352423,
+   "xg_prec": 0.009125265001382617,
+   "ani_min": 0.0,
+   "bp_min": 1000,
+   "rule": "no ANI gate, aligned >= 1000 bp"
+  },
+  {
+   "calls": 90118,
+   "recall": 0.7583465818759937,
+   "precision": 0.005293060209946959,
+   "xg_calls": 18258,
+   "xg_recall": 0.5418502202643172,
+   "xg_prec": 0.006736772921459086,
+   "ani_min": 0.0,
+   "bp_min": 2000,
+   "rule": "no ANI gate, aligned >= 2000 bp"
+  }
+ ],
+ "step2_confirm_rule": [
+  {
+   "calls": 1251,
+   "recall": 0.8028616852146264,
+   "precision": 0.40367705835331735,
+   "xg_calls": 297,
+   "xg_recall": 0.7709251101321586,
+   "xg_prec": 0.5892255892255892,
+   "screen_ani": 0.95,
+   "rule": "union coverage >= 500 bp (current)"
+  },
+  {
+   "calls": 1194,
+   "recall": 0.7996820349761526,
+   "precision": 0.4212730318257956,
+   "xg_calls": 287,
+   "xg_recall": 0.7665198237885462,
+   "xg_prec": 0.6062717770034843,
+   "screen_ani": 0.95,
+   "rule": "SINGLE block >= 500 bp (= truth)"
+  },
+  {
+   "calls": 806,
+   "recall": 0.6963434022257552,
+   "precision": 0.543424317617866,
+   "xg_calls": 198,
+   "xg_recall": 0.6387665198237885,
+   "xg_prec": 0.7323232323232324,
+   "screen_ani": 0.95,
+   "rule": "single block >= 1 kb"
+  },
+  {
+   "calls": 388,
+   "recall": 0.43402225755166934,
+   "precision": 0.7036082474226805,
+   "xg_calls": 79,
+   "xg_recall": 0.3039647577092511,
+   "xg_prec": 0.8734177215189873,
+   "screen_ani": 0.95,
+   "rule": "single block >= 2 kb"
+  }
+ ]
+}

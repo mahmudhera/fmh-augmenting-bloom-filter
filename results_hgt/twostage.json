@@ -59,6 +59,32 @@
    "recall_cross_genus": 0.7092511013215859,
    "precision_cross_genus": 0.9817073170731707,
    "seconds": 4435.79
+  },
+  {
+   "stage": "aif screen at ANI >= 95% + LexicMap on 19,763 candidates",
+   "calls": 629,
+   "recall_cross_genus": 0.709,
+   "precision_cross_genus": 0.976,
+   "seconds": 5158,
+   "screen_s": 42,
+   "index_s": 1826,
+   "search_s": 3290,
+   "genomes": 19763
+  },
+  {
+   "stage": "LexicMap on the 2,000-genome truth universe only (not a fair baseline)",
+   "calls": 743,
+   "recall_cross_genus": 0.969,
+   "precision_cross_genus": 0.909,
+   "seconds": 960,
+   "note": "U is an artificially thin database: it holds 728 of the 19,763 candidates and few of the queries close relatives"
   }
- ]
+ ],
+ "why_screening_does_not_help_lexicmap": {
+  "candidates": 19763,
+  "same_genus_as_a_query": 6800,
+  "share": 0.344,
+  "queries_span_genera": 55,
+  "explanation": "LexicMap keeps the top 128 genomes per window. A third of the candidates are same-genus relatives of the queries and fill that list whatever the database size, so distant true partners are crowded out. A screen cannot remove them: they are the highest-identity candidates. The lever is LexicMaps top-N, not the database size."
+ }
 }
