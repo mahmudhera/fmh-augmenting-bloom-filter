@@ -272,3 +272,92 @@ confirmable candidate list", not "finds more".
 **Untested and untestable here:** LexicMap at n ~ 512. The SSD index is gone; the 504 GB copy on /usr1 is on
 spinning disk where LexicMap degrades ~560x. If LexicMap reaches ~75% at 512 candidates, only throughput
 remains.
+
+## C7 (proposed). What binning throws away: reference recruitment of short metagenomic contigs
+
+**The experiment it improves:** none of the existing seven. It adds a second application, of a different query
+shape from the atlas's 5 kb windows, to answer the reviewer question the atlas alone cannot: is this a
+general-purpose search index or a one-trick pipeline?
+
+**The routine analysis.** Assemble a metagenome, bin it, report what fraction of the assembly ended up in bins,
+assign taxonomy to the bins. The acknowledged loss is that binners refuse short contigs by construction.
+
+**The loss, measured in the 133 SPIRE assemblies already on disk** (27.8 Gbp of contigs >= 1 kb):
+
+| length | contigs | Gbp | share | binned |
+|---|---|---|---|---|
+| 1-2 kb | 6.00 M | 8.12 | 29.2% | **0** |
+| 2-5 kb | 2.36 M | 6.98 | 25.1% | 45% of bp |
+| 5-10 kb | 0.54 M | 3.70 | 13.3% | 78% |
+| >= 10 kb | 0.34 M | 8.98 | 32.3% | 85% |
+
+Binning assigns 49.2% of bases >= 1 kb. SPIRE's binner never kept a contig under 2 kb, so the 1-2 kb band -
+29% of all assembled DNA - is discarded entirely. Contigs of 0.5-1 kb, which SPIRE's table excludes, carry
+another ~20% of assembled bases.
+
+**Why aif.** Report 3's decisive finding is the short-contig regime: on 0.5-1 kb contigs skani reports 23% of
+homologous contigs and aif 95%, at 9x lower AF error. Kraken2 on the GTDB database collapses the same way
+(species accuracy 44% at 0.5-1 kb, 59% at 1-2 kb, 92% at >= 20 kb) - and that is on simulated contigs from
+genomes that are in the database. Short contigs are where every routine tool degrades and where binning gives
+up, and they are a third to a half of a real assembly.
+
+### Pilot (done): `bench_real/hgt_recruit_pilot.py`, `results_hgt/recruit_pilot.json`
+
+One sample each from gut, soil, marine, engineered; all contigs >= 500 bp, cut into 5 kb windows; 1.84 Gbp
+searched against all 199,923 GTDB representatives in **108 s** (17 Mbp/s). Recruited = some window at >= 95%
+ANI with AF >= 0.5.
+
+| length | unbinned contigs | Mbp | recruited (bp) | >= 90% ANI |
+|---|---|---|---|---|
+| 500 bp-1 kb | 1,159,485 | 775.1 | **43.2%** | 49.1% |
+| 1-2 kb | 315,235 | 423.7 | **50.4%** | 59.1% |
+| 2-5 kb | 64,036 | 163.0 | 53.0% | 64.1% |
+| 5-10 kb | 3,078 | 20.1 | 55.7% | 64.6% |
+| >= 10 kb | 713 | 13.0 | 68.8% | 73.8% |
+
+By habitat, share of unbinned bases recruited: gut 83.7%, engineered 63.2%, marine 45.7%, soil 23.2%. At
+matched length, binned contigs recruit better than unbinned (>= 10 kb: 83.6% vs 68.8%) - binning keeps the
+abundant, well-represented organisms.
+
+Across the four samples, binning assigns 21.7% of assembled bases >= 500 bp; binning plus recruitment assigns
+58.4%.
+
+### Confirmation (done): `bench_real/hgt_recruit_confirm.py`
+
+aif's identity estimate is the project's known weak link, so the claims were aligned. 1,000 recruited contigs
+sampled across the three short bands, each aligned with minimap2 (asm10, --eqx) to its claimed GTDB
+representative; confirmed at >= 95% identity over >= 50% of the contig.
+
+| length | sampled | confirmed | precision | median aif - minimap2 ANI |
+|---|---|---|---|---|
+| 500 bp-1 kb | 400 | 358 | 89.5% | 0.00 pp |
+| 1-2 kb | 400 | 358 | 89.5% | 0.10 pp |
+| 2-5 kb | 200 | 185 | 92.5% | 0.09 pp |
+| all | 1,000 | 901 | **90.1%** | |
+
+The identity estimate is **unbiased to 0.1 pp on real metagenome contigs** in the regime recruitment uses -
+the documented over-estimation is below 90% identity and does not bite here. This is an independent check of
+report 3's ANI caveat on data that is neither simulated nor from the calibration species.
+
+Precision is 90% because the pilot quotes aif's call directly. The full experiment confirms every recruitment
+by alignment, as C1/C6 do, so the delivered figure is the confirmed one (~39% of 0.5-1 kb mass, ~45% of 1-2 kb)
+at 100% precision by construction. Applying the per-band precision, binning 21.7% -> binning + confirmed
+recruitment ~54.8%, a 2.5x increase.
+
+### Full run, if approved
+
+1. All contigs >= 500 bp of the 133 assemblies vs all GTDB representatives (~1 h at the measured rate).
+2. Confirm every recruitment with minimap2, grouped by reference so each reference is indexed once
+   (comparable to C6's confirm stage: 2,104 s for 9.37 M pairs). A few hours.
+3. Report per assembly: binned / newly recruited to a species / recruited but matching multiple genera
+   (mobile) / unrecruited, by habitat and length. The multi-genus split matters: Phase 25 showed unbinned
+   contigs carry multi-family blocks 3.3x as often, so the recovered mass is disproportionately mobile DNA -
+   valuable, and not safely binnable either.
+4. Comparators already on disk: Kraken2 with the GTDB database (built; 83 GB RAM, ~74 s per contig set - same
+   reference set, so the comparison is clean), mash, fastANI, sourmash. skani would need a `cargo install`.
+
+**Honest caveats.** (a) minimap2 may fail to align genuinely homologous short contigs - 14 of 400 in the
+0.5-1 kb band produced no alignment at all - so 90.1% is a lower bound on precision. (b) Soil recruits at 23%;
+that is the result, not a failure, but it means the "recovered mass" headline is habitat-dependent and must be
+reported per habitat. (c) Recruiting a contig to a species is not the same as binning it safely; the
+multi-genus flag is required, not optional.
