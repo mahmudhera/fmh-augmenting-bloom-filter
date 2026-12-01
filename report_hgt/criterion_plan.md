@@ -361,3 +361,86 @@ recruitment ~54.8%, a 2.5x increase.
 that is the result, not a failure, but it means the "recovered mass" headline is habitat-dependent and must be
 reported per habitat. (c) Recruiting a contig to a species is not the same as binning it safely; the
 multi-genus flag is required, not optional.
+
+## C7 done. Binning discards half the assembly; recruitment returns most of what GTDB covers
+
+`bench_real/hgt_recruit.py`, `results_hgt/recruit/summary.json`, `results_hgt/recruit/confirm.json`.
+120 SPIRE assemblies, every contig >= 500 bp cut into 5 kb windows and searched against all 199,923 GTDB
+representatives: **40.52 Gbp, 28.1 M contigs, 3,904 s** (65 min). Recruitment is counted in BASES (window
+lengths), not contigs, so a long contig with one matching window cannot inflate the mass.
+
+### Recruitment by contig length
+
+| length | binned | contigs | Gbp | rec >= 95% | >= 90% | multi-genus |
+|---|---|---|---|---|---|---|
+| 500 bp-1 kb | no | 18.87 M | 12.74 | 34.6% | 40.3% | 5.2% |
+| 1-2 kb | no | 6.00 M | 8.12 | 42.1% | 50.5% | 5.0% |
+| 2-5 kb | no | 1.46 M | 3.85 | 43.5% | 53.6% | 5.9% |
+| 2-5 kb | yes | 0.90 M | 3.13 | 50.6% | 61.9% | 2.5% |
+| 5-10 kb | no | 0.12 M | 0.80 | 38.1% | 46.7% | 13.9% |
+| 5-10 kb | yes | 0.42 M | 2.90 | 55.3% | 65.0% | 3.5% |
+| >= 10 kb | no | 0.06 M | 1.32 | 36.1% | 43.7% | 19.8% |
+| >= 10 kb | yes | 0.28 M | 7.65 | 62.5% | 70.5% | 11.3% |
+
+**The pilot was optimistic.** It drew gut, soil, marine and engineered; gut is among the most recruitable
+habitats there is. Adding sediment, freshwater and plant takes 0.5-1 kb from 43.2% to 34.6% and 1-2 kb from
+50.4% to 42.1%. Quote the full-run numbers.
+
+### By habitat, share of unbinned bases recruited
+
+host_other 83.5%, gut 57.3%, engineered 54.1%, plant 36.0%, freshwater 31.8%, soil 30.7%, marine 29.2%,
+sediment 19.9%.
+
+The informative quantity is the gap between binned and unbinned within a habitat: small in host-associated
+samples (gut 77.9 vs 57.3), large in environmental ones (sediment 46.9 vs 19.9, freshwater 60.4 vs 31.8).
+In those habitats binning is not merely dropping short contigs, it is dropping the part of the community GTDB
+does not cover.
+
+### An inversion worth reporting
+
+For BINNED contigs recruitment rises with length (50.6% -> 62.5%). For UNBINNED contigs it does not: it peaks
+at 2-5 kb (43.5%) and falls to 36.1% at >= 10 kb, while the multi-genus share of recruited mass climbs from
+5.2% to 19.8%. Long unbinned contigs are a different population from short unbinned ones - not fragments a
+binner happened to drop, but sequences it could not place because they are compositionally mixed, matching
+several genera for the same reason. This is Phase 25's multi-family result arriving from an independent
+measurement.
+
+### Alignment confirmation
+
+19,200 recruitments - 600 per (length band x habitat x binned) cell, contigs < 5 kb - aligned with minimap2
+(asm10, --eqx) to their claimed representative; confirmed at >= 95% identity over >= 50% of the contig.
+
+| length | sampled | confirmed | precision |
+|---|---|---|---|
+| 500 bp-1 kb, unbinned | 4,800 | 4,275 | 89.1% |
+| 1-2 kb, unbinned | 4,800 | 4,259 | 88.7% |
+| 2-5 kb, unbinned | 4,800 | 4,267 | 88.9% |
+| 2-5 kb, binned | 4,800 | 4,343 | 90.5% |
+
+**Precision does not decay with contig length.** A species-level call on a 525-byte contig is as reliable as
+one on a 4 kb contig (89.1% vs 88.9%). It is also uniform across habitats - 85.7% (sediment, 0.5-1 kb) to
+94.2% (marine, 2-5 kb) - so the habitat gradient in recruitment rate is a property of GTDB's coverage, not of
+differential error. Sediment's 19.9% is real.
+
+Median aif - minimap2 ANI: **0.03, 0.08, 0.06 pp** across the three bands. The identity estimate is unbiased
+on 40 Gbp of real metagenomic contigs; report 3's documented over-estimation lies below 90% identity and does
+not reach the regime recruitment uses.
+
+### The accounting, confirmation-corrected
+
+| | share of 40.52 Gbp |
+|---|---|
+| binned | 33.8% |
+| + unbinned recruited, raw | 59.1% |
+| + unbinned recruited, confirmation-corrected | **56.3%** |
+
+**+9.15 Gbp of newly assigned DNA, a 1.67x increase over binning alone, and 76% of it lies in contigs under
+2 kb** - the band binning never considers. Those two bands hold 20.9 Gbp, 51.5% of everything assembled.
+
+**Caveats.** (a) The confirmation sampled contigs < 5 kb, so the >= 5 kb unbinned bands carry the 2-5 kb rate
+as a proxy; they are ~8% of the recovered mass. (b) minimap2 failed to align 141 of 14,400 short contigs at
+all, so these precisions are lower bounds. (c) The pipeline as shipped would confirm every recruitment, making
+precision 100% by construction and the recovered mass the corrected figure; exhaustive confirmation of ~15-18 M
+recruitments was not run - a stratified 19,200 gives each cell's rate to well under a point at minutes rather
+than hours. (d) Recruiting a contig to a species is not binning it: 6.2% of recruited unbinned mass matches two
+or more genera and carries that flag.
