@@ -284,3 +284,54 @@ recent transfer. The remaining 41 are alignments megablast does not see at all a
 (re-check identity over the merged span, or reject a block a longer overlapping alignment contradicts) and stop
 keeping every secondary alignment. Those 113 FPs separate 76.7% / 60.6% from roughly 77% / 90%+, which would beat
 LexicMap's recall (70.9%) at 17x less time (260 s vs 4,436 s) and turn the two-stage negative into a positive.
+
+## Confirming every candidate (2026-12-01): 89% cross-genus recall at a third of LexicMap's cost
+
+Rather than making the confirm stage stricter, the whole candidate list was confirmed once
+(`hgt_twostage.py confirm 0.0`, 2,052,291 pairs over 51,868 genomes, 25,208 calls in 1,367 s on 40 processes).
+Results are keyed by (window, partner), so every screen threshold is a subset - no re-running
+(`bench_real/hgt_sweep.py`, `results_hgt/twostage_sweep.json`).
+
+| screen ANI | genomes aligned | calls | xg recall | xg prec | seconds |
+|---|---|---|---|---|---|
+| 0.99 | 2,469 | 390 | 55.5% | 93.3% | 107 |
+| 0.97 | 10,258 | 881 | 68.7% | 70.9% | 313 |
+| 0.95 | 19,763 | 1,194 | 76.7% | 60.6% | 563 |
+| 0.93 | 30,331 | 1,358 | 85.0% | 59.6% | 841 |
+| 0.90 | 43,620 | 1,508 | **89.0%** | 58.6% | 1,192 |
+| no gate (0.88 floor) | 51,868 | 1,523 | 89.4% | 58.5% | 1,409 |
+| LexicMap, top 128, whole GTDB | - | 626 | 70.9% | 98.2% | 4,436 |
+
+Recall against the published truth beats LexicMap by 18 points at 3.7x less time. Precision against that truth is
+58.5%, but that number does not mean what it appears to.
+
+**Every disputed call is a real alignment.** All 144 cross-genus calls the published truth rejects were
+re-adjudicated (`bench_real/hgt_adjudicate.py`): minimap2's own >= 99% block was cut out and megablast run on it
+alone, with the truth's settings. 144 of 144 confirmed at >= 99% over >= 500 bp. None is an alignment error. The
+breakdown of why the truth misses them:
+
+| mechanism | n | share |
+|---|---|---|
+| block embedded in a longer, more diverged HSP | 81 | 56.2% |
+| no megablast HSP at all - extended below the `-perc_identity 95` floor | 47 | 32.6% |
+| HSP ~= the block, just under 500 bp or just under 99% | 16 | 11.1% |
+
+Both of the first two are one mechanism: megablast extends a high-identity core into diverged flanks and emits a
+single HSP, whose identity then falls below 99% (81) or below the 95% reporting floor and vanishes (47). HSP
+containment cleanup means the core is never reported separately. Proven on one pair - for
+`GCA_019316985.1|0|390000` vs `GCF_900636535.1` megablast emits exactly one HSP, 5,015 bp at 95.733%, while
+minimap2 reports 3,306 bp at 99.43% inside it.
+
+For the 81 embedded blocks the boundary is sharp, which is what a transferred block with diverged flanks looks
+like: median block 811 bp at 99.19% inside an HSP of 2,418 bp at 96.01%, a 6.1 pp median discontinuity
+(98% >= 3 pp, 63% >= 5 pp, 23% >= 10 pp).
+
+**What is NOT established:** that precision is ~100%. Adding the disputed calls to the truth makes precision
+trivially 100% and is circular. The honest statement is that no call is an alignment error, and that whether an
+embedded >= 99% / >= 500 bp block counts as HGT is a criterion choice - a recent transfer with diverged flanks and
+a conserved core in a vertically inherited gene both produce one. The 16 borderline cases and the lower-
+discontinuity tail are genuinely ambiguous. The paper should state the criterion explicitly rather than inherit
+whole-window megablast's.
+
+**Consequence for the manuscript:** the two-stage pipeline finds transfers that a whole-window BLAST criterion
+structurally cannot report. That is a positive result and a methodological point, not just a speed claim.

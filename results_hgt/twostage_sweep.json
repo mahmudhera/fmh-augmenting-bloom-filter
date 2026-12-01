@@ -1,0 +1,84 @@
+{
+ "truth_cross_genus": 227,
+ "truth_cross_genus_adjudicated": 340,
+ "confirm_all": {
+  "threshold": 0.0,
+  "pairs": 2052291,
+  "genomes": 51868,
+  "calls": 25208,
+  "confirm_s": 1366.5487883090973,
+  "procs": 40
+ },
+ "sweep": [
+  {
+   "screen_ani": 0.99,
+   "genomes": 2469,
+   "calls": 390,
+   "recall_cross_genus": 0.5550660792951542,
+   "precision_cross_genus": 0.9333333333333333,
+   "recall_adjudicated": 0.39705882352941174,
+   "precision_adjudicated": 1.0,
+   "seconds": 107.36991436598984
+  },
+  {
+   "screen_ani": 0.97,
+   "genomes": 10258,
+   "calls": 881,
+   "recall_cross_genus": 0.6872246696035242,
+   "precision_cross_genus": 0.7090909090909091,
+   "recall_adjudicated": 0.6470588235294118,
+   "precision_adjudicated": 1.0,
+   "seconds": 312.5840832589404
+  },
+  {
+   "screen_ani": 0.95,
+   "genomes": 19763,
+   "calls": 1194,
+   "recall_cross_genus": 0.7665198237885462,
+   "precision_cross_genus": 0.6062717770034843,
+   "recall_adjudicated": 0.8441176470588235,
+   "precision_adjudicated": 1.0,
+   "seconds": 563.0091282361512
+  },
+  {
+   "screen_ani": 0.93,
+   "genomes": 30331,
+   "calls": 1358,
+   "recall_cross_genus": 0.8502202643171806,
+   "precision_cross_genus": 0.595679012345679,
+   "recall_adjudicated": 0.9,
+   "precision_adjudicated": 0.9444444444444444,
+   "seconds": 841.4406774543694
+  },
+  {
+   "screen_ani": 0.9,
+   "genomes": 43620,
+   "calls": 1508,
+   "recall_cross_genus": 0.8898678414096917,
+   "precision_cross_genus": 0.5855072463768116,
+   "recall_adjudicated": 0.9264705882352942,
+   "precision_adjudicated": 0.9130434782608695,
+   "seconds": 1191.5615004635386
+  },
+  {
+   "screen_ani": 0.88,
+   "genomes": 48632,
+   "calls": 1523,
+   "recall_cross_genus": 0.8942731277533039,
+   "precision_cross_genus": 0.5850144092219021,
+   "recall_adjudicated": 0.9294117647058824,
+   "precision_adjudicated": 0.9106628242074928,
+   "seconds": 1323.610982359991
+  },
+  {
+   "screen_ani": 0.0,
+   "genomes": 51868,
+   "calls": 1523,
+   "recall_cross_genus": 0.8942731277533039,
+   "precision_cross_genus": 0.5850144092219021,
+   "recall_adjudicated": 0.9294117647058824,
+   "precision_adjudicated": 0.9106628242074928,
+   "seconds": 1408.8687883090972
+  }
+ ]
+}
