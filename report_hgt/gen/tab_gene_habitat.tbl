@@ -1,0 +1,20 @@
+.TS
+center box tab(@);
+c c c c c c c c c
+c c c c c c c c c
+l n n n n n n n n.
+habitat of the@genomes@genes on@transpo-@integrase,@conjug.,@antimicrob.@metal@ribosome,
+exchanging pair@@shared blocks@sase@recomb.@T4SS@resistance@resist.@transl.
+_
+gut@7,151@214,566@2.2@3.3@4.5@2.3@1.4@0.4
+host, other sites@521@16,099@6.2@6.2@3.4@3.6@11.2@0.2
+food@193@7,515@8.1@4.3@8.0@2.0@12.9@0.1
+engineered@2,075@53,782@4.1@5.2@4.3@1.9@5.9@0.4
+marine@2,600@67,177@3.2@2.8@3.5@2.2@8.8@0.3
+plant@124@3,949@4.4@11.6@8.9@1.2@8.3@0.4
+freshwater@838@15,740@3.1@5.5@4.2@1.2@4.3@0.6
+soil@637@20,999@3.3@6.0@4.3@1.7@6.4@0.3
+sediment@349@7,733@1.8@2.5@2.6@2.4@4.3@0.5
+extreme@921@21,679@2.2@1.7@3.0@1.5@2.1@0.6
+subsurface@744@11,883@2.2@6.9@2.1@0.8@3.9@0.6
+.TE

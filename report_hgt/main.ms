@@ -316,7 +316,9 @@ in background, mercuric reductase \f[I]merA\f[R] 285 against 10, and the tetracy
 genes become more prominent with distance: they are 8.2% of genes on blocks shared between phyla, against 2.8%
 overall. By habitat (Table 5), resistance genes make up 4.4\(en4.7% of the shared genes of gut, other host and food
 genomes, against 1.4\(en1.8% for freshwater, soil and plant genomes and 0.2% for extreme habitats, while metal
-resistance is highest in marine and subsurface genomes.
+resistance is highest in marine and subsurface genomes. These are raw shares, and they should not be read as a
+habitat effect on what moves: Section 10 shows that on the full atlas the difference is the genomes' own gene
+content and their lineages, and that it does not survive matching.
 .ne 3.0i
 .PSPIC -C figs/fig_func.eps 4.6i
 .FC 1
@@ -914,6 +916,113 @@ partner is a species representative, so multiresistant strains chosen as represe
 single complete genomes of \f[I]Proteus\f[R], \f[I]Aquipseudomonas\f[R], \f[I]Providencia\f[R] and
 \f[I]Enterobacter\f[R] carry 61\(en74 of the families. Sharing gives no direction. What the search adds is reach: for each resistance gene of 5,941 pathogen
 genomes, every genus among the 199,923 representatives that carries it nearly identically.
+.H1 "What moves where: gene content by habitat"
+.LP
+Sections 6 and 7.4 place recent exchange in host-associated and engineered habitats, and Section 7.6 shows that
+placement surviving lineage and pathogen-sampling controls. This section asks the next question: is the DNA that
+moves there also \f[I]different\f[R] DNA \(em the classes selection would favour in those habitats, metal and
+antimicrobial resistance and mobile elements \(em against exchange between genomes of natural habitats? No new
+sequence analysis is done. The annotation of Section 7.3 is re-keyed by habitat
+(\f[CR]bench_real/hgt_gene_habitat.py\f[R]): the same 1,502,115 genes on the 151,196 shared regions and 1,537,056
+genes on background windows of the same 46,467 genomes, with the same class rules applied to both sides of every
+comparison. A region counts for habitat \f[I]h\f[R] when the genome carrying it has habitat \f[I]h\f[R] and at
+least one of its cross-genus partners on that region does too; 16,153 genomes and 441,122 shared genes qualify.
+.LP
+\f[B]The signature of transfer is the same in every habitat\f[R] (Figure 5, top; Table 24). Against background
+windows of the same genomes, with each genome its own Mantel\(enHaenszel stratum, transposases are enriched 1.8 to
+8.1 times, integrases and recombinases 1.7 to 11.6, conjugation machinery 2.1 to 8.9, metal resistance 1.4 to 12.9
+and antimicrobial resistance 0.8 to 3.6, while ribosomal and translation genes are depleted to 0.08\(en0.59. Every
+habitat shows it, the natural ones included; the ranked extremes are as often natural as human-associated (metal
+resistance is highest in food and other host sites, 12.9 and 11.2, but marine is third at 8.8 and plant fourth at
+8.3; integrases are highest in plant genomes at 11.6).
+.LP
+\f[B]What separates the habitats is how much DNA moves, not which\f[R] (Figure 5, bottom; Table 25). The test is a
+ratio of two odds ratios, computed the same way on both: how much more of a class the host-associated and
+engineered group carries on \f[I]shared\f[R] DNA than the natural group, over how much more it carries on
+\f[I]background\f[R] DNA. The second term is the composition control made explicit. Genomes are matched on GTDB
+family, so only the 276 families holding genomes of both groups contribute (9,940 against 4,548 genomes; 291,962
+against 115,598 genes), and p-values come from permuting the group label among genomes of the same family, with
+Benjamini\(enHochberg over the 13 classes.
+.IP \(bu 0.2i
+\f[B]Antimicrobial resistance: no difference.\f[R] 1.11, interval 0.89\(en1.35, q = 0.50. The interval excludes
+anything above 1.35, so a habitat effect on the resistance content of transferred DNA of the size the raw shares
+suggest is ruled out, not merely unproven.
+.IP \(bu 0.2i
+\f[B]Metal resistance: if anything the other way.\f[R] 0.80, 0.61\(en1.01, q = 0.16.
+.IP \(bu 0.2i
+\f[B]Conjugation machinery, integrases, phage, defence: nothing.\f[R] 0.91, 1.15, 0.91 and 1.00, all q > 0.5.
+.IP \(bu 0.2i
+\f[B]Transposases are the one candidate, and a weak one.\f[R] 1.28, 1.01\(en1.68, raw p = 0.047 but q = 0.10.
+It is stronger at genus strata (1.55, p = 0.011) and among MAGs (1.73, p = 0.032) than among isolates
+(1.18, n.s.), which argues against a lineage artifact but not against chance.
+.IP \(bu 0.2i
+\f[B]What does survive correction is not a selection story.\f[R] Shared DNA of the human-associated group is
+poorer in KEGG-annotated genes (other orthologs 0.86, q = 0.004; transporters 0.84, q = 0.004) and richer in genes
+with no KEGG ortholog at all (1.15, 1.09\(en1.23, q = 0.004), with a smaller excess of replication and repair
+genes (1.20, q = 0.026).
+.LP
+Per habitat, each against all other labelled habitats on the same footing, the picture is the same (Figure 5,
+bottom). \f[B]Engineered systems are the best-powered habitat in the atlas\f[R] \(em 325 families carry both
+engineered and non-engineered genomes \(em and are flat on every class the hypothesis names: transposases 1.14
+(0.90\(en1.58), integrases 1.22 (0.91\(en1.63), conjugation 1.00 (0.71\(en1.34), antimicrobial resistance 0.94
+(0.71\(en1.17), metal resistance 0.92 (0.69\(en1.16). Their one surviving cell is again unannotated DNA (1.15,
+q = 0.03). Of 143 habitat-by-class tests, seven survive Benjamini\(enHochberg, and the largest is \f[I]marine\f[R]
+metal resistance (1.61, 1.25\(en2.11, q = 0.03) \(em a natural habitat. Subsurface genomes are depleted in all
+three mobile and resistance classes (0.44\(en0.53).
+.LP
+\f[B]Controls.\f[R] Dropping the priority-pathogen lineages and clinical isolates of Section 7.6 changes nothing
+(resistance 1.04, metal 0.89, transposases 1.32, p = 0.053). Isolates and MAGs separately agree. Matching on genus
+instead of family agrees. Regions whose partners are all from \f[I]other\f[R] habitats carry the same enrichments
+as within-habitat regions (engineered: transposases 4.6 against 4.1, metal 6.3 against 5.9), so these are
+properties of transferred DNA, not of same-habitat pairs. Background windows come from the genomes that transfer,
+which already hold past transfers, so every enrichment here is conservative.
+.LP
+\f[B]What this costs the paper, and what it buys.\f[R] The raw per-habitat shares of Table 5 \(em resistance 4.4%
+of gut shared genes against 1.6% for soil \(em do not survive. Part is the genomes' own content (the background
+column of Table 5 already differs) and the rest is lineage: within families that hold both, the difference goes
+away. So \(lqselection in human-made habitats shapes which genes move\(rq is not supported, and should not be
+written. What is supported is sharper than what it replaces: the mobile-and-resistance signature of transferred
+DNA is close to universal across the bacterial tree and across habitats, and the habitat result of Sections 6 and 7.4 is
+a statement about opportunity \(em contact rate between lineages \(em rather than about cargo. The mechanism
+question is therefore still open, and the next test should be of contact rate, not of gene content.
+.LP
+\f[B]Limits.\f[R] Biocide and quaternary-ammonium resistance is not a separate class under the rules of
+Section 7.3; it falls into antimicrobial resistance and transporters, and is not resolved here. Habitat labels
+cover 22,418 of the 46,467 genomes that carry shared regions (48%), and 16,153 of those have a cross-genus partner
+of the same habitat, so the analysis sees a third of the atlas. The permutation p-value cannot fall below 1/1001, so q values at
+that floor are upper bounds. Classes are assigned by first matching rule, so they are coarse by construction \(em
+but identically coarse on both sides of every comparison.
+.ne 7.6i
+.PSPIC -C figs/fig_gene_habitat.eps 6.4i
+.FC 5
+Top: enrichment of each gene class on cross-genus shared DNA over background windows of the same genomes
+(Mantel\(enHaenszel, each genome its own stratum). Bottom: whether that enrichment is specific to the habitat,
+against all other labelled habitats, matched on GTDB family. Bars are 95% bootstrap intervals over genomes,
+uncorrected for the 143 tests; q values are in Table 25 and the result file. One interval (extreme habitats,
+conjugation, 0.11\(en9.30) runs off the lower panel.
+.FE
+.ne 2.9i
+.TC 24
+Gene classes on blocks shared between genera of the same habitat, against background windows of the same genomes:
+Mantel\(enHaenszel odds ratio with each genome its own stratum.
+.TCE
+.ps 8.5
+.vs 10.5p
+.so gen/tab_gene_habitat.tbl
+.ps \n(PS
+.vs \n(VSp
+.ne 2.9i
+.TC 25
+Host-associated and engineered habitats against natural ones, matched on GTDB family. \(lqOdds ratio, shared\(rq:
+how much more of the class the first group carries on shared DNA; \(lqbackground\(rq: the same on background
+windows; \(lqinteraction\(rq: their ratio, the excess on shared DNA alone. Intervals are bootstraps over genomes,
+q is Benjamini\(enHochberg over the 13 classes from a permutation of the group label within families.
+.TCE
+.ps 8.5
+.vs 10.5p
+.so gen/tab_gene_habitat_contrast.tbl
+.ps \n(PS
+.vs \n(VSp
 .H1 "Reproduction"
 .LP
 .EQ
@@ -952,7 +1061,9 @@ $P bench_real/hgt_magcheck.py $T
 $P bench_real/hgt_ecology.py ${T}_mobile all isolate   # and: mag
 for s in select proteins diamond validate windows search analyze; do
   $P bench_real/hgt_amr.py $s; done   # Section 8
+$P bench_real/hgt_gene_habitat.py $T   # Section 10; then scripts/summary_gene_habitat.py
 /usr/bin/python3 -I scripts/hgt_report.py; report_hgt/build.sh
+/usr/bin/python3 -I scripts/summary_gene_habitat.py   # Figure 5, Tables 24-25
 .ps \n(PS
 .vs \n(VSp
 .ft R

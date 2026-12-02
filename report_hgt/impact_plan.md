@@ -21,13 +21,13 @@ realistic methods venues, Nature Methods only if framed as enabling atlas-scale 
 | diversity of natural communities | argued from literature only (engineered systems are species-rich yet top-ranked) |
 | habitat labels coarse, half missing | open |
 | speed vs newest competitor | closed, honestly (**restated 2026-12-02**): uncapped, LexicMap finds 100% of truth partners; at an equal candidate budget of 128 the two are indistinguishable (aif 32.1-34.7% vs LexicMap 29.0-35.8%). aif's ceiling is its ANI detection floor (~0.88; the k = 20 level grid stops at 0.8645). The claim is cost and shape - a median of 10 candidates per window in 42 s, confirmable exhaustively to 100% precision - not "finds more". See the correction below. |
-| why human-made habitats? | open: the gap between "where" and a top-tier "why" |
+| why human-made habitats? | open, and narrowed (**2026-12-02**): not cargo. Item A finds the gene content of transferred DNA indistinguishable between host/engineered and natural habitats once matched on lineage and scored against each genome's own background (AMR 1.11, 0.89-1.35; metal 0.80; engineered flat on every class at 325 families). The mobile-and-resistance signature is universal, so the habitat effect is contact rate, not selection on what moves. See "Item A done" below |
 
 Revised next steps (ranked):
 | # | step | effort | buys |
 |---|---|---|---|
 | 0 | **What the catalogue loses** (`hgt_unbinned.py`): 120 SPIRE metagenomes, 8 habitats, binned vs unbinned contigs of the same assemblies searched against GTDB | 1-2 days | the mirror of Section 7.5 | **done**: unbinned contigs carry multi-family blocks 3.3x as often (2.5-4.2), length-matched, and their shared DNA is mobile-rich / ribosome-poor; report Section 8, Tables 19-20 |
-| A | Gene content by habitat: are the genes moving in engineered and host habitats the ones selected there (metal, biocide, antibiotic resistance, mobile elements), against natural-habitat pairs? Uses the existing annotation of shared blocks | 0.5 day | a mechanism-level "why" (selection): the strongest lift toward a top-tier story |
+| A | Gene content by habitat: are the genes moving in engineered and host habitats the ones selected there (metal, biocide, antibiotic resistance, mobile elements), against natural-habitat pairs? Uses the existing annotation of shared blocks | 0.5 day | a mechanism-level "why" (selection): the strongest lift toward a top-tier story | **done, negative** (2026-12-02): the cargo is the same everywhere; the habitat effect is contact rate, not content. Report Section 10, Tables 24-25, Figure 5 |
 | B | Habitat labels from BioSample attributes / environment ontology for the half without labels | 1 day | power and credibility of every habitat result |
 | C | Measured diversity: per-habitat richness from data (EMP supplementary, MAG catalogues) instead of literature | 0.5-1 day | closes the last ecology objection |
 | D | Release (atlas tables, browser; package aif) | 1-2 days | resource value, citations |
@@ -266,6 +266,56 @@ run's output was deleted by mistake and the run repeated for scoring (identical 
 - 2026-11-30: step 2 done: LexicMap head-to-head (more accurate; aif 150-200x faster, index fits in memory); report Section 3.
 - 2026-11-30: re-evaluation written; engineered isolates checked (not gut taxa).
 - 2026-11-30: step 0 done (SPIRE unbinned contigs): MH 3.34 (2.47-4.16) length-matched; overlap test RAISED it (2.44 -> 2.53 -> 3.34) and cut binned links 43% vs unbinned 13%, so not a chimera artifact; content 4.6% mobile / 1.3% ribosomal vs 1.7% / 4.0% background. Genus-pair counts censored at the 128-candidate cap and combinatorially inflated - not headlined. Report Section 8 (23 pages).
+- 2026-12-02: item A done, **negative**: gene content of transferred DNA does not differ by habitat once lineage-matched and scored against each genome's own background; the habitat result is contact rate, not cargo. Report Section 10, Tables 24-25, Figure 5.
+
+## Item A done (2026-12-02): the cargo is the same everywhere. The habitat result is contact rate, not content
+
+`bench_real/hgt_gene_habitat.py`, `results_hgt/all_flankcontig_reciprocal/gene_habitat.json`,
+`scripts/summary_gene_habitat.py`. Report Section 10, Tables 24-25, Figure 5. No new sequence analysis: the
+Section 7.3 annotation re-keyed by habitat, 1,502,115 shared genes against 1,537,056 background genes of the same
+46,467 genomes, the same class rules on both sides. A region counts for habitat *h* when its genome has habitat
+*h* and at least one cross-genus partner on that region does too (16,153 genomes, 441,122 shared genes).
+
+**The answer to the item's question is no.** Lineage-matched on GTDB family (276 families holding both groups;
+9,940 host/engineered against 4,548 natural genomes), as a ratio of two odds ratios - the class's excess on
+*shared* DNA over its excess on *background* DNA, so composition is controlled explicitly:
+
+| class | interaction | 95% CI | q (BH) |
+|---|---|---|---|
+| antimicrobial resistance | 1.11 | 0.89-1.35 | 0.50 |
+| metal resistance | 0.80 | 0.61-1.01 | 0.16 |
+| conjugation / T4SS | 0.91 | 0.68-1.23 | 0.69 |
+| integrase/recombinase | 1.15 | 0.83-1.60 | 0.50 |
+| transposase | 1.28 | 1.01-1.68 | 0.10 |
+| no KEGG ortholog | 1.15 | 1.09-1.23 | **0.004** |
+| transporters | 0.84 | 0.74-0.93 | **0.004** |
+| other KEGG ortholog | 0.86 | 0.79-0.91 | **0.004** |
+| DNA replication / repair | 1.20 | 1.05-1.38 | **0.026** |
+
+This is a bounded null, not an underpowered one: the AMR interval excludes anything above 1.35. Per habitat,
+**engineered systems are the best-powered habitat in the atlas** (325 families carry both engineered and
+non-engineered genomes) and are flat on every named class - transposases 1.14, integrases 1.22, conjugation 1.00,
+AMR 0.94, metal 0.92, none near significance. Of 143 habitat-by-class tests, seven survive BH; the largest is
+**marine** metal resistance (1.61, 1.25-2.11, q = 0.03), a natural habitat.
+
+What *is* universal: in every habitat, shared DNA is enriched for transposases (1.8-8.1x), integrases
+(1.7-11.6x), conjugation (2.1-8.9x), metal resistance (1.4-12.9x) and depleted in ribosomal genes (0.08-0.59x).
+
+Controls that hold: pathogen/clinical exclusion (AMR 1.04, metal 0.89), isolates and MAGs separately, genus
+instead of family strata, and cross-habitat regions (same enrichments, so this is a property of transferred DNA,
+not of same-habitat pairs). Transposases are the one survivor worth a second look - 1.55 (p = 0.011) at genus
+strata and 1.73 (p = 0.032) among MAGs, but 1.18 n.s. among isolates and q = 0.10 overall.
+
+**What this changes.** Table 5's raw per-habitat shares (resistance 4.4% of gut shared genes against 1.6% for
+soil) do not survive: part is the genomes' own content, the rest is lineage. "Selection in human-made habitats
+shapes which genes move" must not be written. The objection row "why human-made habitats?" stays open, and the
+answer is now constrained: not cargo. The next mechanism test should be of **contact rate** - what brings
+lineages into physical proximity in these habitats - not of gene content. Item E (barriers: GC, envelope,
+defence) is the closest remaining candidate and should be re-read in that light.
+
+Limits: biocide/QAC resistance is not a separate class under the Section 7.3 rules (it falls into AMR and
+transporters), habitat labels cover 48% of the genomes carrying shared regions, and the permutation p-value
+floor is 1/1001 so q values at the floor are upper bounds.
 
 ## Two-stage diagnosis (2026-12-01): the screen is fine, the confirm stage is wrong
 

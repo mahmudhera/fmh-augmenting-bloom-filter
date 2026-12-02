@@ -19,23 +19,25 @@
 \f[B]5.	What moves\f[]5
 .sp 0.25v
 \f[B]6.	Ecology against phylogeny\f[]7
-\h'0.45i'6.1\h'|1.05i'Caveats8
+\h'0.45i'6.1\h'|1.05i'Caveats9
 .sp 0.25v
-\f[B]7.	The full atlas\f[]9
-\h'0.45i'7.1\h'|1.05i'Contamination and mis-binning9
-\h'0.45i'7.2\h'|1.05i'Extent10
-\h'0.45i'7.3\h'|1.05i'What moves11
-\h'0.45i'7.4\h'|1.05i'Ecology: isolates and MAGs12
-\h'0.45i'7.5\h'|1.05i'What MAGs share13
-\h'0.45i'7.6\h'|1.05i'Lineage and selection15
+\f[B]7.	The full atlas\f[]10
+\h'0.45i'7.1\h'|1.05i'Contamination and mis-binning10
+\h'0.45i'7.2\h'|1.05i'Extent11
+\h'0.45i'7.3\h'|1.05i'What moves12
+\h'0.45i'7.4\h'|1.05i'Ecology: isolates and MAGs13
+\h'0.45i'7.5\h'|1.05i'What MAGs share14
+\h'0.45i'7.6\h'|1.05i'Lineage and selection16
 .sp 0.25v
-\f[B]8.	What a genome catalogue loses\f[]16
+\f[B]8.	What a genome catalogue loses\f[]17
 .sp 0.25v
-\f[B]9.	Where pathogens' resistance genes are shared\f[]18
+\f[B]9.	Where pathogens' resistance genes are shared\f[]19
 .sp 0.25v
-\f[B]10.	Reproduction\f[]20
+\f[B]10.	What moves where: gene content by habitat\f[]21
 .sp 0.25v
-\f[B]	References\f[]21
+\f[B]11.	Reproduction\f[]24
+.sp 0.25v
+\f[B]	References\f[]25
 .lc
 .ps \n(PS
 .vs \n(VSp
