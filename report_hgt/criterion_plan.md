@@ -452,7 +452,7 @@ or more genera and carries that flag.
 
 `bench_real/hgt_recruit_bench.py`, `results_hgt/recruit/bench.json`. 240,000 contigs < 5 kb (10,000 per
 habitat x length band) against one truth: megablast vs a uniform random universe of 15,000 GTDB
-representatives (55 Gbp, 2,886 s, 16.4 M HSPs). A contig is truth-positive when a universe genome carries a
+representatives (49.08 Gbp, built in 1,064 s; megablast 2,886 s, 16.4 M HSPs). A contig is truth-positive when a universe genome carries a
 >= 95% identity segment covering >= 50% of it, found with C1's maximal-segment algorithm at a
 `-perc_identity 80` floor. **20,970 truth-positive contigs.** Recall counts a tool as succeeding if it calls
 the contig at all, and aif may satisfy it with ANY representative, so the top-128 candidate cap cannot
@@ -512,3 +512,33 @@ Kraken2 is strongest on. Recall on sparsely covered taxa is unmeasured and the o
 Species-level agreement is low for every tool (aif 37.0%, Kraken2 35.6%, skani 12.6%) because the actual source
 organism is usually absent from a 7.5% sample, so the truth species set holds relatives rather than the source;
 genus is the meaningful rank here. Timing was not measured head-to-head on equal input.
+
+### Cost and memory, as measured (recorded 2026-12-02 from the run logs)
+
+All three GTDB indexes are the same size, which is not a coincidence: **Kraken2's was deliberately capped at
+aif's footprint** (`max_db_size` 82.5 GB, about 8% of its minimizers; uncapped it would need 990 GB,
+`data/gtdb/kraken2_db/build.json`). So the recall table is a comparison at matched index size.
+
+| index, all 199,923 GTDB R232 representatives | on disk |
+|---|---|
+| aif `gtdb_0.88.aifd` | 82.5 GB |
+| skani `sketches.db2` + `markers.bin2` (0.4.0, c = 125) | 82.7 GB |
+| Kraken2 `hash.k2d` + `taxo.k2d` (capped) | 82.5 GB |
+
+**C7b stages**, 240,000 query contigs (0.41 Gbp), 48 threads except where noted:
+
+| stage | wall | note |
+|---|---|---|
+| universe build (15,000 reps -> 49.08 Gbp) + `makeblastdb` | 1,064 s | truth construction, not a tool cost |
+| megablast truth | 2,886 s | 16.4 M HSPs |
+| truth segment scoring | 561 s | single process |
+| Kraken2 classify | 398 s | ~1.6 s compute; the rest is the 82.5 GB database load. 83.1 GB peak RSS measured on the same database (`kraken2_db/classify_time.json`) |
+| skani search | 681 s | ~107 s of it marker-hash build at startup (`-t 8`) |
+| aif | **not measured on this input** | its calls are read from the C7 run |
+
+**The honest statement on aif's cost here is C7's, not C7b's.** C7 searched 40.52 Gbp / 28.1 M contigs against
+all 199,923 representatives in 3,904 s on 48 threads - 10.4 Mbp/s - and the 240,000 C7b queries are a subset of
+that input. Peak RSS for `aif db search` at GTDB scale is **88.9 GB** (82.5 GB mapped index plus working
+memory), measured in the LexicMap benchmark (`results_hgt/lexicmap_bench.json`, `aif_ssd`/`aif_hdd`).
+Projecting 10.4 Mbp/s onto 0.41 Gbp gives ~40 s plus index load, but that is arithmetic, not a measurement, and
+should be labelled as such wherever it is quoted. A head-to-head timing on the 240,000 contigs has not been run.
