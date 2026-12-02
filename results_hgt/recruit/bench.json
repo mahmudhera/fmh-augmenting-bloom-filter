@@ -1,0 +1,224 @@
+{
+ "aif": {
+  "ALL|ALL": {
+   "truth": 20970,
+   "tp_called": 20098,
+   "genus_ok": 18949,
+   "species_ok": 7760
+  },
+  "1000-2000|ALL": {
+   "truth": 7158,
+   "tp_called": 6965,
+   "genus_ok": 6586,
+   "species_ok": 2699
+  },
+  "ALL|host_other": {
+   "truth": 8749,
+   "tp_called": 8575,
+   "genus_ok": 8386,
+   "species_ok": 1918
+  },
+  "500-1000|ALL": {
+   "truth": 6959,
+   "tp_called": 6457,
+   "genus_ok": 6056,
+   "species_ok": 2205
+  },
+  "2000-5000|ALL": {
+   "truth": 6853,
+   "tp_called": 6676,
+   "genus_ok": 6307,
+   "species_ok": 2856
+  },
+  "ALL|plant": {
+   "truth": 2339,
+   "tp_called": 2233,
+   "genus_ok": 2198,
+   "species_ok": 766
+  },
+  "ALL|engineered": {
+   "truth": 2718,
+   "tp_called": 2587,
+   "genus_ok": 2306,
+   "species_ok": 1243
+  },
+  "ALL|gut": {
+   "truth": 2800,
+   "tp_called": 2690,
+   "genus_ok": 2239,
+   "species_ok": 1257
+  },
+  "ALL|freshwater": {
+   "truth": 1158,
+   "tp_called": 1077,
+   "genus_ok": 1026,
+   "species_ok": 686
+  },
+  "ALL|marine": {
+   "truth": 1164,
+   "tp_called": 1067,
+   "genus_ok": 1033,
+   "species_ok": 641
+  },
+  "ALL|soil": {
+   "truth": 1258,
+   "tp_called": 1154,
+   "genus_ok": 1087,
+   "species_ok": 784
+  },
+  "ALL|sediment": {
+   "truth": 784,
+   "tp_called": 715,
+   "genus_ok": 674,
+   "species_ok": 465
+  }
+ },
+ "kraken2": {
+  "ALL|ALL": {
+   "truth": 20970,
+   "tp_called": 20959,
+   "genus_ok": 19528,
+   "species_ok": 7463
+  },
+  "1000-2000|ALL": {
+   "truth": 7158,
+   "tp_called": 7158,
+   "genus_ok": 6699,
+   "species_ok": 2540
+  },
+  "ALL|host_other": {
+   "truth": 8749,
+   "tp_called": 8748,
+   "genus_ok": 8543,
+   "species_ok": 1668
+  },
+  "500-1000|ALL": {
+   "truth": 6959,
+   "tp_called": 6948,
+   "genus_ok": 6395,
+   "species_ok": 2081
+  },
+  "2000-5000|ALL": {
+   "truth": 6853,
+   "tp_called": 6853,
+   "genus_ok": 6434,
+   "species_ok": 2842
+  },
+  "ALL|plant": {
+   "truth": 2339,
+   "tp_called": 2337,
+   "genus_ok": 2260,
+   "species_ok": 682
+  },
+  "ALL|engineered": {
+   "truth": 2718,
+   "tp_called": 2718,
+   "genus_ok": 2363,
+   "species_ok": 1230
+  },
+  "ALL|gut": {
+   "truth": 2800,
+   "tp_called": 2799,
+   "genus_ok": 2271,
+   "species_ok": 1209
+  },
+  "ALL|freshwater": {
+   "truth": 1158,
+   "tp_called": 1157,
+   "genus_ok": 1085,
+   "species_ok": 707
+  },
+  "ALL|marine": {
+   "truth": 1164,
+   "tp_called": 1161,
+   "genus_ok": 1119,
+   "species_ok": 687
+  },
+  "ALL|soil": {
+   "truth": 1258,
+   "tp_called": 1257,
+   "genus_ok": 1169,
+   "species_ok": 794
+  },
+  "ALL|sediment": {
+   "truth": 784,
+   "tp_called": 782,
+   "genus_ok": 718,
+   "species_ok": 486
+  }
+ },
+ "skani": {
+  "ALL|ALL": {
+   "truth": 20970,
+   "tp_called": 6783,
+   "genus_ok": 6372,
+   "species_ok": 2651
+  },
+  "1000-2000|ALL": {
+   "truth": 7158,
+   "tp_called": 1982,
+   "genus_ok": 1860,
+   "species_ok": 708
+  },
+  "ALL|host_other": {
+   "truth": 8749,
+   "tp_called": 2873,
+   "genus_ok": 2810,
+   "species_ok": 633
+  },
+  "500-1000|ALL": {
+   "truth": 6959,
+   "tp_called": 339,
+   "genus_ok": 324,
+   "species_ok": 107
+  },
+  "2000-5000|ALL": {
+   "truth": 6853,
+   "tp_called": 4462,
+   "genus_ok": 4188,
+   "species_ok": 1836
+  },
+  "ALL|plant": {
+   "truth": 2339,
+   "tp_called": 756,
+   "genus_ok": 741,
+   "species_ok": 244
+  },
+  "ALL|engineered": {
+   "truth": 2718,
+   "tp_called": 853,
+   "genus_ok": 752,
+   "species_ok": 434
+  },
+  "ALL|gut": {
+   "truth": 2800,
+   "tp_called": 939,
+   "genus_ok": 768,
+   "species_ok": 427
+  },
+  "ALL|freshwater": {
+   "truth": 1158,
+   "tp_called": 377,
+   "genus_ok": 355,
+   "species_ok": 256
+  },
+  "ALL|marine": {
+   "truth": 1164,
+   "tp_called": 341,
+   "genus_ok": 327,
+   "species_ok": 190
+  },
+  "ALL|soil": {
+   "truth": 1258,
+   "tp_called": 392,
+   "genus_ok": 380,
+   "species_ok": 298
+  },
+  "ALL|sediment": {
+   "truth": 784,
+   "tp_called": 252,
+   "genus_ok": 239,
+   "species_ok": 169
+  }
+ }
+}

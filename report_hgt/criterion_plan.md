@@ -444,3 +444,68 @@ precision 100% by construction and the recovered mass the corrected figure; exha
 recruitments was not run - a stratified 19,200 gives each cell's rate to well under a point at minutes rather
 than hours. (d) Recruiting a contig to a species is not binning it: 6.2% of recruited unbinned mass matches two
 or more genera and carries that flag.
+
+## C7b done. Recall is high, skani collapses on short contigs, and Kraken2 is a peer
+
+`bench_real/hgt_recruit_bench.py`, `results_hgt/recruit/bench.json`. 240,000 contigs < 5 kb (10,000 per
+habitat x length band) against one truth: megablast vs a uniform random universe of 15,000 GTDB
+representatives (55 Gbp, 2,886 s, 16.4 M HSPs). A contig is truth-positive when a universe genome carries a
+>= 95% identity segment covering >= 50% of it, found with C1's maximal-segment algorithm at a
+`-perc_identity 80` floor. **20,970 truth-positive contigs.** Recall counts a tool as succeeding if it calls
+the contig at all, and aif may satisfy it with ANY representative, so the top-128 candidate cap cannot
+manufacture a miss. All three tools are judged at the same rank.
+
+| cell | tool | truth | any call | genus ok |
+|---|---|---|---|---|
+| all | aif | 20,970 | 95.8% | 90.4% |
+| all | kraken2 | 20,970 | **99.9%** | **93.1%** |
+| all | skani | 20,970 | 32.3% | 30.4% |
+| 500 bp-1 kb | aif | 6,959 | **92.8%** | 87.0% |
+| 500 bp-1 kb | kraken2 | 6,959 | 99.8% | 91.9% |
+| 500 bp-1 kb | skani | 6,959 | **4.9%** | 4.7% |
+| 1-2 kb | aif | 7,158 | 97.3% | 92.0% |
+| 1-2 kb | kraken2 | 7,158 | 100.0% | 93.6% |
+| 1-2 kb | skani | 7,158 | 27.7% | 26.0% |
+| 2-5 kb | aif | 6,853 | 97.4% | 92.0% |
+| 2-5 kb | kraken2 | 6,853 | 100.0% | 93.9% |
+| 2-5 kb | skani | 6,853 | 65.1% | 61.1% |
+
+### The recall gap is closed, and it closes in our favour
+
+aif recruits **95.8%** of the contigs that are findable, and 91-98% in every habitat (sediment 91.2%, soil
+91.7%, marine 91.7%). So C7's recruitment rates measure **GTDB's coverage, not aif's search**: the 34.6% of
+0.5-1 kb mass and sediment's 19.9% are properties of the reference database. The habitat gradient stands, and
+the claim "sediment's 19.9% is real" - which C7 justified only on the precision axis - is now supported on the
+recall axis too.
+
+### skani collapses exactly where the claim lives
+
+At 0.5-1 kb skani calls **4.9%** of contigs that genuinely have a >= 95% relative; aif calls 92.8%. That is
+19x, head-to-head, on real metagenomic contigs against one truth - the strongest single comparison in the
+project, and the real-data version of report 3's simulated short-contig result (23% vs 95%). skani recovers to
+65.1% only at 2-5 kb. For anyone who needs ANI and AF to a named genome rather than a taxon label, skani does
+not function below 1 kb and aif does.
+
+### Kraken2 is a peer on this task, and that must be said
+
+**Kraken2 beats aif on both columns: 99.9% vs 95.8% any-call, 93.1% vs 90.4% genus.** It classified the
+240,000 contigs in 1.6 s of compute (398 s including the database load). The prediction that it would collapse
+on short contigs - from its 44% species accuracy at 0.5-1 kb in `data/gtdb/kraken2_eval.json` - did not
+transfer: that figure was measured over all contigs at species rank, while this is genus rank on contigs that
+have a close relative.
+
+So "recruiting short contigs to references" is **not** a capability gap that aif uniquely fills. What survives
+the comparison is narrower and should be stated that way:
+- Kraken2 returns an LCA taxon. aif returns a specific genome with ANI and AF, which can be - and in C7 was -
+  confirmed by alignment. "Classified as genus X" is not ">= 95% ANI to this named genome over >= 50% of the
+  contig", and only the latter supports extending a bin or measuring assembly mass at a stated identity.
+- Kraken2 cannot produce pairwise genome-level evidence at all, which is what the atlas needs.
+
+### Caveats, and one that bites
+
+**The universe is a uniform random 7.5% of GTDB, so a truth-positive contig is one whose taxon is densely
+represented** - these are the well-covered, abundant organisms. That is the easy subset, and it is the subset
+Kraken2 is strongest on. Recall on sparsely covered taxa is unmeasured and the ordering there could differ.
+Species-level agreement is low for every tool (aif 37.0%, Kraken2 35.6%, skani 12.6%) because the actual source
+organism is usually absent from a 7.5% sample, so the truth species set holds relatives rather than the source;
+genus is the meaningful rank here. Timing was not measured head-to-head on equal input.
