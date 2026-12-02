@@ -13,8 +13,9 @@ draft superseded by `aif_theory.pdf`; it is not counted among the seven.
 ## Part I — Where the project stands
 
 aif answers two questions about a contig against a reference: the identity of the aligned part (ANI) and the
-fraction of the contig that aligns (AF). It does so from a sketch costing **0.88 bits per base** — about 1/18 of
-2-bit sequence — so that a 200,000-genome database is **77–82.5 GB and fits in one machine's memory**. That
+fraction of the contig that aligns (AF). It does so from a sketch costing **0.88 bits per base** — 44% of
+2-bit sequence, and about a ninth of what the same selected k-mers would cost stored exactly as 64-bit hashes —
+so that a 200,000-genome database is **77–82.5 GB and fits in one machine's memory**. That
 single property is what the whole project is built on: it converts all-vs-all sequence comparison from a
 cluster job into a database query.
 
@@ -22,11 +23,21 @@ The seven reports form a ladder: theory predicts the error, a simulation benchma
 test it, three applications (viral clustering, gut-catalogue contamination, the HGT atlas) exercise it, and an
 overview synthesises. The ladder is intact — each rung's claims are supported by the one below.
 
-**The state of the central claim.** As of 2026-12-01 the methods claim is materially stronger than it was a
-week ago. aif alone searches the full atlas (141.3 M windows, 655 Gbp) in 8.0 h at 56% cross-genus recall; a
-two-stage design (aif screens, minimap2 confirms) reaches **89.0% recall where LexicMap reaches 70.9%, at 3.7×
-less time**, and at matched recall (~70%) is ~14× faster. The accuracy deficit documented in earlier reports is
-reversed.
+**The state of the central claim.** As of 2026-12-02 the methods claim is better founded than it was a week
+ago, and narrower than it briefly appeared. aif alone searches the full atlas (141.3 M windows, 655 Gbp) in
+8.0 h at 56% cross-genus recall; a two-stage design (aif screens, minimap2 confirms), scored with the segment
+criterion applied to the truth and the caller alike, reaches **75.4% cross-genus recall at 100% precision**
+(83.5% at ≥ 1 kb) against a search-stage ceiling of 75.6%. The confirm stage is therefore essentially lossless
+and every remaining miss sits at aif's ANI detection floor (~0.88; at k = 20 the model's
+lowest identity level is 0.8645).
+
+Two earlier statements are **superseded** (2026-12-01, `criterion_plan.md`). The figure "89.4% recall vs
+LexicMap 70.9%, precision 58.5%" was measured with the whole-HSP rule on both sides; precision was never 58.5%
+and recall was never 89.4% against a consistent criterion. And aif's search does not beat LexicMap's: uncapped,
+LexicMap finds 100% of truth partners, and at an equal candidate budget of 128 the two are indistinguishable
+(aif 32.1–34.7% vs LexicMap 29.0–35.8%). What survives is a cost-and-shape claim, not an accuracy win — aif's
+screen returns a median of **10 candidates per window in 42 s**, a list small enough to confirm exhaustively,
+where LexicMap at `-n 0` emitted 120 M rows for 13,543 windows and did not finish.
 
 **The state of the biology claim.** Shared habitat predicts recent exchange at a Mantel–Haenszel odds ratio of
 2.0 (complete genomes) to 4.8 (isolates), and the effect survives every control applied: same-project
@@ -444,10 +455,12 @@ most plausibly "recent exchange concentrates in human-associated and human-made 
 that makes all-vs-all a database query" — and subordinating everything else to it. That choice has not been
 made, and it is the main thing standing between the project and a submission.
 
-One further note: the limitation "alignment is more accurate" was written before the two-stage result. It is
-now **out of date** — aif screening with minimap2 confirming reaches 89.0% cross-genus recall against
-LexicMap's 70.9% at 3.7× less time. The overview needs revising on exactly the point where it currently
-concedes most.
+One further note: the limitation "alignment is more accurate" was briefly marked out of date on the strength of
+the two-stage result. **That reversal did not survive** the criterion fix and the uncapped LexicMap run
+(2026-12-01), and the concession stands — with its shape corrected. aif does not out-recall an uncapped
+alignment-based search and should not claim to; its ceiling is its ANI detection floor (~0.88), which no candidate
+budget lifts. What it does is reach 100% precision at 75.4% recall from a candidate list cheap enough to
+confirm exhaustively. The overview should be revised to say that, rather than to withdraw the concession.
 
 ---
 
@@ -458,10 +471,10 @@ concedes most.
 | Claim | Evidence | Strength |
 |---|---|---|
 | Accuracy per stored bit beats sketching competitors | 28/28 conditions; beats skani `--slow` at 1/8 the bits | strong |
-| Short contigs are the decisive advantage | 0.5–1 kb: 95% vs 23% reported; AF error 4.3 vs 39 pp | strong |
+| Short contigs are the decisive advantage | 0.5–1 kb: 95.3% vs skani 23.5% reported, AF error 4.3 vs 39 pp; on SPIRE metagenome contigs 92.8% vs 4.9% | strong, two independent benchmarks |
 | Theory predicts the error | Theorem 1 within 0–17%, median 4% | strong |
 | Domain-scale search on one node | 199,923 genomes, 655 Gbp, 8 h; 77–82.5 GB index in memory | strong |
-| Two-stage reaches alignment-grade recall cheaply | 89.0% vs LexicMap 70.9% at 3.7× less time | strong, new, thin benchmark |
+| Two-stage reaches alignment-grade precision cheaply | 75.4% recall at 100% precision against a 75.6% search ceiling; 83.5% at ≥ 1 kb | strong; **not** a recall win over LexicMap |
 | MAG-based HGT inference is biased two ways | adds (3× housekeeping, grows-with-distance) and loses (3.34× unbinned) | strong, original |
 | 45% of non-mobile cross-genus gut MAG sequence is misbinned | four independent lines; no truth set | moderate |
 | Shared habitat predicts recent exchange | MH OR 2.0–4.8, survives six controls | strong as replication |

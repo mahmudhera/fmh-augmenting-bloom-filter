@@ -43,7 +43,7 @@ windows, and each window is searched against all 199,923 GTDB R232 species repre
 complete isolate genomes (44.5 Gbp, 8.9 million windows) this took 39 minutes on 48 threads; minimap2 and
 LexicMap, timed against the same collection, would need 3 to 9 days. Against BLAST, the standard of the earlier study
 (\(>= 99% identity over \(>= 500 bp), aif's calls of shared DNA between genera are 98% precise at the level of genome
-pairs and recover 76% of BLAST's pairs (LexicMap 84%); MUMmer confirms 86% of sampled windows outright and places most of the rest at 98\(en99%.
+pairs and recover 76% of BLAST's pairs (LexicMap 84%; that rule understates both, Section 3); MUMmer confirms 86% of sampled windows outright and places most of the rest at 98\(en99%.
 .sp 0.3v
 Among complete genomes, with both sides complete so that contamination cannot mimic transfer, 22% share
 \(>= 1 kb at \(>= 99% identity with another genus, 14% with another family and 5.6% with another phylum, linking
@@ -204,6 +204,17 @@ LexicMap's recall (84%, at 96% precision) for 1.7 times the time of 128 candidat
 \f[B]Design.\f[R] Smaller windows raise recall but lose precision (1 kb: 53% and 47% between genera), because a 1 kb
 window's identity is less certain. More candidates raise recall at a cost in time; 128 is the compromise used here.
 Counting only aligned mass at levels \(>= 99% (\f[CR]--af-min-ident 0.99\f[R]) adds many unconfirmed calls.
+.IP \(bu 0.2i
+\f[B]A later correction to this comparison.\f[R] The BLAST standard used here, one HSP at \(>= 99% over
+\(>= 500 bp, cannot express an identical core embedded in a diverged alignment, and the same whole-alignment rule
+was applied to the callers. Rescoring truth and caller alike with a maximal-segment criterion moves the two-stage
+recall from 14.8% to 76.6% at 100% precision on this window set, and to 75.4% at 100% precision on a query set
+five times wider, against a search ceiling of 75.6%. The percentages in this section are therefore comparable
+with one another but understate every tool against a segment-aware truth, and the ranking between aif and
+LexicMap should not be read from them: run uncapped, LexicMap finds every truth partner, and at an equal budget
+of 128 candidates the two are indistinguishable (aif 32.1\(en34.7% against 29.0\(en35.8%). What separates them is
+cost and shape \(em aif's screen returns a median of 10 candidates per window in 42 s, a list small enough to
+confirm exhaustively. See \f[CR]report_hgt/criterion_plan.md\f[R] (C5, C6 and the uncapped LexicMap run).
 .ne 2.4i
 .TC 1
 Validation against BLAST (HSP \(>= 99% over \(>= 500 bp). Windows: 52,055 windows of 60 complete genomes against

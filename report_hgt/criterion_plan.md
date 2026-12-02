@@ -143,7 +143,7 @@ be >= 99% (`m/blen >= ANI_MIN`), which rejects an embedded near-identical core e
 the old caller against the new truth gave 14.8% recall at 100% precision - the precision confirmed the
 hypothesis, the recall exposed the second half of it. Diagnosis of the 2,005 missed entries: **72.5% were
 candidates aif proposed and minimap2 had aligned, but the whole-block rule discarded**; 27.3% never candidates
-(below aif's 0.88 detection floor); 0.1% genuinely short. A looser preset was NOT the cause - asm10/asm20
+(below aif's ANI detection floor, ~0.88 here; the k = 20 level grid stops at 0.8645); 0.1% genuinely short. A looser preset was NOT the cause - asm10/asm20
 recovered 0-0.3% of 300 sampled misses - but on 12/12 sampled, minimap2 had produced an alignment of 954-4,107
 columns at 92.9-98.5% containing a 502-1,242 column >= 99% segment.
 
@@ -170,7 +170,7 @@ so cannot express an embedded segment at all. Asking only "does the tool ever pr
 | LexicMap, top 128 genomes | 35.8% |
 
 aif's pipeline reaches 76.6% against a screen ceiling of 76.7%: **the confirm stage is now essentially
-lossless, and every remaining miss is at the search stage** (the 0.88 detection floor). LexicMap's ceiling is
+lossless, and every remaining miss is at the search stage** (aif's ANI detection floor, ~0.88). LexicMap's ceiling is
 35.8%, so even paired with the same segment confirm it could not exceed that - its 7.0% is its raw output and
 should NOT be quoted as its final capability.
 
@@ -257,7 +257,8 @@ covering 13,543 of 52,055 windows. Scored on exactly those windows (583 cross-ge
 | LexicMap top 128 | 29.0% |
 
 **Uncapped, LexicMap finds every truth partner.** Its search is not the limiting factor; its reporting cap is.
-aif's ceiling of ~70-76% is set by the 0.88 detection floor, which no candidate budget lifts. At equal budget
+aif's ceiling of ~70-76% is set by its ANI detection floor (~0.88; k = 20 levels stop at 0.8645), which no
+candidate budget lifts. At equal budget
 (128) the two are indistinguishable: aif 32.1% vs 29.0% here, 34.7% vs 35.8% on the full set.
 
 **Retract:** the earlier "aif covers 76.7%, LexicMap 35.8%" compared aif at 512 candidates against LexicMap at

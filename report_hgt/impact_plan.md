@@ -20,7 +20,7 @@ realistic methods venues, Nature Methods only if framed as enabling atlas-scale 
 | engineered = gut bacteria in sewage | closed (2026-11-30): 82% of the 514 engineered isolates are in non-host genera (Acinetobacter, Aquipseudomonas, Flavobacterium, Thauera, ...); 381 from wastewater/sludge, 102 from bioreactors/compost |
 | diversity of natural communities | argued from literature only (engineered systems are species-rich yet top-ranked) |
 | habitat labels coarse, half missing | open |
-| speed vs newest competitor | closed, honestly: LexicMap more accurate (71/98 vs 52/94 windows; 84/100 vs 76/98 pairs), aif 150-200x faster; aif with 256 candidates matches LexicMap's pair recall |
+| speed vs newest competitor | closed, honestly (**restated 2026-12-02**): uncapped, LexicMap finds 100% of truth partners; at an equal candidate budget of 128 the two are indistinguishable (aif 32.1-34.7% vs LexicMap 29.0-35.8%). aif's ceiling is its ANI detection floor (~0.88; the k = 20 level grid stops at 0.8645). The claim is cost and shape - a median of 10 candidates per window in 42 s, confirmable exhaustively to 100% precision - not "finds more". See the correction below. |
 | why human-made habitats? | open: the gap between "where" and a top-tier "why" |
 
 Revised next steps (ranked):
@@ -33,6 +33,28 @@ Revised next steps (ranked):
 | D | Release (atlas tables, browser; package aif) | 1-2 days | resource value, citations |
 | E | Barriers (GC, envelope, defence) | 1-1.5 days+ | possible second biology result |
 | F | One manuscript (biology-first, method + atlas as resource) | several days | required |
+
+## Correction to the re-evaluation above (2026-12-02)
+
+Two things in the 2026-11-30 block no longer hold. Read them as superseded, not as current guidance.
+
+**"LexicMap is more accurate" is not the right statement.** The window/pair counts it rested on were scored
+with the whole-HSP rule, which discards embedded high-identity cores on both sides (`criterion_plan.md`, C5).
+Rescored with the segment criterion applied to truth and caller alike, the two-stage pipeline reaches **75.4%
+cross-genus recall at 100% precision** (83.5% at >= 1 kb) against a 75.6% search ceiling. Separately, the
+uncapped LexicMap run shows its search is not the limiting factor - its reporting cap is - and at an equal
+budget of 128 candidates the two tools are indistinguishable. So neither "LexicMap is more accurate" nor the
+later "aif covers 76.7% vs LexicMap 35.8%" should be quoted. The defensible claim is cost and shape.
+
+**The methods venue read is unchanged, and C7/C7b did not lift it.** The second application (recruiting the
+short contigs binning discards; `criterion_plan.md`, C7 and C7b) is strong validation - 40.5 Gbp searched,
+binning 33.8% -> 56.3% of assembled bases, 95.8% recall against a megablast truth, 88.9% alignment-confirmed
+precision - and it contains the project's single strongest head-to-head: **92.8% vs skani's 4.9% at 0.5-1 kb**,
+19x, on real metagenomic contigs. But Kraken2 matches or beats aif on that same task (99.9% any-call, 93.1%
+genus), so "recruiting short contigs to references" is not a capability gap aif uniquely fills. What is unique
+is the *output*: a named genome with ANI and AF that alignment can confirm, where Kraken2 returns an LCA taxon.
+Biology-first venues for the atlas; Genome Research / Genome Biology for a methods paper; Nature Methods a
+reach without a released tool.
 
 ## LexicMap as the confirmer (2026-11-30): screening does not help it either
 
@@ -201,7 +223,12 @@ habitats (3-14x within lineages, without pathogens) and depleted in soil, plant,
 Drop the food-engineered claim (pathogen-driven). Lineage strata are conservative (single-habitat lineages give no
 contrast). Remaining open: richness is argued from literature, not measured; habitat labels for half the genomes.
 
-## Step 2 outcome (2026-11-30): LexicMap is more accurate; aif is 150-200x faster
+## Step 2 outcome (2026-11-30): LexicMap is more accurate; aif is 150-200x faster — SUPERSEDED
+
+> **Superseded 2026-12-01/02.** Scored with the whole-HSP rule, which discards embedded high-identity cores on
+> both sides. The accuracy comparison does not survive the criterion fix and the uncapped LexicMap run; see
+> "Correction to the re-evaluation above" and `criterion_plan.md` (C5, LexicMap uncapped). The timing holds.
+
 
 `bench_real/hgt_lexicmap.py`, `results_hgt/lexicmap_bench.json`. LexicMap 0.10.1, top 128 genomes (aif's budget), on
 the 52,055 BLAST-set windows against all of GTDB R232, scored exactly as Table 1. Whole LexicMap index (505 GB) on the
@@ -285,7 +312,12 @@ recent transfer. The remaining 41 are alignments megablast does not see at all a
 keeping every secondary alignment. Those 113 FPs separate 76.7% / 60.6% from roughly 77% / 90%+, which would beat
 LexicMap's recall (70.9%) at 17x less time (260 s vs 4,436 s) and turn the two-stage negative into a positive.
 
-## Confirming every candidate (2026-12-01): 89% cross-genus recall at a third of LexicMap's cost
+## Confirming every candidate (2026-12-01): 89% cross-genus recall at a third of LexicMap's cost — SUPERSEDED
+
+> **Superseded, same day.** The 89.4% / 58.5% pair was measured with the whole-HSP rule on both sides. Against a
+> consistent segment criterion the pipeline gives **75.4% recall at 100% precision**, and the recall comparison
+> with LexicMap does not stand at all. Kept as the record of how the error was found; do not quote its numbers.
+
 
 Rather than making the confirm stage stricter, the whole candidate list was confirmed once
 (`hgt_twostage.py confirm 0.0`, 2,052,291 pairs over 51,868 genomes, 25,208 calls in 1,367 s on 40 processes).
@@ -299,7 +331,7 @@ Results are keyed by (window, partner), so every screen threshold is a subset - 
 | 0.95 | 19,763 | 1,194 | 76.7% | 60.6% | 563 |
 | 0.93 | 30,331 | 1,358 | 85.0% | 59.6% | 841 |
 | 0.90 | 43,620 | 1,508 | **89.0%** | 58.6% | 1,192 |
-| no gate (0.88 floor) | 51,868 | 1,523 | 89.4% | 58.5% | 1,409 |
+| no gate (ANI floor ~0.88) | 51,868 | 1,523 | 89.4% | 58.5% | 1,409 |
 | LexicMap, top 128, whole GTDB | - | 626 | 70.9% | 98.2% | 4,436 |
 
 Recall against the published truth beats LexicMap by 18 points at 3.7x less time. Precision against that truth is

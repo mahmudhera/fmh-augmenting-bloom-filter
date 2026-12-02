@@ -3,7 +3,8 @@
 Two numbers describe how a contig relates to a reference genome: the identity of the part that aligns (ANI) and
 the fraction of the contig that aligns (AF). Alignment gives both but needs the reference sequence. Sketching tools
 (Mash [2], sourmash and FracMinHash [3, 4], FastANI [8], skani [6]) compare compressed representations instead,
-but lose accuracy on short contigs, and AF in particular. aif gives both from a sketch of the reference that costs 0.88 bits per base, about 1/18 of the 2-bit sequence:
+but lose accuracy on short contigs, and AF in particular. aif gives both from a sketch of the reference that costs 0.88 bits per base: 44% of the 2-bit sequence, and about
+a ninth of what the same selected $k$-mers would cost stored exactly as 64-bit hashes (Theorem 2).
 .IP \(bu 0.2i
 \f[B]Sketch.\f[R] The canonical $k$-mers of the reference whose selection hash falls below a threshold (about
 12% of them) are inserted into two cache-blocked Bloom filters, one per hash range, with FPRs of about 0.6% and
