@@ -297,7 +297,9 @@ Binning assigns 49.2% of bases >= 1 kb. SPIRE's binner never kept a contig under
 another ~20% of assembled bases.
 
 **Why aif.** Report 3's decisive finding is the short-contig regime: on 0.5-1 kb contigs skani reports 23% of
-homologous contigs and aif 95%, at 9x lower AF error. Kraken2 on the GTDB database collapses the same way
+homologous contigs and aif 95%. (The "9x lower AF error" written here scores silence as AF = 0 and so counts
+the coverage gap a second time; on contigs both report it is 0.96 vs 2.21 pp. Corrected 2026-12-02.)
+Kraken2 on the GTDB database collapses the same way
 (species accuracy 44% at 0.5-1 kb, 59% at 1-2 kb, 92% at >= 20 kb) - and that is on simulated contigs from
 genomes that are in the database. Short contigs are where every routine tool degrades and where binning gives
 up, and they are a third to a half of a real assembly.

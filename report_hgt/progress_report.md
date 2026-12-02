@@ -191,7 +191,10 @@ selection deterministic (seed 20261121). Truth is MUMmer, blastn-audited.
 
 **Critical analysis.** The short-contig result is the project's strongest single empirical finding and the one
 with the clearest practical consequence: on 0.5–1 kb contigs skani reports under a quarter of homologous
-contigs and aif reports nearly all, with a 9× lower AF error. Metagenomic assemblies are full of such contigs.
+contigs and aif reports nearly all. The accompanying "9× lower AF error" should **not** be quoted bare: it is
+the pooled AF MAE, which scores an unreported contig as AF = 0, so it mostly measures the coverage gap twice.
+On the 438 contigs both tools report, aif's AF error is 0.96 pp against skani's 2.21 and its ANI error 0.49
+against 0.92 — a real but 2–2.3× advantage, not 9×. Metagenomic assemblies are full of such contigs.
 This is where aif is not merely competitive but categorically better.
 
 The report is unusually candid, and three admissions deserve weight. First, **aif over-estimates ANI by ~2.6 pp
@@ -471,7 +474,7 @@ confirm exhaustively. The overview should be revised to say that, rather than to
 | Claim | Evidence | Strength |
 |---|---|---|
 | Accuracy per stored bit beats sketching competitors | 28/28 conditions; beats skani `--slow` at 1/8 the bits | strong |
-| Short contigs are the decisive advantage | 0.5–1 kb: 95.3% vs skani 23.5% reported, AF error 4.3 vs 39 pp; on SPIRE metagenome contigs 92.8% vs 4.9% | strong, two independent benchmarks |
+| Short contigs are the decisive advantage | 0.5–1 kb: 95.3% of homologous contigs reported vs skani 23.5%; on the contigs both report, AF error 0.96 vs 2.21 pp and ANI 0.49 vs 0.92 pp. On SPIRE metagenome contigs 92.8% vs 4.9% | strong, two independent benchmarks |
 | Theory predicts the error | Theorem 1 within 0–17%, median 4% | strong |
 | Domain-scale search on one node | 199,923 genomes, 655 Gbp, 8 h; 77–82.5 GB index in memory | strong |
 | Two-stage reaches alignment-grade precision cheaply | 75.4% recall at 100% precision against a 75.6% search ceiling; 83.5% at ≥ 1 kb | strong; **not** a recall win over LexicMap |
