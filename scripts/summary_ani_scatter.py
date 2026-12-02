@@ -105,7 +105,7 @@ for ax, (label, cfg) in zip(axes, CFGS):
     ax.set_xlabel("true ANI, MUMmer (%)", fontsize=8.5)
     ax.set_title(label, color=INK, fontsize=9.5, loc="left", pad=9, fontweight="bold")
     ax.text(0.035, 0.955,
-            f"n = {n:,}\nMAE {mae:.3f} pp\nbias {bias:+.3f} pp",
+            f"n = {n:,}\nMAE {mae:.3f} pp\nmean error {bias:+.3f} pp",
             transform=ax.transAxes, color=INK, fontsize=8.2, va="top", linespacing=1.45)
 axes[0].set_ylabel("estimated ANI (%)", fontsize=8.5)
 cax = fig.add_axes([0.915, 0.145, 0.016, 0.655])
@@ -120,9 +120,9 @@ fig.text(0.065, 0.955,
 for ext in ("pdf", "png"):
     fig.savefig(os.path.join(FIG, f"fig_ani_true_vs_est.{ext}"), dpi=220)
 print("wrote", os.path.join(FIG, "fig_ani_true_vs_est.pdf/.png"))
-print(f"{'config':<14}{'n':>8}{'MAE pp':>9}{'bias pp':>9}{'outside axes':>14}")
+print(f"{'config':<14}{'n':>8}{'MAE pp':>9}{'mean err':>10}{'outside axes':>14}")
 for label, n, mae, bias, out in rows:
-    print(f"{label:<14}{n:>8,}{mae:>9.3f}{bias:>+9.3f}{out:>14,}")
+    print(f"{label:<14}{n:>8,}{mae:>9.3f}{bias:>+10.3f}{out:>14,}")
 plt.close(fig)
 
 
@@ -155,7 +155,7 @@ for bi in range(len(LB)):
         ax.grid(True, color=GRID, lw=0.35, zorder=0)
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
-        ax.text(0.045, 0.95, f"{n / NHOM[bi] * 100:.1f}% reported\nMAE {mae:.2f} pp\nbias {bias:+.2f} pp",
+        ax.text(0.045, 0.95, f"{n / NHOM[bi] * 100:.1f}% reported\nMAE {mae:.2f} pp\nmean error {bias:+.2f} pp",
                 transform=ax.transAxes, color=INK, fontsize=7.2, va="top", linespacing=1.4)
         if bi == 0:
             ax.set_title(label, color=INK, fontsize=10, pad=10, fontweight="bold")
@@ -179,6 +179,6 @@ fig.text(0.125, 0.950,
 for ext in ("pdf", "png"):
     fig.savefig(os.path.join(FIG, f"fig_ani_by_length.{ext}"), dpi=220)
 print("\nwrote", os.path.join(FIG, "fig_ani_by_length.pdf/.png"))
-print(f"{'band':<10}{'method':<14}{'n hom':>8}{'reported':>10}{'%':>7}{'MAE pp':>9}{'bias pp':>9}")
+print(f"{'band':<10}{'method':<14}{'n hom':>8}{'reported':>10}{'%':>7}{'MAE pp':>9}{'mean err':>10}")
 for b, m, nh, n, mae, bias, out in frows:
-    print(f"{b:<10}{m:<14}{nh:>8,}{n:>10,}{n / nh * 100:>7.1f}{mae:>9.3f}{bias:>+9.3f}")
+    print(f"{b:<10}{m:<14}{nh:>8,}{n:>10,}{n / nh * 100:>7.1f}{mae:>9.3f}{bias:>+10.3f}")
