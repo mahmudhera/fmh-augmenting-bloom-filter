@@ -19,6 +19,9 @@ $Ex sub q [ P sub j (x) / P sub U (x) ] = 1 + (q - eps prime )( pi sub j - eps p
 which is at most 1 because $pi sub j >= eps prime >= q$; probes in $U$ contribute exactly 1. Independence across
 probes and linearity over paths give $Ex sub q [ LR ] <= 1$, and Markov's inequality gives (18). \(sq
 .LP
+The argument is that of universal inference [29]: a likelihood ratio with null expectation at most 1 is a valid
+test statistic whatever the alternative.
+.LP
 Three remarks. (i) The bound is the reason $sigma$ is calibrated conservatively (Section 3.3): it holds whenever
 the true null hit rate does not exceed the assumed one. A reference whose repeats raise the null rate above
 $eps prime$ voids it. (ii) aif skips the HMM when every 32-probe window favours some level by 10 nats (a fast path

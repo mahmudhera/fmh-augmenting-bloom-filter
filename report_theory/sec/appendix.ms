@@ -36,6 +36,7 @@ emissions and transitions (no bins). Screening: (24) with GTDB R232's per-refere
 /usr/bin/python3 -I scripts/theory_sims.py           # aif on simulated contigs
 /usr/bin/python3 -I scripts/theory_hmm.py            # exact HMM at boundaries
 /usr/bin/python3 -I scripts/theory_report.py         # figures and tables
+/usr/bin/python3 -I scripts/theory_lower_bound.py    # Theorem 5, Proposition 16 (Table 16, Figure 3)
 report_theory/build.sh                               # -> aif_theory.pdf
 .ps \n(PS
 .vs \n(VSp
@@ -43,5 +44,5 @@ report_theory/build.sh                               # -> aif_theory.pdf
 .fi
 .LP
 Results go to \f[CR]results_theory/\f[R] (\f[CR]numbers.json\f[R], \f[CR]sims.json\f[R],
-\f[CR]hmm_boundary.json\f[R]). \f[CR]theory_numbers.py\f[R] reads the GTDB screening FPRs from \f[CR]data/theory/gtdb_dbinfo.tsv\f[R]
+\f[CR]hmm_boundary.json\f[R], \f[CR]lower_bound.json\f[R]). \f[CR]theory_numbers.py\f[R] reads the GTDB screening FPRs from \f[CR]data/theory/gtdb_dbinfo.tsv\f[R]
 (\f[CR]aif db info data/gtdb/aif/gtdb_0.88.aifd --refs\f[R]); the other steps need only the aif binary.

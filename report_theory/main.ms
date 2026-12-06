@@ -30,7 +30,7 @@ Contig ANI and Alignment Fraction
 .vs 13p
 .ce 3
 Project: \f[CR]fmh-augmenting-bloom-filter\f[R]
-Theory report, aif v1.7 \(em November 27, 2026
+Theory report, aif v1.7 \(em November 27, 2026, revised December 6, 2026
 Analysis, simulations and typesetting by Claude (Anthropic) for the project owner
 .ps \n(PS
 .vs \n(VSp
@@ -51,8 +51,9 @@ of the method as implemented in v1.7 and checks every result twice, against Mont
 idealised model and against the aif binary on contigs simulated from a random 5 Mbp reference.
 (1) The tier layout does not depend on the genome, which makes database search exactly equal to pairwise
 queries. The FPR of a blocked filter is known exactly from its fill (0.0064 predicted, 0.0063 measured).
-(2) The FP-corrected containment is unbiased with a closed-form variance (Theorem 1); the variance agrees with
-simulation to within 3%. At 0.88 bits per base the two tiers give 2.7\(en8.6\(mu less sampling variance than exact
+(2) The FP-corrected containment is unbiased with a closed-form variance (Theorem 1, which combines the
+Rogan\(enGladen correction for an imperfect test with known sampling and mutation variances); the variance agrees
+with simulation to within 3%. At 0.88 bits per base the two tiers give 2.7\(en8.6\(mu less sampling variance than exact
 FracMinHash, but only 26\(en81% of what the best single tier would give, because the FPR that is best for
 containment is the worst for detection (Theorem 2).
 (3) Containment counts alone cannot separate AF from ANI. In the HMM, AF is limited less by the change-point
@@ -68,6 +69,10 @@ threshold. The expected LR predicts the shortest detectable contig at each ident
 99% and 90%, which aif's heterogeneity test removes.
 (6) At GTDB scale the database screen, not the model, limits short contigs: with 15 screening keys a 1 kb contig
 at 95% ANI must outrank about 13,000 unrelated references that pass by chance, and does so 72% of the time.
+(7) No sketch that is read by probing the query's elements can beat an explicit bound on variance per bit
+(Theorem 5), which is $1/( theta ln 2 )$ at high identity and grows like $log sub 2 (1/ theta )$ at low identity
+($theta$ the containment). At 0.88 bits per base aif's sampling variance is 2.3\(en2.8 times the bound from 80%
+to 93% ANI and up to 6.9 times at high identity, where the hedge costs most.
 .ps \n(PS
 .vs \n(VSp
 .in 0
@@ -90,6 +95,8 @@ at 95% ANI must outrank about 13,000 unrelated references that pass by chance, a
 .so sec/s8_ci.ms
 .so sec/s9_db.ms
 .so sec/s10_departures.ms
-.so sec/s11_summary.ms
+.so sec/s11_lower.ms
+.so sec/s12_related.ms
+.so sec/s13_summary.ms
 .so sec/refs.ms
 .so sec/appendix.ms

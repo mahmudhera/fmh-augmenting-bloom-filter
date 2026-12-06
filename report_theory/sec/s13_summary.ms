@@ -20,6 +20,15 @@ remove it unless part of the contig lies below the level grid.
 \f[B]Intervals\f[R] are calibrated per stratum with a finite-sample guarantee that holds only for contigs resembling
 the calibration set.
 .IP \(bu 0.2i
+\f[B]Optimality.\f[R] No sketch read by probing the query's elements can have $J$ below an explicit bound
+(Theorem 5). At 0.88 bits per base aif is 2.3\(en2.8 times above it from 80% to 93% ANI and 3.3\(en6.9 times from
+95% up. Of that factor, up to 1.26 is the price of storing a publicly selected subset in a filter, 1.5\(en1.75 that of
+Bloom filters, and the rest the hedge.
+.IP \(bu 0.2i
+\f[B]Novelty.\f[R] Theorem 1 combines known results (the Rogan\(enGladen correction, FracMinHash sampling and the
+mutation-process variance). The asymmetric bits-per-sample analysis, the lower bound and the positional theory of
+AF appear to be new (Section 12).
+.IP \(bu 0.2i
 \f[B]Database search\f[R] is exactly pairwise search on the references it evaluates; at GTDB scale, the screen
 decides which those are, and it misses short divergent contigs.
 .H2 "Improvements the theory points to"
@@ -44,3 +53,11 @@ output-preserving.
 .IP (6) 0.3i
 \f[B]Reference positions.\f[R] Rearrangements and chimeras need positions on the reference, at the cost analysed
 in the first theory report.
+.IP (7) 0.3i
+\f[B]A cheaper filter for the high-FPR tier.\f[R] Bloom filters cost 1.5\(en1.75 times the ideal filter (Table 16),
+most at high FPR. A fingerprint or retrieval filter would recover much of that, at the price of more than one
+memory access per probe.
+.IP (8) 0.3i
+\f[B]Reading runs for containment.\f[R] Probing every $k$-mer at a high FPR and counting runs of misses could take
+containment close to the process floor at high identity (Section 11, limit (i)). This would be a new estimator and
+sketch layout, not a retuning, and it would trade away the low-FPR tier that detection needs.

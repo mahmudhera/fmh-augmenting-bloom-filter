@@ -24,15 +24,15 @@
 .sp 0.25v
 \f[B]5.	Alignment fraction\f[]8
 \h'0.45i'5.1\h'|1.05i'Counts cannot separate AF from ANI8
-\h'0.45i'5.2\h'|1.05i'The segment HMM8
+\h'0.45i'5.2\h'|1.05i'The segment HMM9
 \h'0.45i'5.3\h'|1.05i'How precisely a boundary is placed9
 \h'0.45i'5.4\h'|1.05i'Low levels absorb unaligned stretches10
 \h'0.45i'5.5\h'|1.05i'What the local-identity AF of v1.7 can remove11
-\h'0.45i'5.6\h'|1.05i'Identity-thresholded AF11
+\h'0.45i'5.6\h'|1.05i'Identity-thresholded AF12
 .sp 0.25v
 \f[B]6.	Detection and false reports\f[]12
 \h'0.45i'6.1\h'|1.05i'A bound on false reports that needs no tuning12
-\h'0.45i'6.2\h'|1.05i'The shortest contig that can be detected12
+\h'0.45i'6.2\h'|1.05i'The shortest contig that can be detected13
 .sp 0.25v
 \f[B]7.	Contigs with heterogeneous identity\f[]14
 \h'0.45i'7.1\h'|1.05i'Pooled containment over-states mosaic identity14
@@ -53,15 +53,21 @@
 \h'0.45i'10.2\h'|1.05i'Other departures18
 \h'0.45i'10.3\h'|1.05i'Cost19
 .sp 0.25v
-\f[B]11.	What the theory says, and what it suggests\f[]19
-\h'0.45i'11.1\h'|1.05i'Summary19
-\h'0.45i'11.2\h'|1.05i'Improvements the theory points to19
+\f[B]11.	How close to optimal: a lower bound\f[]19
+\h'0.45i'11.1\h'|1.05i'Probe sketches19
+\h'0.45i'11.2\h'|1.05i'The bound at aif's budget20
 .sp 0.25v
-\f[B]	References\f[]20
+\f[B]12.	Related work and what is new\f[]22
 .sp 0.25v
-\f[B]A.	Simulation details\f[]20
+\f[B]13.	What the theory says, and what it suggests\f[]23
+\h'0.45i'13.1\h'|1.05i'Summary23
+\h'0.45i'13.2\h'|1.05i'Improvements the theory points to24
 .sp 0.25v
-\f[B]B.	Reproduction\f[]21
+\f[B]	References\f[]24
+.sp 0.25v
+\f[B]A.	Simulation details\f[]25
+.sp 0.25v
+\f[B]B.	Reproduction\f[]26
 .lc
 .ps \n(PS
 .vs \n(VSp

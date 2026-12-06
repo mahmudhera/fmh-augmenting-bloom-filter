@@ -9,7 +9,7 @@ $eps prime sub t$. The FP-corrected containment of the tier is
 .DE
 Let $C sub M$ be the realised containment, the share of the contig's $k$-mers left unmutated by the mutation
 process $M$.
-.TH "Theorem 1" "unbiasedness and variance [first theory report]"
+.TH "Theorem 1" "unbiasedness and variance [5, 7, 17]"
 Under the simple substitution model and ideal hashing, conditioning on $N sub t >= 1$,
 $Ex [ Chat sub t | M, N sub t ] = C sub M$, so $Ex [ Chat sub t ] = theta$ exactly, and
 .DS
@@ -23,6 +23,10 @@ by Blanca et al. [7], about $n theta k sup 2 p$ for $kp << 1$). The second is th
 The proof is that of the first theory report (Appendix A there), with $eps$ replaced by $eps prime$ and spurious
 matches treated like false positives: given $M$ and $N sub t$, the shared probes are hypergeometric and the false
 positives binomial, and the affine correction (8) makes the conditional mean $C sub M$.
+.LP
+No part of the theorem is new (Section 12). The correction (8) is Rogan and Gladen's correction for a test with
+sensitivity 1 [17], and Koslicki and Zabeti applied an approximate form of it to containment [18]. Theorem 1
+combines it with the FracMinHash sampling variance [5] and the process variance [7].
 .H2 "Combining tiers"
 .LP
 Given $M$, the tiers are independent (disjoint hash ranges, independent false positives), and each $Chat sub t$
@@ -69,6 +73,11 @@ $theta (1 - theta ) J( eps ) / ( n beta )$ with
 against $J = 64$ for exact FracMinHash. The minimising FPR grows with $theta$, from about 0.002 at 80% ANI to
 0.5 and above from 95% ANI up.
 .TQ
+.LP
+$J$ is a memory\(envariance product [25, 26] divided by the binomial variance $theta (1 - theta )$. The
+principle that cheap, noisy samples beat exact ones has precedents in b-bit minwise hashing and the sequence Bloom
+tree (Section 12). Section 11 bounds $J$ from below for every design that probes a sketch of the reference. At
+0.88 bits per base, no such design gets below 8.1 at 80% ANI or 1.07 at 99.9% (Table 16).
 .LP
 An FPR that is best for containment is not best for everything else. Detection and segmentation (Sections 5 and 6)
 depend on how much each probe tells aligned from unaligned, the expected log-likelihood ratio per base,

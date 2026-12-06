@@ -23,14 +23,15 @@ reach the model.
 .LP
 The project's first theory document (\f[CR]fmh_bloom_filter_theory.pdf\f[R], November 21) came before any code.
 It analysed 14 candidate designs, including reference-side anchors and island filters, and found two principles
-that the implementation kept: storing many samples at a high FPR beats storing fewer exactly (bits per sample),
-and AF needs positions on the query only. aif uses neither anchors nor islands. It is the two-tier global filter
+that the implementation kept: storing many samples at a high FPR beats storing fewer exactly (bits per sample,
+a principle with precedents; Section 12), and AF needs positions on the query only. aif uses neither anchors nor islands. It is the two-tier global filter
 of that analysis, hedged across FPRs, with query-side segmentation by an HMM. Its defaults were then tuned on
 data (the benchmark and real-genome reports).
 .LP
 This report is the theory of the method as built. It states the estimators, what they are unbiased for, how
 much they vary, where AF and detection are limited, what the database screen loses, and how the model departs
-from real sequence. Each result is checked in two ways (Table 1):
+from real sequence. It also bounds how well any sketch of this kind can do (Section 11) and says which results are
+new and which restate known ones (Section 12). Each result is checked in two ways (Table 1):
 .IP (a) 0.3i
 \f[B]Idealised model.\f[R] Monte Carlo of the simple substitution model with independent selection and false
 positives (\f[CR]scripts/theory_numbers.py\f[R], \f[CR]scripts/theory_hmm.py\f[R]).
@@ -71,6 +72,8 @@ Proposition 12@database search equals pairwise query@byte-identical outputs (rea
 Proposition 13@z-ranking favours low-FPR references@closed form
 Proposition 14@screening recall at database scale@closed form with GTDB's screening FPRs (Table 14)
 Proposition 15@indels act as mismatches@aif (Table 15)
+Theorem 5@lower bound for probe sketches@10\u6\d random responses, none beat it (Table 16)
+Proposition 16@the bound at a fixed budget@numerical (Table 16, Figure 3)
 .TE
 .ps \n(PS
 .vs \n(VSp
