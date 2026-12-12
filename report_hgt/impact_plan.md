@@ -267,6 +267,13 @@ run's output was deleted by mistake and the run repeated for scoring (identical 
 - 2026-11-30: re-evaluation written; engineered isolates checked (not gut taxa).
 - 2026-11-30: step 0 done (SPIRE unbinned contigs): MH 3.34 (2.47-4.16) length-matched; overlap test RAISED it (2.44 -> 2.53 -> 3.34) and cut binned links 43% vs unbinned 13%, so not a chimera artifact; content 4.6% mobile / 1.3% ribosomal vs 1.7% / 4.0% background. Genus-pair counts censored at the 128-candidate cap and combinatorially inflated - not headlined. Report Section 8 (23 pages).
 - 2026-12-02: item A done, **negative**: gene content of transferred DNA does not differ by habitat once lineage-matched and scored against each genome's own background; the habitat result is contact rate, not cargo. Report Section 10, Tables 24-25, Figure 5.
+- 2026-12-07 (branch `unbinned-recovery`): assessed a proposal to pick coassembly groups from recurring unbinned fragments (against Bin Chicken and metadata pooling). **Not for this paper**: it is a genome-recovery study and belongs in meta-co-assembler. Pilot on the 120 SPIRE assemblies (`bench_real/hgt_recur.py`, `results_hgt/recur/`):
+  - only 4.4% of the 6.96 Gbp of unexplained unbinned DNA recurs as a whole fragment within its habitat (1.3% across studies);
+  - 69% of the never-binned DNA that sample pairs share is within one study;
+  - "match spans both fragments" selects mobile DNA (2.8% mobile vs 1.4%, ribosomal 1.1% vs 2.2%, circular 5x);
+  - aif finds 98-99% of minimap2's recurring fragments in a seventh of the time.
+
+  At most a Section 8 paragraph. See `report_hgt/recovery_assessment.md`.
 
 ## Item A done (2026-12-02): the cargo is the same everywhere. The habitat result is contact rate, not content
 

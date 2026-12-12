@@ -1,0 +1,22 @@
+{
+ "gut": {
+  "habitat": "gut",
+  "references": 15,
+  "build_s": 11.7,
+  "search_s": 1.8,
+  "truth_pairs": 12458,
+  "aif_pairs": 20421,
+  "recall": 0.9894,
+  "precision": 0.6036
+ },
+ "marine": {
+  "habitat": "marine",
+  "references": 15,
+  "build_s": 17.9,
+  "search_s": 2.9,
+  "truth_pairs": 29940,
+  "aif_pairs": 63649,
+  "recall": 0.9815,
+  "precision": 0.4617
+ }
+}

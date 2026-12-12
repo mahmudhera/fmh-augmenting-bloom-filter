@@ -38,3 +38,6 @@ results_hgt/all_reciprocal/blocks.tsv.gz
 results_hgt/all_reciprocal/pairs.tsv.gz
 results_hgt/all_flankuniform_reciprocal/blocks.tsv.gz
 results_hgt/all_flankuniform_reciprocal/pairs.tsv.gz
+# Fragment-recurrence pilot (branch unbinned-recovery): per-query table, 45 MB; regenerate with
+# bench_real/hgt_recur.py analyze (needs data/hgt/spire/recur from its extract and align stages).
+results_hgt/recur/queries.tsv.gz

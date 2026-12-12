@@ -1,0 +1,302 @@
+[
+ {
+  "habitat": "plant",
+  "sample": "SAMN06266145",
+  "partner": "SAMN06266146",
+  "same_study": true,
+  "study": "JGI_animal_misc",
+  "partner_study": "JGI_animal_misc",
+  "unexplained_never_binned_Mbp": 8.837,
+  "fragments": 5100,
+  "Mbp": 8.837,
+  "length_median": 1437,
+  "length_max": 77616,
+  "depth_q25_q50_q75": [
+   7.43,
+   10.62,
+   16.2
+  ],
+  "gc_q10_q50_q90": [
+   0.383,
+   0.62,
+   0.739
+  ],
+  "coding_median": 0.769,
+  "fragments_coding_below_0.6": 0.314
+ },
+ {
+  "habitat": "plant",
+  "sample": "SAMN06266146",
+  "partner": "SAMN06266145",
+  "same_study": true,
+  "study": "JGI_animal_misc",
+  "partner_study": "JGI_animal_misc",
+  "unexplained_never_binned_Mbp": 8.526,
+  "fragments": 4853,
+  "Mbp": 8.526,
+  "length_median": 1447,
+  "length_max": 33900,
+  "depth_q25_q50_q75": [
+   10.15,
+   14.96,
+   20.52
+  ],
+  "gc_q10_q50_q90": [
+   0.387,
+   0.616,
+   0.74
+  ],
+  "coding_median": 0.805,
+  "fragments_coding_below_0.6": 0.281
+ },
+ {
+  "habitat": "marine",
+  "sample": "SAMN07452639",
+  "partner": "SAMN10350764",
+  "same_study": false,
+  "study": "Raes_2018_Australia_SPO",
+  "partner_study": "JGI_DOE_NSPO",
+  "unexplained_never_binned_Mbp": 8.379,
+  "fragments": 5787,
+  "Mbp": 8.379,
+  "length_median": 1266,
+  "length_max": 16479,
+  "depth_q25_q50_q75": [
+   7.24,
+   9.71,
+   14.67
+  ],
+  "gc_q10_q50_q90": [
+   0.308,
+   0.397,
+   0.549
+  ],
+  "coding_median": 0.961,
+  "fragments_coding_below_0.6": 0.036
+ },
+ {
+  "habitat": "freshwater",
+  "sample": "SAMN04125661",
+  "partner": "SAMN07631061",
+  "same_study": false,
+  "study": "Probst_2017_aquifer",
+  "partner_study": "Probst_2018_aquifer",
+  "unexplained_never_binned_Mbp": 6.616,
+  "fragments": 3815,
+  "Mbp": 6.616,
+  "length_median": 1382,
+  "length_max": 19380,
+  "depth_q25_q50_q75": [
+   4.97,
+   6.89,
+   12.22
+  ],
+  "gc_q10_q50_q90": [
+   0.359,
+   0.478,
+   0.614
+  ],
+  "coding_median": 0.924,
+  "fragments_coding_below_0.6": 0.039
+ },
+ {
+  "habitat": "marine",
+  "sample": "SAMN09201302",
+  "partner": "SAMN10351355",
+  "same_study": true,
+  "study": "Nowinski_2019_algal_bloom",
+  "partner_study": "Nowinski_2019_algal_bloom",
+  "unexplained_never_binned_Mbp": 6.543,
+  "fragments": 3218,
+  "Mbp": 6.543,
+  "length_median": 1421,
+  "length_max": 61312,
+  "depth_q25_q50_q75": [
+   4.93,
+   6.75,
+   11.2
+  ],
+  "gc_q10_q50_q90": [
+   0.292,
+   0.361,
+   0.514
+  ],
+  "coding_median": 0.971,
+  "fragments_coding_below_0.6": 0.025
+ },
+ {
+  "habitat": "marine",
+  "sample": "SAMN10351355",
+  "partner": "SAMN09201302",
+  "same_study": true,
+  "study": "Nowinski_2019_algal_bloom",
+  "partner_study": "Nowinski_2019_algal_bloom",
+  "unexplained_never_binned_Mbp": 5.763,
+  "fragments": 2960,
+  "Mbp": 5.763,
+  "length_median": 1393,
+  "length_max": 61273,
+  "depth_q25_q50_q75": [
+   4.74,
+   6.34,
+   11.52
+  ],
+  "gc_q10_q50_q90": [
+   0.297,
+   0.365,
+   0.511
+  ],
+  "coding_median": 0.97,
+  "fragments_coding_below_0.6": 0.026
+ },
+ {
+  "habitat": "sediment",
+  "sample": "SAMN05518492",
+  "partner": "SAMN05518453",
+  "same_study": true,
+  "study": "Peacock_2013_hotspring",
+  "partner_study": "Peacock_2013_hotspring",
+  "unexplained_never_binned_Mbp": 5.713,
+  "fragments": 2521,
+  "Mbp": 5.713,
+  "length_median": 1567,
+  "length_max": 44522,
+  "depth_q25_q50_q75": [
+   7.73,
+   13.24,
+   35.57
+  ],
+  "gc_q10_q50_q90": [
+   0.34,
+   0.452,
+   0.555
+  ],
+  "coding_median": 0.933,
+  "fragments_coding_below_0.6": 0.082
+ },
+ {
+  "habitat": "engineered",
+  "sample": "SAMEA4527659",
+  "partner": "SAMEA4527631",
+  "same_study": true,
+  "study": "Hendriksen_2019_sewage_global",
+  "partner_study": "Hendriksen_2019_sewage_global",
+  "unexplained_never_binned_Mbp": 5.28,
+  "fragments": 2961,
+  "Mbp": 5.28,
+  "length_median": 1368,
+  "length_max": 22845,
+  "depth_q25_q50_q75": [
+   5.18,
+   7.21,
+   11.82
+  ],
+  "gc_q10_q50_q90": [
+   0.313,
+   0.424,
+   0.607
+  ],
+  "coding_median": 0.934,
+  "fragments_coding_below_0.6": 0.057
+ },
+ {
+  "habitat": "sediment",
+  "sample": "SAMN05518453",
+  "partner": "SAMN05518492",
+  "same_study": true,
+  "study": "Peacock_2013_hotspring",
+  "partner_study": "Peacock_2013_hotspring",
+  "unexplained_never_binned_Mbp": 4.966,
+  "fragments": 2101,
+  "Mbp": 4.966,
+  "length_median": 1635,
+  "length_max": 44161,
+  "depth_q25_q50_q75": [
+   8.39,
+   15.12,
+   38.75
+  ],
+  "gc_q10_q50_q90": [
+   0.334,
+   0.445,
+   0.554
+  ],
+  "coding_median": 0.931,
+  "fragments_coding_below_0.6": 0.082
+ },
+ {
+  "habitat": "engineered",
+  "sample": "SAMEA4527631",
+  "partner": "SAMEA4527659",
+  "same_study": true,
+  "study": "Hendriksen_2019_sewage_global",
+  "partner_study": "Hendriksen_2019_sewage_global",
+  "unexplained_never_binned_Mbp": 4.566,
+  "fragments": 2542,
+  "Mbp": 4.566,
+  "length_median": 1382,
+  "length_max": 24673,
+  "depth_q25_q50_q75": [
+   4.92,
+   7.02,
+   13.81
+  ],
+  "gc_q10_q50_q90": [
+   0.307,
+   0.406,
+   0.596
+  ],
+  "coding_median": 0.934,
+  "fragments_coding_below_0.6": 0.07
+ },
+ {
+  "habitat": "marine",
+  "sample": "SAMN10350764",
+  "partner": "SAMN07452639",
+  "same_study": false,
+  "study": "JGI_DOE_NSPO",
+  "partner_study": "Raes_2018_Australia_SPO",
+  "unexplained_never_binned_Mbp": 4.539,
+  "fragments": 3090,
+  "Mbp": 4.539,
+  "length_median": 1270,
+  "length_max": 18287,
+  "depth_q25_q50_q75": [
+   5.35,
+   8.9,
+   19.0
+  ],
+  "gc_q10_q50_q90": [
+   0.303,
+   0.405,
+   0.565
+  ],
+  "coding_median": 0.953,
+  "fragments_coding_below_0.6": 0.039
+ },
+ {
+  "habitat": "sediment",
+  "sample": "SAMN08777169",
+  "partner": "SAMN08779078",
+  "same_study": true,
+  "study": "JGI_marine_microbial_mat",
+  "partner_study": "JGI_marine_microbial_mat",
+  "unexplained_never_binned_Mbp": 4.343,
+  "fragments": 2576,
+  "Mbp": 4.343,
+  "length_median": 1393,
+  "length_max": 15715,
+  "depth_q25_q50_q75": [
+   5.3,
+   8.4,
+   19.63
+  ],
+  "gc_q10_q50_q90": [
+   0.335,
+   0.429,
+   0.606
+  ],
+  "coding_median": 0.946,
+  "fragments_coding_below_0.6": 0.036
+ }
+]
