@@ -1,2 +1,9 @@
   habitat     n=21,912  K= 11  MH cross-genus 4.23 [3.696399501980526, 4.787584260219718]
   oxygen      n= 8,851  K=  4  MH cross-genus 1.56 [1.2847940757796485, 1.862931353991376]
+  temp_class  n=13,294  K=  4  MH cross-genus 2.48 [1.7567959173242034, 3.5332981238259844]
+  gram        n= 8,136  K=  3  MH cross-genus 0.75 [0.5230212701803856, 1.1465414967302925]
+  motility    n= 7,613  K=  2  MH cross-genus 1.24 [1.0522924757865824, 1.4763158675972436]
+  spore       n= 3,822  K=  2  MH cross-genus 3.09 [1.751113298915429, 5.736860993265009]
+  biosafety   n= 9,754  K=  3  MH cross-genus 0.83 [0.6750086393771163, 1.0250724884020233]
+  gc_bin      n=38,398  K=  8  MH cross-genus 0.80 [0.7530997857558894, 0.8411071211074599]
+marginal: 77 s -> /usr1/mrahmanh/fmh-and-bloom-filter/results_hgt/bacdive/marginal.json

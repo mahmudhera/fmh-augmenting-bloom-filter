@@ -1,0 +1,14 @@
+joint: 6,795 complete-case genomes, 779 observed attribute combinations
+  cells 478,938  params 11  converged=True  exchanging pairs 7,476
+  bootstrap 10/60  16 s
+  bootstrap 20/60  27 s
+  bootstrap 30/60  39 s
+  bootstrap 40/60  51 s
+  bootstrap 50/60  62 s
+  bootstrap 60/60  74 s
+  same:habitat           OR  2.523  CI [2.128546767857102, 2.9395198040999975]
+  same:oxygen            OR  1.184  CI [0.923350841197106, 1.4893366482351178]
+  same:temp_class        OR  2.105  CI [1.3038308947452835, 3.8217576971902343]
+  same:gram              OR  0.691  CI [0.5164609901289205, 0.990981055353135]
+  abs_gc_bin_diff        OR  0.885  CI [0.8258188722979983, 0.9412870989628996]
+joint: 74 s -> /usr1/mrahmanh/fmh-and-bloom-filter/results_hgt/bacdive/joint.json

@@ -1,0 +1,367 @@
+{
+ "gram": {
+  "strata": {
+   "same genus": {
+    "same_pairs": 79342.0,
+    "same_exch": 3442.0,
+    "diff_pairs": 1837.0,
+    "diff_exch": 63.0,
+    "frac_same": 0.9773709949617512
+   },
+   "same family": {
+    "same_pairs": 419295.0,
+    "same_exch": 2892.0,
+    "diff_pairs": 11283.0,
+    "diff_exch": 48.0,
+    "frac_same": 0.9737956885860402
+   },
+   "same order": {
+    "same_pairs": 962071.0,
+    "same_exch": 1326.0,
+    "diff_pairs": 32690.0,
+    "diff_exch": 81.0,
+    "frac_same": 0.9671378351181842
+   },
+   "same class": {
+    "same_pairs": 3893348.0,
+    "same_exch": 1594.0,
+    "diff_pairs": 166175.0,
+    "diff_exch": 74.0,
+    "frac_same": 0.9590653877315143
+   },
+   "same phylum": {
+    "same_pairs": 2693330.0,
+    "same_exch": 399.0,
+    "diff_pairs": 180083.0,
+    "diff_exch": 75.0,
+    "frac_same": 0.9373278397501508
+   },
+   "same domain": {
+    "same_pairs": 8398576.0,
+    "same_exch": 76.0,
+    "diff_pairs": 15324830.0,
+    "diff_exch": 216.0,
+    "frac_same": 0.35402066634108104
+   },
+   "different domain": {
+    "same_pairs": 531777.0,
+    "same_exch": 0.0,
+    "diff_pairs": 398543.0,
+    "diff_exch": 0.0,
+    "frac_same": 0.5716065439848654
+   }
+  },
+  "pooled_cross_genus_by_pair_type": {
+   "negative/negative": {
+    "pairs": 11948015.0,
+    "exchanging": 4570.0,
+    "rate": 0.0003824903132445013
+   },
+   "negative/positive": {
+    "pairs": 15461672.0,
+    "exchanging": 394.0,
+    "rate": 2.548236697816381e-05
+   },
+   "negative/variable": {
+    "pairs": 396663.0,
+    "exchanging": 16.0,
+    "rate": 4.0336507312252463e-05
+   },
+   "positive/positive": {
+    "pairs": 4947158.0,
+    "exchanging": 1716.0,
+    "rate": 0.0003468658166971825
+   },
+   "positive/variable": {
+    "pairs": 255269.0,
+    "exchanging": 84.0,
+    "rate": 0.00032906463377848467
+   },
+   "variable/variable": {
+    "pairs": 3224.0,
+    "exchanging": 1.0,
+    "rate": 0.00031017369727047146
+   }
+  }
+ },
+ "oxygen": {
+  "strata": {
+   "same genus": {
+    "same_pairs": 66449.0,
+    "same_exch": 3045.0,
+    "diff_pairs": 18023.0,
+    "diff_exch": 754.0,
+    "frac_same": 0.7866393597878587
+   },
+   "same family": {
+    "same_pairs": 310021.0,
+    "same_exch": 2387.0,
+    "diff_pairs": 120637.0,
+    "diff_exch": 732.0,
+    "frac_same": 0.7198774897946862
+   },
+   "same order": {
+    "same_pairs": 583573.0,
+    "same_exch": 1373.0,
+    "diff_pairs": 434470.0,
+    "diff_exch": 497.0,
+    "frac_same": 0.573230207368451
+   },
+   "same class": {
+    "same_pairs": 2269981.0,
+    "same_exch": 1278.0,
+    "diff_pairs": 1859103.0,
+    "diff_exch": 596.0,
+    "frac_same": 0.5497541343310042
+   },
+   "same phylum": {
+    "same_pairs": 1509991.0,
+    "same_exch": 372.0,
+    "diff_pairs": 1680446.0,
+    "diff_exch": 442.0,
+    "frac_same": 0.4732865748485239
+   },
+   "same domain": {
+    "same_pairs": 11395158.0,
+    "same_exch": 333.0,
+    "diff_pairs": 16642533.0,
+    "diff_exch": 198.0,
+    "frac_same": 0.4064228398836409
+   },
+   "different domain": {
+    "same_pairs": 713007.0,
+    "same_exch": 0.0,
+    "diff_pairs": 1562283.0,
+    "diff_exch": 0.0,
+    "frac_same": 0.3133697242988806
+   }
+  },
+  "pooled_cross_genus_by_pair_type": {
+   "anaerobe/anaerobe": {
+    "pairs": 1686860.0,
+    "exchanging": 2128.0,
+    "rate": 0.001261515478462943
+   },
+   "anaerobe/aerobe": {
+    "pairs": 9889093.0,
+    "exchanging": 374.0,
+    "rate": 3.781944410877722e-05
+   },
+   "anaerobe/facultative": {
+    "pairs": 1895942.0,
+    "exchanging": 250.0,
+    "rate": 0.00013186057379392408
+   },
+   "anaerobe/microaerophile": {
+    "pairs": 1112286.0,
+    "exchanging": 434.0,
+    "rate": 0.0003901874158265051
+   },
+   "aerobe/aerobe": {
+    "pairs": 14388638.0,
+    "exchanging": 3187.0,
+    "rate": 0.00022149420952837927
+   },
+   "aerobe/facultative": {
+    "pairs": 5532700.0,
+    "exchanging": 973.0,
+    "rate": 0.0001758635024490755
+   },
+   "aerobe/microaerophile": {
+    "pairs": 3247841.0,
+    "exchanging": 187.0,
+    "rate": 5.7576710189938486e-05
+   },
+   "facultative/facultative": {
+    "pairs": 527463.0,
+    "exchanging": 274.0,
+    "rate": 0.0005194677162189575
+   },
+   "facultative/microaerophile": {
+    "pairs": 621610.0,
+    "exchanging": 247.0,
+    "rate": 0.00039735525490259166
+   },
+   "microaerophile/microaerophile": {
+    "pairs": 178770.0,
+    "exchanging": 154.0,
+    "rate": 0.000861442076411031
+   }
+  }
+ },
+ "spore": {
+  "strata": {
+   "same genus": {
+    "same_pairs": 28458.0,
+    "same_exch": 722.0,
+    "diff_pairs": 804.0,
+    "diff_exch": 24.0,
+    "frac_same": 0.9725240926799262
+   },
+   "same family": {
+    "same_pairs": 81815.0,
+    "same_exch": 525.0,
+    "diff_pairs": 7070.0,
+    "diff_exch": 27.0,
+    "frac_same": 0.9204590200821285
+   },
+   "same order": {
+    "same_pairs": 162452.0,
+    "same_exch": 317.0,
+    "diff_pairs": 39552.0,
+    "diff_exch": 10.0,
+    "frac_same": 0.8042018969921387
+   },
+   "same class": {
+    "same_pairs": 562457.0,
+    "same_exch": 268.0,
+    "diff_pairs": 383174.0,
+    "diff_exch": 35.0,
+    "frac_same": 0.5947954328908422
+   },
+   "same phylum": {
+    "same_pairs": 366240.0,
+    "same_exch": 84.0,
+    "diff_pairs": 115919.0,
+    "diff_exch": 33.0,
+    "frac_same": 0.7595834569094427
+   },
+   "same domain": {
+    "same_pairs": 2874252.0,
+    "same_exch": 56.0,
+    "diff_pairs": 2607481.0,
+    "diff_exch": 10.0,
+    "frac_same": 0.5243327247058549
+   },
+   "different domain": {
+    "same_pairs": 47680.0,
+    "same_exch": 0.0,
+    "diff_pairs": 24577.0,
+    "diff_exch": 0.0,
+    "frac_same": 0.6598668641100516
+   }
+  },
+  "pooled_cross_genus_by_pair_type": {
+   "no/no": {
+    "pairs": 3365734.0,
+    "exchanging": 1064.0,
+    "rate": 0.00031612718057933277
+   },
+   "no/yes": {
+    "pairs": 3177773.0,
+    "exchanging": 115.0,
+    "rate": 3.618886559864408e-05
+   },
+   "yes/yes": {
+    "pairs": 729162.0,
+    "exchanging": 186.0,
+    "rate": 0.0002550873468447341
+   }
+  }
+ },
+ "temp_class": {
+  "strata": {
+   "same genus": {
+    "same_pairs": 280248.0,
+    "same_exch": 7338.0,
+    "diff_pairs": 12222.0,
+    "diff_exch": 171.0,
+    "frac_same": 0.9582110985742127
+   },
+   "same family": {
+    "same_pairs": 877361.0,
+    "same_exch": 5871.0,
+    "diff_pairs": 67179.0,
+    "diff_exch": 214.0,
+    "frac_same": 0.9288764901433502
+   },
+   "same order": {
+    "same_pairs": 2020846.0,
+    "same_exch": 3067.0,
+    "diff_pairs": 148193.0,
+    "diff_exch": 92.0,
+    "frac_same": 0.9316780380620173
+   },
+   "same class": {
+    "same_pairs": 9174571.0,
+    "same_exch": 3331.0,
+    "diff_pairs": 714042.0,
+    "diff_exch": 117.0,
+    "frac_same": 0.9277914910817119
+   },
+   "same phylum": {
+    "same_pairs": 6013171.0,
+    "same_exch": 1241.0,
+    "diff_pairs": 701532.0,
+    "diff_exch": 57.0,
+    "frac_same": 0.8955230037724676
+   },
+   "same domain": {
+    "same_pairs": 54159308.0,
+    "same_exch": 937.0,
+    "diff_pairs": 8323389.0,
+    "diff_exch": 11.0,
+    "frac_same": 0.8667888967724937
+   },
+   "different domain": {
+    "same_pairs": 3668145.0,
+    "same_exch": 0.0,
+    "diff_pairs": 2198364.0,
+    "diff_exch": 0.0,
+    "frac_same": 0.6252687927351684
+   }
+  },
+  "pooled_cross_genus_by_pair_type": {
+   "thermo/thermo": {
+    "pairs": 181540.0,
+    "exchanging": 213.0,
+    "rate": 0.001173295141566597
+   },
+   "thermo/meso": {
+    "pairs": 7440801.0,
+    "exchanging": 305.0,
+    "rate": 4.0990210596950515e-05
+   },
+   "thermo/hyperthermo": {
+    "pairs": 57334.0,
+    "exchanging": 0.0,
+    "rate": 0.0
+   },
+   "thermo/psychro": {
+    "pairs": 161856.0,
+    "exchanging": 0.0,
+    "rate": 0.0
+   },
+   "meso/meso": {
+    "pairs": 75692551.0,
+    "exchanging": 14220.0,
+    "rate": 0.00018786524977867374
+   },
+   "meso/hyperthermo": {
+    "pairs": 1171065.0,
+    "exchanging": 0.0,
+    "rate": 0.0
+   },
+   "meso/psychro": {
+    "pairs": 3296183.0,
+    "exchanging": 186.0,
+    "rate": 5.6428905798009396e-05
+   },
+   "hyperthermo/hyperthermo": {
+    "pairs": 4197.0,
+    "exchanging": 2.0,
+    "rate": 0.0004765308553728854
+   },
+   "hyperthermo/psychro": {
+    "pairs": 25460.0,
+    "exchanging": 0.0,
+    "rate": 0.0
+   },
+   "psychro/psychro": {
+    "pairs": 35114.0,
+    "exchanging": 12.0,
+    "rate": 0.00034174403371874465
+   }
+  }
+ }
+}
