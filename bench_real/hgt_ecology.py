@@ -57,7 +57,10 @@ def bioprojects():
 def main():
     tag, setname = sys.argv[1], sys.argv[2]
     partners = sys.argv[3] if len(sys.argv) > 3 else "complete"
-    G = {r["accession"]: r for r in csv.DictReader(open(os.path.join(HD, "genomes.tsv")), delimiter="\t")}
+    # HGT_ECO_GENOMES names an alternative genome table (same columns, different habitat column) so that the
+    # BacDive-relabelled analysis is computed by exactly this code; HGT_ECO_SUFFIX keeps its output separate.
+    gpath = os.environ.get("HGT_ECO_GENOMES") or os.path.join(HD, "genomes.tsv")
+    G = {r["accession"]: r for r in csv.DictReader(open(gpath), delimiter="\t")}
     members = {l.split("\t")[0] for l in open(os.path.join(HD, setname, "contigs.tsv"))}
     def ok(g):
         if partners == "complete":
@@ -307,7 +310,8 @@ def main():
     res["habitat_pairs_cross_family"] = habitat_matrix(2)
     res["habitat_pairs_cross_order"] = habitat_matrix(3)
     name = ("ecology" + ("" if partners in ("complete", "all") else "_" + partners) + ("_known" if known else "")
-            + ("_xstudy" if xstudy else "") + ("_xsample" if xsample else ""))
+            + ("_xstudy" if xstudy else "") + ("_xsample" if xsample else "")
+            + os.environ.get("HGT_ECO_SUFFIX", ""))
     res["xstudy"], res["xsample"], res["known_source_only"] = xstudy, xsample, known
     out = os.path.join(ROOT, "results_hgt", tag, name + ".json")
     json.dump(res, open(out, "w"), indent=1)

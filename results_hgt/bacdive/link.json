@@ -1,0 +1,20 @@
+{
+ "gtdb_representatives": 199923,
+ "bacdive_linked": 5015,
+ "by_key": {
+  "assembly": 4998,
+  "dsm": 1,
+  "taxid": 16
+ },
+ "with_categories": 4796,
+ "isolate_linked": 5015,
+ "isolate_with_cats": 4796,
+ "isolate_with_cats_new_label": 3536,
+ "isolate_with_cats_had_label": 1260,
+ "by_category": {
+  "isolate|linked|no_label": 3718,
+  "isolate|linked|had_label": 1297,
+  "isolate|with_cats|no_label": 3536,
+  "isolate|with_cats|had_label": 1260
+ }
+}

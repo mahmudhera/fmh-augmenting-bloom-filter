@@ -38,3 +38,8 @@ results_hgt/all_reciprocal/blocks.tsv.gz
 results_hgt/all_reciprocal/pairs.tsv.gz
 results_hgt/all_flankuniform_reciprocal/blocks.tsv.gz
 results_hgt/all_flankuniform_reciprocal/pairs.tsv.gz
+
+# BacDive raw API blocks (~1 GB) and the flattened strain table; regenerate with
+# bench_real/hgt_bacdive.py fetch && ... index
+data/bacdive/raw/
+data/bacdive/strains.tsv.gz
