@@ -186,3 +186,158 @@ It does not answer the Sheinman et al. (eLife 2021) novelty threat, which is abo
 claim, not its labels. It does not measure contact rate. It does not touch the MAG inflation or binning results.
 P2 (physiology) is the only part with a path to a genuinely new finding; P1 is a robustness result, and should
 be framed as one.
+
+---
+
+# Part II: execution plan (2026-12-14)
+
+## 10. Statistical design: from one odds ratio to a model of transfer
+
+### 10.1 The estimator generalises
+
+What Section 6 of the report runs is a Mantel-Haenszel odds ratio: exposure "same habitat", outcome "exchange",
+strata = rank of the lowest common taxon. MH 2x2 is the one-exposure special case of **conditional logistic
+regression on pairs**:
+
+```
+logit P(exchange) = alpha_stratum
+                  + b1 * same_habitat      + b2 * same_oxygen
+                  + b3 * same_envelope     + b4 * same_temp_class
+                  + b5 * |delta GC|        + b6 * same_sporulation + ...
+```
+
+Each coefficient is an adjusted log odds ratio; the stratum intercepts do exactly what the current stratification
+does. Interaction terms answer the combination questions. Nothing new is being invented - the current analysis is
+this model with one term.
+
+### 10.2 Why marginal odds ratios per feature would be a trap
+
+Run each feature alone and most of them re-measure the habitat effect in costume: anaerobe tracks gut,
+thermophile tracks hot spring, Gram-positive tracks Firmicutes - and Firmicutes is a *lineage*, which is the
+thing the strata exist to remove. A marginal "same oxygen class, OR 2.5" would be close to uninterpretable.
+
+The question with an answer is the conditional one: does same-oxygen still predict exchange **after** holding
+taxonomic distance and habitat fixed? Both outcomes are informative, which is the property that made Item A
+worth running.
+
+### 10.3 Three feature families = a decomposition of transfer
+
+| family | question | features |
+|---|---|---|
+| **Opportunity** - do they ever meet? | contact rate | habitat match (Cat1/Cat2/Cat3), temperature-range overlap, salinity and pH overlap, climate |
+| **Mechanism** - can DNA physically pass? | vehicle compatibility | Gram stain / cell-wall type, motility, sporulation, biofilm |
+| **Persistence** - does it stay once there? | post-transfer compatibility | delta GC, oxygen-tolerance match, genome size ratio |
+
+This composes with what we already have. Item A showed the **cargo is invariant**, so selection on content is not
+the driver. If mechanism and persistence also come out null while opportunity carries the effect, the claim is:
+
+> Recent transfer between distant lineages is governed by whether the organisms meet - not by what moves, not by
+> whether the envelopes are compatible, and not by whether the DNA suits the recipient's genome.
+
+That is the mechanism-level statement the manuscript lacks.
+
+### 10.4 Pre-registered features, hypotheses and directions
+
+Fixed before any data is fetched. Each is tested as a match indicator (or a difference, for continuous features),
+conditional on taxonomic-distance stratum and on same-habitat.
+
+| # | feature | hypothesis | predicted direction | why it matters |
+|---|---|---|---|---|
+| F1 | Gram stain / cell-wall type match | conjugation machinery is envelope-specific | same-envelope pairs exchange more | the most-cited untested barrier |
+| F2 | oxygen tolerance match | anoxia, not "gut", drives the top habitats | same-oxygen pairs exchange more; gut effect shrinks when oxygen is in the model | a mechanism for the headline |
+| F3 | growth temperature class match | organisms must both grow where they meet | same-class pairs exchange more | nearly independent of habitat label |
+| F4 | sporulation | spores disperse between habitats | predicts **cross**-habitat exchange specifically | a different signature from F1-F3 |
+| F5 | motility | contact and biofilm formation | weak positive | completes the mechanism family |
+| F6 | delta GC | compositional compatibility of transferred DNA | exchange falls as delta GC rises | needs no BacDive; anchors the model |
+| F7 | salinity / pH optimum overlap | niche overlap beyond the habitat label | same-class pairs exchange more | refines "opportunity" |
+| F8 | risk group / pathogenicity | clinical selection and sampling | positive, and partly an artefact | replaces the hand-written pathogen list |
+
+Interactions tested, and only these: F2 x habitat (is the gut effect anoxia?), F4 x same-habitat (do spore-formers
+exchange across habitats?), F1 x taxonomic distance (does the envelope barrier bite harder at distance?).
+
+Multiple testing: 8 features + 3 interactions = 11 tests, Holm-corrected within the confirmatory set. Anything
+else found along the way is exploratory and labelled as such.
+
+### 10.5 The pair table does not need to be materialised
+
+Every categorical exposure is a **match indicator derived from a categorical attribute**, so pairs collapse into a
+contingency table over (stratum x attribute-combination of A x attribute-combination of B). With 11 habitats x 4
+oxygen classes x 3 temperature classes x 2 envelope states = 264 combinations, the whole pair universe becomes
+6 x 264 x 264 ~ 420,000 cells: exact, no sampling, and fast. Continuous features (F6 delta GC) are either binned
+into the same scheme or handled on a case-control sample with an offset.
+
+Consequence: **the ambitious arm costs the same as the simple one.** The cost table in Section 7 stands.
+
+### 10.6 Inference
+
+- CIs by **bootstrap over genomes** (not pairs), 200 replicates, as the current analysis does; pairs share genomes,
+  so pair-level intervals would be several times too narrow.
+- Report the **feature correlation matrix first**. Adjusted odds ratios from near-collinear predictors are
+  unstable and must not be quoted without it.
+- Every feature's marginal analysis runs on its own subset (fields are unevenly populated); the joint model needs
+  complete cases. **Report both**, with n for each.
+- Residual phylogenetic confounding within rank strata is handled as now, by also running lineage strata.
+
+## 11. The GTDB baseline to contrast against (frozen before any BacDive data arrives)
+
+Snapshot of `results_hgt/all_flankcontig_reciprocal/ecology_isolate.json`, the isolate arm the headline rests on:
+
+| quantity | value |
+|---|---|
+| habitat-labelled isolate representatives | **14,881** |
+| exchanging pairs | 41,593 |
+| MH odds ratio, cross-genus | **4.77** |
+| MH odds ratio, cross-family | 5.23 |
+| MH odds ratio, same genus | 2.77 |
+| within lineages, no pathogens (Table 18) | **4.16 (3.45-4.94)** |
+| gut, between orders | 27.8x raw, 3.3x within lineages without pathogens |
+| engineered | 13.3x raw, 6.1x |
+| other host sites | 12.9x raw, 14.4x |
+| soil | 0.16x raw, 0.33x |
+| plant / freshwater / sediment | 0.05 / 0.11 / 0.27 raw |
+
+Per-stratum counts (isolates): same genus 12,505/165,191 vs 7,213/251,334 (ratio 2.64); same family 5,682/334,966
+vs 3,204/795,622 (4.21); and so on. Complete-genome arm: 4,014 genomes, MH 2.00 (1.5-2.5).
+
+Label coverage today, the gap BacDive addresses:
+
+| isolate representatives | n |
+|---|---|
+| total | 38,398 |
+| `unknown` (no usable isolation source) | **19,890** |
+| `other` (text present, matched no rule) | **3,627** |
+| usable habitat class | 14,881 |
+
+So **~23,500 isolate representatives carry no usable habitat class**, against 14,881 that do. If BacDive labels
+even half of them the labelled set roughly doubles.
+
+## 12. Stages
+
+Data under `data/bacdive/`, results under `results_hgt/bacdive/`, code in `bench_real/hgt_bacdive.py`.
+
+| stage | what it does | output |
+|---|---|---|
+| `probe` | 20-50 API calls: confirm v2 endpoints, response shape, field names, whether a bulk dump exists, measure per-call latency | `probe.json`, a decision on the fetch strategy |
+| `fetch` | download every BacDive strain record, gzipped in chunks, resumable, polite (1-2 req/s, backoff on 429/5xx) | `data/bacdive/raw/*.json.gz` |
+| `link` | three keys in precedence order: assembly accession, culture collection number, type-strain-by-species-name | `results_hgt/bacdive/link.tsv`, yield table by key |
+| `labels` | crosswalk BacDive Cat1/Cat2/Cat3 onto our 11 classes; emit `genomes_bacdive.tsv` in the exact shape of `data/hgt/genomes.tsv` | relabelled genome table |
+| `concord` | cross-tabulate NCBI-derived class against BacDive class where both exist | concordance matrix |
+| `ecology` | re-run `hgt_ecology.py` unchanged against the same pairs table, for three label sets: NCBI-only, BacDive-only, union | three ecology JSONs |
+| `features` | build the (stratum x attr-combo x attr-combo) contingency table; marginal and adjusted odds ratios; bootstrap | `features.json` |
+| `report` | contrast everything against the Section 11 baseline | `report_hgt/bacdive_results.md` |
+
+**Decision gate after `link`:** if fewer than 5,000 previously unlabelled isolates gain a label, stop after
+`concord` and report this as a robustness check rather than an extension.
+
+**Decision gate after `labels`:** measure per-field coverage of F1-F8. Any feature under ~2,000 labelled genomes
+is dropped from the confirmatory set and reported as underpowered, not as null.
+
+## 13. Operational rules
+
+- All data to `/usr1` (6.3 TB free); nothing on the `/home` SSD. Expected footprint under 10 GB.
+- Downloads land in their own directory and are treated as untrusted data: parsed with `python3 -I`, never
+  executed, no interpreter run from inside that directory.
+- The API is called with a generic client string and no personal details of any kind.
+- Serialise large I/O; this job is tiny but the host is shared.
+- `hgt_ecology.py` is **not modified** - the relabelling happens upstream, in the genome table, so that the
+  BacDive numbers and the GTDB numbers come out of identical code.
