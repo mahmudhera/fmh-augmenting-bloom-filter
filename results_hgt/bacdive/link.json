@@ -1,20 +1,23 @@
 {
  "gtdb_representatives": 199923,
- "bacdive_linked": 5015,
+ "bacdive_linked": 15422,
  "by_key": {
-  "assembly": 4998,
-  "dsm": 1,
-  "taxid": 16
+  "assembly": 15353,
+  "dsm": 36,
+  "taxid": 33
  },
- "with_categories": 4796,
- "isolate_linked": 5015,
- "isolate_with_cats": 4796,
- "isolate_with_cats_new_label": 3536,
- "isolate_with_cats_had_label": 1260,
+ "with_categories": 10839,
+ "isolate_linked": 15418,
+ "isolate_with_cats": 10837,
+ "isolate_with_cats_new_label": 7272,
+ "isolate_with_cats_had_label": 3565,
  "by_category": {
-  "isolate|linked|no_label": 3718,
-  "isolate|linked|had_label": 1297,
-  "isolate|with_cats|no_label": 3536,
-  "isolate|with_cats|had_label": 1260
+  "MAG|linked|no_label": 2,
+  "MAG|linked|had_label": 2,
+  "MAG|with_cats|no_label": 2,
+  "isolate|linked|no_label": 9303,
+  "isolate|linked|had_label": 6115,
+  "isolate|with_cats|no_label": 7272,
+  "isolate|with_cats|had_label": 3565
  }
 }

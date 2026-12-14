@@ -1,0 +1,244 @@
+{
+ "bacdive_labelled": 10542,
+ "new_labels": 7033,
+ "both_labelled": 3509,
+ "agree": 2423,
+ "agreement_rate": 0.6905,
+ "disagreements_top": [
+  {
+   "ncbi": "marine",
+   "bacdive": "sediment",
+   "n": 182
+  },
+  {
+   "ncbi": "soil",
+   "bacdive": "plant",
+   "n": 122
+  },
+  {
+   "ncbi": "soil",
+   "bacdive": "engineered",
+   "n": 66
+  },
+  {
+   "ncbi": "freshwater",
+   "bacdive": "sediment",
+   "n": 60
+  },
+  {
+   "ncbi": "marine",
+   "bacdive": "extreme",
+   "n": 56
+  },
+  {
+   "ncbi": "marine",
+   "bacdive": "host_other",
+   "n": 40
+  },
+  {
+   "ncbi": "marine",
+   "bacdive": "plant",
+   "n": 38
+  },
+  {
+   "ncbi": "food",
+   "bacdive": "host_other",
+   "n": 29
+  },
+  {
+   "ncbi": "extreme",
+   "bacdive": "soil",
+   "n": 29
+  },
+  {
+   "ncbi": "subsurface",
+   "bacdive": "engineered",
+   "n": 28
+  },
+  {
+   "ncbi": "food",
+   "bacdive": "plant",
+   "n": 27
+  },
+  {
+   "ncbi": "extreme",
+   "bacdive": "sediment",
+   "n": 27
+  },
+  {
+   "ncbi": "marine",
+   "bacdive": "engineered",
+   "n": 25
+  },
+  {
+   "ncbi": "extreme",
+   "bacdive": "freshwater",
+   "n": 18
+  },
+  {
+   "ncbi": "soil",
+   "bacdive": "extreme",
+   "n": 18
+  },
+  {
+   "ncbi": "gut",
+   "bacdive": "host_other",
+   "n": 17
+  },
+  {
+   "ncbi": "freshwater",
+   "bacdive": "engineered",
+   "n": 15
+  },
+  {
+   "ncbi": "soil",
+   "bacdive": "freshwater",
+   "n": 13
+  },
+  {
+   "ncbi": "freshwater",
+   "bacdive": "host_other",
+   "n": 13
+  },
+  {
+   "ncbi": "freshwater",
+   "bacdive": "extreme",
+   "n": 13
+  },
+  {
+   "ncbi": "host_other",
+   "bacdive": "plant",
+   "n": 11
+  },
+  {
+   "ncbi": "sediment",
+   "bacdive": "engineered",
+   "n": 11
+  },
+  {
+   "ncbi": "extreme",
+   "bacdive": "subsurface",
+   "n": 11
+  },
+  {
+   "ncbi": "soil",
+   "bacdive": "subsurface",
+   "n": 11
+  },
+  {
+   "ncbi": "sediment",
+   "bacdive": "extreme",
+   "n": 10
+  }
+ ],
+ "matrix": {
+  "engineered|engineered": 132,
+  "engineered|extreme": 2,
+  "engineered|food": 5,
+  "engineered|freshwater": 1,
+  "engineered|gut": 3,
+  "engineered|host_other": 5,
+  "engineered|plant": 6,
+  "engineered|sediment": 6,
+  "engineered|soil": 6,
+  "extreme|engineered": 8,
+  "extreme|extreme": 126,
+  "extreme|food": 2,
+  "extreme|freshwater": 18,
+  "extreme|host_other": 2,
+  "extreme|marine": 3,
+  "extreme|plant": 5,
+  "extreme|sediment": 27,
+  "extreme|soil": 29,
+  "extreme|subsurface": 11,
+  "food|engineered": 9,
+  "food|extreme": 1,
+  "food|food": 105,
+  "food|host_other": 29,
+  "food|plant": 27,
+  "food|soil": 1,
+  "food|subsurface": 1,
+  "freshwater|engineered": 15,
+  "freshwater|extreme": 13,
+  "freshwater|food": 2,
+  "freshwater|freshwater": 106,
+  "freshwater|gut": 1,
+  "freshwater|host_other": 13,
+  "freshwater|marine": 3,
+  "freshwater|plant": 7,
+  "freshwater|sediment": 60,
+  "freshwater|soil": 4,
+  "freshwater|subsurface": 6,
+  "gut|engineered": 1,
+  "gut|gut": 317,
+  "gut|host_other": 17,
+  "gut|plant": 1,
+  "host_other|engineered": 1,
+  "host_other|food": 1,
+  "host_other|gut": 3,
+  "host_other|host_other": 342,
+  "host_other|plant": 11,
+  "host_other|soil": 1,
+  "marine|engineered": 25,
+  "marine|extreme": 56,
+  "marine|food": 3,
+  "marine|freshwater": 1,
+  "marine|gut": 4,
+  "marine|host_other": 40,
+  "marine|marine": 265,
+  "marine|plant": 38,
+  "marine|sediment": 182,
+  "marine|soil": 6,
+  "marine|subsurface": 6,
+  "plant|engineered": 5,
+  "plant|extreme": 1,
+  "plant|freshwater": 1,
+  "plant|host_other": 4,
+  "plant|marine": 1,
+  "plant|plant": 394,
+  "plant|sediment": 1,
+  "plant|soil": 6,
+  "sediment|engineered": 11,
+  "sediment|extreme": 10,
+  "sediment|food": 1,
+  "sediment|freshwater": 3,
+  "sediment|host_other": 2,
+  "sediment|marine": 6,
+  "sediment|plant": 4,
+  "sediment|sediment": 95,
+  "sediment|soil": 4,
+  "sediment|subsurface": 4,
+  "soil|engineered": 66,
+  "soil|extreme": 18,
+  "soil|food": 2,
+  "soil|freshwater": 13,
+  "soil|gut": 4,
+  "soil|host_other": 7,
+  "soil|marine": 3,
+  "soil|plant": 122,
+  "soil|sediment": 10,
+  "soil|soil": 499,
+  "soil|subsurface": 11,
+  "subsurface|engineered": 28,
+  "subsurface|extreme": 2,
+  "subsurface|freshwater": 1,
+  "subsurface|plant": 1,
+  "subsurface|sediment": 2,
+  "subsurface|soil": 4,
+  "subsurface|subsurface": 42
+ },
+ "bacdive_class_counts": {
+  "host_other": 1911,
+  "plant": 1731,
+  "soil": 1608,
+  "engineered": 1085,
+  "sediment": 960,
+  "gut": 878,
+  "extreme": 692,
+  "marine": 671,
+  "freshwater": 459,
+  "food": 303,
+  "subsurface": 244
+ },
+ "unmapped_with_cats": 297
+}

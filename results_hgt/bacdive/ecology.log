@@ -1,0 +1,257 @@
+=== BacDive-only labels ===
+{
+ "genomes": 10540,
+ "habitats": {
+  "engineered": 1085,
+  "freshwater": 458,
+  "host_other": 1911,
+  "extreme": 692,
+  "gut": 878,
+  "sediment": 960,
+  "soil": 1608,
+  "plant": 1730,
+  "subsurface": 244,
+  "food": 303,
+  "marine": 671
+ },
+ "exchanging_pairs": 14636,
+ "strata": {
+  "same genus": {
+   "same_pairs": 68480.0,
+   "same_exchanging": 2517,
+   "diff_pairs": 98269.0,
+   "diff_exchanging": 2436,
+   "rate_same": 0.036755257009345794,
+   "rate_diff": 0.024789099309039473,
+   "ratio": 1.4827185349143686,
+   "ratio_ci": [
+    1.2636836612898892,
+    1.7113867099576103
+   ]
+  },
+  "same family": {
+   "same_pairs": 145935.0,
+   "same_exchanging": 1506,
+   "diff_pairs": 438501.0,
+   "diff_exchanging": 2308,
+   "rate_same": 0.01031966286360366,
+   "rate_diff": 0.0052633859443878125,
+   "ratio": 1.9606509901876377,
+   "ratio_ci": [
+    1.6427153638959922,
+    2.4767623064919895
+   ]
+  },
+  "same order": {
+   "same_pairs": 219658.0,
+   "same_exchanging": 877,
+   "diff_pairs": 1212240.0,
+   "diff_exchanging": 1248,
+   "rate_same": 0.003992570268326216,
+   "rate_diff": 0.0010294991090873094,
+   "ratio": 3.8781677740991767,
+   "ratio_ci": [
+    2.9097136196260642,
+    5.5050991256083766
+   ]
+  },
+  "same class": {
+   "same_pairs": 915179.0,
+   "same_exchanging": 741,
+   "diff_pairs": 5344957.0,
+   "diff_exchanging": 1487,
+   "rate_same": 0.0008096776696143596,
+   "rate_diff": 0.0002782061670468069,
+   "ratio": 2.910351262911203,
+   "ratio_ci": [
+    2.318777924530195,
+    3.7223659601409738
+   ]
+  },
+  "same phylum": {
+   "same_pairs": 490894.0,
+   "same_exchanging": 388,
+   "diff_pairs": 3671003.0,
+   "diff_exchanging": 515,
+   "rate_same": 0.0007903946676879326,
+   "rate_diff": 0.00014028863501337372,
+   "ratio": 5.634060575274571,
+   "ratio_ci": [
+    3.5915216052155055,
+    8.88614902885066
+   ]
+  },
+  "same domain": {
+   "same_pairs": 4584314.0,
+   "same_exchanging": 375,
+   "diff_pairs": 34932425.0,
+   "diff_exchanging": 238,
+   "rate_same": 8.180067944735025e-05,
+   "rate_diff": 6.813154254249454e-06,
+   "ratio": 12.006286133376488,
+   "ratio_ci": [
+    7.289432682252524,
+    19.174249394925184
+   ]
+  },
+  "different domain": {
+   "same_pairs": 265474.0,
+   "same_exchanging": 0,
+   "diff_pairs": 3153201.0,
+   "diff_exchanging": 0,
+   "rate_same": 0.0,
+   "rate_diff": 0.0,
+   "ratio": null,
+   "ratio_ci": null
+  }
+ },
+ "mh_odds_cross_genus": 2.9739251521350267,
+ "mh_odds_cross_family": 4.12714105227772,
+ "mh_odds_same_genus": 1.5011379905543405,
+ "mh_ci": {
+  "cross_genus": [
+   2.507239403054369,
+   3.650235932622583
+  ],
+  "cross_family": [
+   3.3618049960188063,
+   5.029310105667566
+  ],
+  "same_genus": [
+   1.2724864853121993,
+   1.743950066721904
+  ]
+ },
+ "xstudy": false,
+ "xsample": false,
+ "known_source_only": false
+}
+=== Union labels ===
+{
+ "genomes": 21912,
+ "habitats": {
+  "engineered": 1433,
+  "freshwater": 1522,
+  "host_other": 2892,
+  "extreme": 1400,
+  "gut": 2233,
+  "sediment": 1628,
+  "marine": 2701,
+  "soil": 4014,
+  "food": 555,
+  "plant": 3046,
+  "subsurface": 488
+ },
+ "exchanging_pairs": 72931,
+ "strata": {
+  "same genus": {
+   "same_pairs": 303645.0,
+   "same_exchanging": 16848,
+   "diff_pairs": 500225.0,
+   "diff_exchanging": 12888,
+   "rate_same": 0.055485846959442774,
+   "rate_diff": 0.02576440601729222,
+   "ratio": 2.1535853348298617,
+   "ratio_ci": [
+    1.942372215926142,
+    2.401763389396536
+   ]
+  },
+  "same family": {
+   "same_pairs": 608928.0,
+   "same_exchanging": 8911,
+   "diff_pairs": 1838583.0,
+   "diff_exchanging": 8339,
+   "rate_same": 0.014633914025960376,
+   "rate_diff": 0.004535558090116138,
+   "ratio": 3.226485855809127,
+   "ratio_ci": [
+    2.7391339527689555,
+    3.80162081833737
+   ]
+  },
+  "same order": {
+   "same_pairs": 860667.0,
+   "same_exchanging": 3392,
+   "diff_pairs": 4824118.0,
+   "diff_exchanging": 4498,
+   "rate_same": 0.003941129379887924,
+   "rate_diff": 0.000932398419773314,
+   "ratio": 4.226872650477139,
+   "ratio_ci": [
+    3.49043938684097,
+    5.108567747424555
+   ]
+  },
+  "same class": {
+   "same_pairs": 3443961.0,
+   "same_exchanging": 4294,
+   "diff_pairs": 21983434.0,
+   "diff_exchanging": 5407,
+   "rate_same": 0.0012468201585325734,
+   "rate_diff": 0.00024595793359672563,
+   "ratio": 5.069241476783866,
+   "ratio_ci": [
+    4.114335261008062,
+    6.52430625127343
+   ]
+  },
+  "same phylum": {
+   "same_pairs": 2469136.0,
+   "same_exchanging": 1713,
+   "diff_pairs": 18088093.0,
+   "diff_exchanging": 2707,
+   "rate_same": 0.0006937649444988044,
+   "rate_diff": 0.00014965646185034542,
+   "ratio": 4.635716600012638,
+   "ratio_ci": [
+    3.3277070040508,
+    6.369497214347221
+   ]
+  },
+  "same domain": {
+   "same_pairs": 18844628.0,
+   "same_exchanging": 2272,
+   "diff_pairs": 150767291.0,
+   "diff_exchanging": 1662,
+   "rate_same": 0.00012056486336583562,
+   "rate_diff": 1.1023611215512255e-05,
+   "ratio": 10.936966209056665,
+   "ratio_ci": [
+    8.393698061180018,
+    13.887252768183489
+   ]
+  },
+  "different domain": {
+   "same_pairs": 1239175.0,
+   "same_exchanging": 0,
+   "diff_pairs": 14285032.0,
+   "diff_exchanging": 0,
+   "rate_same": 0.0,
+   "rate_diff": 0.0,
+   "ratio": null,
+   "ratio_ci": null
+  }
+ },
+ "mh_odds_cross_genus": 4.23286776446792,
+ "mh_odds_cross_family": 5.269604598016585,
+ "mh_odds_same_genus": 2.22135314872336,
+ "mh_ci": {
+  "cross_genus": [
+   3.7506364739795957,
+   4.973718915255014
+  ],
+  "cross_family": [
+   4.63568365138921,
+   6.004497250674546
+  ],
+  "same_genus": [
+   1.9954029985314707,
+   2.487005101682591
+  ]
+ },
+ "xstudy": false,
+ "xsample": false,
+ "known_source_only": false
+}
+=== ECOLOGY DONE ===
